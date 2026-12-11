@@ -21,10 +21,13 @@ Permitir que a loja mantenha modelos, produtos, cores, limites de medidas e foto
 - Envio de múltiplas imagens JPG, PNG ou WebP, seleção da capa e remoção com exclusão do arquivo.
 - Vitrine pública usando a galeria e exibindo apenas produtos que tenham modelo e cor ativos.
 - Testes de autorização, validação, persistência, isolamento de fotos e cores e visibilidade pública.
+- Após o teste do usuário, a seleção de fotos ganhou miniaturas, nomes, tamanhos, contagem, avisos de limites e indicação de envio. O pedido veio do feedback visual enviado pelo usuário em 2026-12-11.
 
 ## Verificações realizadas
 
 `pint` e `npm run build` passaram. A suíte completa passou com 33 testes e 131 assertions. O Docker foi reconstruído, a migration de `product_images` foi aplicada no PostgreSQL persistente e os contêineres iniciaram com saúde. `/up`, a vitrine e a página do produto demonstrativo responderam 200; uma rota administrativa sem sessão redirecionou ao login.
+
+Para o ajuste da seleção de fotos, `node --check` e o build do Vite passaram; a renderização da tela de edição foi confirmada pelo teste específico do catálogo.
 
 ## Pendências
 

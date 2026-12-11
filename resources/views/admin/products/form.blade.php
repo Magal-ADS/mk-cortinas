@@ -98,14 +98,39 @@
         <section class="flex flex-col gap-5" aria-labelledby="images-title">
             <div>
                 <h2 id="images-title" class="text-2xl font-semibold">Fotos do produto</h2>
-                <p class="mt-1 text-sm text-zinc-600">Envie até 3 fotos por vez, em JPG, PNG ou WebP, com até 3 MB cada. A primeira foto é a capa da vitrine.</p>
+                <p class="mt-1 text-sm text-zinc-600">Envie até 3 fotos por vez, em JPG, PNG ou WebP, com até 3 MB cada. Você pode escolher a foto principal após o envio.</p>
             </div>
-            <form method="POST" action="{{ route('admin.products.images.store', $product) }}" enctype="multipart/form-data" class="flex flex-wrap items-end gap-4 rounded-2xl border border-zinc-200 bg-white p-5">
+            <form id="product-images-form" method="POST" action="{{ route('admin.products.images.store', $product) }}" enctype="multipart/form-data" class="flex flex-col gap-5 rounded-2xl border border-zinc-200 bg-white p-5">
                 @csrf
-                <label class="flex min-w-56 flex-1 flex-col gap-2 text-sm font-medium">Selecionar fotos
-                    <input name="images[]" type="file" accept="image/jpeg,image/png,image/webp" multiple required class="w-full rounded-lg border border-zinc-300 bg-white px-3 py-3 text-sm">
-                </label>
-                <button type="submit" class="rounded-lg bg-brand px-4 py-3 text-sm font-semibold text-white hover:bg-red-900">Enviar fotos</button>
+                <div class="flex flex-col gap-4 sm:flex-row sm:items-end">
+                    <div class="min-w-0 flex-1">
+                        <label for="product-images-input" class="mb-2 block text-sm font-medium">Selecionar fotos</label>
+                        <input id="product-images-input" name="images[]" type="file" accept="image/jpeg,image/png,image/webp" multiple required class="block w-full rounded-lg border border-zinc-300 bg-white px-3 py-3 text-sm">
+                        <label id="product-images-picker" for="product-images-input" class="hidden cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-zinc-300 bg-zinc-50 px-5 py-7 text-center transition hover:border-brand hover:bg-red-50 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-8 w-8 text-brand"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0 4 4m-4-4L8 8M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+                            <span id="product-images-picker-label" class="font-semibold text-zinc-900">Escolher fotos</span>
+                            <span class="text-xs text-zinc-500">JPG, PNG ou WebP · até 3 MB cada</span>
+                        </label>
+                        <p id="product-images-status" role="status" aria-live="polite" class="mt-2 text-sm text-zinc-600">Nenhuma foto selecionada.</p>
+                        <p id="product-images-error" role="alert" class="mt-2 hidden text-sm font-medium text-brand"></p>
+                    </div>
+                    <button id="product-images-submit" type="submit" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-red-900 disabled:cursor-not-allowed disabled:bg-zinc-400">
+                        <svg id="product-images-spinner" aria-hidden="true" viewBox="0 0 24 24" fill="none" class="hidden h-4 w-4 animate-spin"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity=".4" stroke-width="3"/><path d="M12 3a9 9 0 0 1 9 9" stroke="currentColor" stroke-linecap="round" stroke-width="3"/></svg>
+                        <span id="product-images-submit-label">Enviar fotos</span>
+                    </button>
+                </div>
+                <ul id="product-images-preview" aria-label="Prévia das fotos selecionadas" class="hidden grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></ul>
+                <template id="product-image-preview-template">
+                    <li class="flex min-w-0 items-center gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-3">
+                        <img data-preview-image alt="" class="hidden h-16 w-16 shrink-0 rounded-lg object-cover">
+                        <div data-preview-placeholder aria-hidden="true" class="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-zinc-200 text-xs font-semibold text-zinc-600">Foto</div>
+                        <div class="min-w-0 flex-1">
+                            <p data-preview-name class="truncate text-sm font-semibold text-zinc-900"></p>
+                            <p data-preview-size class="text-xs text-zinc-600"></p>
+                            <p data-preview-state class="mt-1 text-xs font-medium"></p>
+                        </div>
+                    </li>
+                </template>
             </form>
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($product->images as $image)
@@ -130,4 +155,5 @@
             </div>
         </section>
     @endif
+    @if ($product->exists) @vite('resources/js/admin-images.js') @endif
 @endsection
