@@ -4,11 +4,7 @@ Atualizado em: 2026-12-11
 
 ## Última entrega concluída
 
-Nenhuma etapa recebeu aceite do usuário ainda.
-
-## Etapa atual
-
-**01 — Fundação Laravel e rotina de agentes.** A aplicação Laravel, o primeiro fluxo MVC, o Laravel Boost e a rotina de acompanhamento estão implementados e aguardam revisão do usuário. Registro: [001 — Fundação Laravel](atualizacoes/001-fundacao-laravel.md).
+**01 — Fundação Laravel e rotina de agentes.** Base inicial aceita pelo usuário em 2026-12-11 e registrada no commit `512a17c`. Registro: [001 — Fundação Laravel](atualizacoes/001-fundacao-laravel.md).
 
 ## Próxima etapa
 

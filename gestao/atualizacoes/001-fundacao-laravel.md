@@ -1,8 +1,8 @@
 # Atualização 01 — Fundação Laravel e rotina de agentes
 
-Status: Aguardando aceite
+Status: Concluída
 Data: 2026-12-11
-Commit: ainda não criado
+Commit: `512a17c`
 
 ## Objetivo
 
@@ -25,7 +25,7 @@ Iniciar o MK Cortinas com Laravel, estrutura MVC e diretrizes de agente baseadas
 
 ## Decisões e pendências
 
-O escopo de negócio ainda não foi definido. Nenhum model, migration ou tela de negócio foi criado. A etapa só será marcada como concluída após o aceite do usuário.
+O escopo de negócio ainda não foi definido. Nenhum model, migration ou tela de negócio foi criado. O usuário aceitou a base inicial e pediu sua publicação no repositório em 2026-12-11.
 
 ## Próxima atualização
 
