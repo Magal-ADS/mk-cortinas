@@ -2,6 +2,7 @@
 
 Status: Em andamento
 Data: 2026-12-11
+Commit principal: `c5a3ea3`
 
 ## Objetivo
 
