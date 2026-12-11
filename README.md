@@ -1,25 +1,39 @@
 # MK Cortinas
 
-Base inicial em Laravel 13 para o projeto MK Cortinas. A aplicação usa PHP, Blade, Tailwind CSS, Vite e SQLite no desenvolvimento local. O escopo das funcionalidades ainda será definido.
+Sistema de orçamentos de cortinas para a MK Cortinas & Enxovais. O MVP está sendo construído em Laravel 13, Blade, Tailwind CSS e PostgreSQL, por etapas. Leia o [escopo](ESCOPO.md), a [arquitetura](ARQUITETURA.md) e o [estado atual](gestao/STATUS.md) antes de implementar uma funcionalidade.
 
-## Executar localmente
+## Executar com Docker Compose
 
-Requisitos: PHP 8.3+, Composer e Node.js.
+Requisitos: Docker e Docker Compose. A configuração padrão publica a aplicação na porta `8083`.
+
+```bash
+cp .env.example .env
+docker compose build
+docker compose run --rm --no-deps app php artisan key:generate
+docker compose up -d
+docker compose exec app php artisan migrate --force
+```
+
+Acesse `http://localhost:8083`. Os comandos acima geram a chave pelo contêiner e a gravam no `.env` local. Neste diretório, a chave local já foi gerada; nesse caso, `docker compose up --build -d` basta para iniciar a aplicação antes de aplicar migrations.
+
+Altere `MK_PORT` no `.env` para mudar a porta e `MK_DB_PASSWORD` para definir a senha local do PostgreSQL. O banco e as imagens futuras de produtos ficam em volumes separados (`postgres_data` e `product_images`). O banco não expõe porta ao host. Para parar sem apagar dados: `docker compose down`.
+
+## Executar sem Docker
+
+Requisitos: PHP 8.3+, Composer, Node.js e um PostgreSQL acessível. Ajuste `DB_HOST` e as demais variáveis `DB_*` no `.env` para o banco local.
 
 ```bash
 composer install
 cp .env.example .env
 php artisan key:generate
-touch database/database.sqlite
 php artisan migrate
-npm install
+npm ci
 npm run build
+php artisan storage:link
 php artisan serve
 ```
 
-Abra o endereço exibido pelo servidor. Para desenvolver CSS e JavaScript, execute `npm run dev` em outro terminal.
-
-Neste diretório, as dependências, a chave local e o banco SQLite já foram preparados. Em uma nova instalação, siga os comandos acima.
+Para desenvolver CSS e JavaScript, execute `npm run dev` em outro terminal. Os testes automatizados usam SQLite em memória, independentemente do banco configurado no `.env`.
 
 ## Estrutura MVC
 
@@ -33,7 +47,7 @@ Neste diretório, as dependências, a chave local e o banco SQLite já foram pre
 | CSS e JavaScript | `resources/css/` e `resources/js/` |
 | Testes | `tests/` |
 
-A rota inicial usa `HomeController` e a view `home.blade.php` como primeiro exemplo do fluxo MVC. As próximas entidades, telas e regras devem seguir o escopo aprovado, sem criar camadas extras por antecipação.
+A rota inicial usa `HomeController` e a view `home.blade.php` como primeiro exemplo do fluxo MVC. As próximas entidades, telas e regras seguem o escopo registrado, sem criar camadas extras por antecipação.
 
 ## Agentes e acompanhamento
 
@@ -46,5 +60,5 @@ O andamento fica em [gestao/STATUS.md](gestao/STATUS.md), a sequência em [gesta
 ```bash
 php artisan test
 npm run build
+docker compose config --quiet
 ```
-# mk-cortinas

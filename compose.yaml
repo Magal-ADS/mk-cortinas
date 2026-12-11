@@ -1,0 +1,59 @@
+name: mk-cortinas
+
+services:
+  app:
+    build:
+      context: .
+      target: app
+    env_file: .env
+    environment:
+      APP_URL: http://localhost:${MK_PORT:-8083}
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: mk_cortinas
+      DB_USERNAME: mk_cortinas
+      DB_PASSWORD: ${MK_DB_PASSWORD:-mk_local_dev}
+    volumes:
+      - ./.env:/var/www/html/.env
+      - product_images:/var/www/html/storage/app/public
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      target: web
+    ports:
+      - "127.0.0.1:${MK_PORT:-8083}:80"
+    volumes:
+      - product_images:/var/www/html/storage/app/public:ro
+    depends_on:
+      - app
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/up"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: mk_cortinas
+      POSTGRES_USER: mk_cortinas
+      POSTGRES_PASSWORD: ${MK_DB_PASSWORD:-mk_local_dev}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mk_cortinas -d mk_cortinas"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  product_images:

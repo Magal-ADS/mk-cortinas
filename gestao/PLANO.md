@@ -1,11 +1,22 @@
 # Plano de atualizações
 
-Este plano registra apenas o que já foi solicitado. Novas etapas serão acrescentadas quando houver requisitos definidos.
+Fonte dos requisitos: [`ESCOPO.md`](../ESCOPO.md). A ordem abaixo permite entregas pequenas e verificáveis. Novas necessidades entram na etapa apropriada com sua origem registrada.
 
 ## Etapas
 
 - [x] ~~**01. Fundação Laravel e rotina de agentes** — Iniciar o projeto em Laravel, organizar o fluxo MVC, instalar o Laravel Boost e adaptar a rotina de `Vaga.io` para acompanhamento de etapas.~~ [Registro](atualizacoes/001-fundacao-laravel.md).
-- [ ] **02. Definição do primeiro recorte funcional** — Levantar os requisitos do MK Cortinas e registrar a sequência de implementação. Depende das informações do usuário.
+- [ ] **02. Escopo, arquitetura e ambiente Docker** — Documentar MVP, decisões abertas e arquitetura; configurar PHP, Nginx, PostgreSQL e volumes persistentes; aplicar a marca oficial à página inicial. [Registro](atualizacoes/002-escopo-e-ambiente.md).
+- [ ] **03. Modelagem e regras de preço** — Confirmar exemplos de produtos e fórmula comercial; criar migrations, models, relações, factories e serviço de cálculo com testes de valores e arredondamento.
+- [ ] **04. Acesso administrativo** — Implementar login, proteção das rotas, gestão inicial de administradores e testes de acesso.
+- [ ] **05. Catálogo no painel** — Gerenciar modelos, produtos, disponibilidade, descrições, cores, medidas e imagens persistentes com validação.
+- [ ] **06. Configurações comerciais** — Permitir configurar preços e critérios de precificação, instalação e visita técnica pelo painel, conforme as regras aprovadas.
+- [ ] **07. Vitrine pública** — Mostrar catálogo ativo e imagens em ambiente decorado com identidade visual responsiva.
+- [ ] **08. Personalização e orçamento** — Configuração curta no celular, recálculo automático no backend, discriminação dos valores, aviso de simulação e caminho de contato.
+- [ ] **09. Revisão do MVP** — Verificar fluxos completos, acessibilidade básica, estados de erro e carregamento, testes, persistência Docker e documentação de operação.
+
+## Evoluções futuras
+
+WhatsApp para compartilhar orçamento, PDF, histórico, clientes, pedidos, visitas agendadas, relatórios, enxovais, pagamentos, IA para simulação e multi-tenancy ficam fora das etapas do MVP. Consulte `ESCOPO.md`.
 
 ## Regra de conclusão
 
