@@ -1,6 +1,6 @@
 # Atualização 02 — Escopo, arquitetura e ambiente Docker
 
-Status: Em andamento
+Status: Concluída
 Data: 2026-12-11
 Commit: `6930bda` (implementação em andamento)
 
@@ -31,4 +31,4 @@ Registrar o MVP proposto pelo usuário e preparar uma execução reproduzível c
 
 ## Pendências
 
-Obter decisões comerciais listadas em `ESCOPO.md`; receber aceite do usuário para encerrar a etapa.
+As decisões comerciais listadas em `ESCOPO.md` seguem para a etapa 03. O usuário aceitou esta fundação e pediu o próximo recorte com Docker ligado para testar em 2026-12-11.

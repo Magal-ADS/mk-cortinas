@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="csrf-token" content="{{ csrf_token() }}">
+        <title>{{ $product->name }} · {{ config('app.name') }}</title>
+        @vite(['resources/css/app.css', 'resources/js/quote.js'])
+    </head>
+    <body class="min-h-screen bg-zinc-50 text-zinc-950 antialiased">
+        <div class="mx-auto max-w-6xl px-5 py-8 sm:px-8">
+            <header class="mb-8 flex items-center justify-between gap-4">
+                <a href="{{ route('home') }}" class="inline-flex items-center gap-3 text-sm font-semibold text-zinc-700 hover:text-brand">
+                    <img src="{{ asset('images/logo.jpg') }}" alt="" class="h-12 w-12 rounded-full object-contain" width="48" height="48">
+                    <span>Voltar ao catálogo</span>
+                </a>
+                <span class="text-xs font-semibold uppercase tracking-widest text-brand">Simulação</span>
+            </header>
+
+            <main class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,420px)] lg:items-start">
+                <div class="flex flex-col gap-6">
+                    @if ($product->image_path)
+                        <img src="{{ asset('storage/'.$product->image_path) }}" alt="{{ $product->name }}" class="aspect-[4/3] w-full rounded-2xl object-cover">
+                    @else
+                        <div class="flex aspect-[4/3] items-center justify-center rounded-2xl bg-zinc-200 p-8 text-center text-zinc-600">A foto deste produto será cadastrada pela loja.</div>
+                    @endif
+                    <div class="flex flex-col gap-3">
+                        <p class="text-sm font-semibold uppercase tracking-widest text-brand">{{ $product->curtainModel->name }}</p>
+                        <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{{ $product->name }}</h1>
+                        <p class="leading-7 text-zinc-600">{{ $product->description }}</p>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm sm:p-7">
+                    <div class="mb-6 flex flex-col gap-2">
+                        <h2 class="text-xl font-semibold">Personalize seu orçamento</h2>
+                        <p class="text-sm text-zinc-600">Preço base: {{ $product->pricing_method->label() }}. Valores em reais.</p>
+                    </div>
+                    <form id="quote-form" action="{{ route('quotes.calculate', $product) }}" class="flex flex-col gap-5">
+                        <label class="flex flex-col gap-2 text-sm font-medium" for="color_id">
+                            Cor
+                            <select id="color_id" name="color_id" required class="rounded-lg border border-zinc-300 bg-white px-3 py-3 text-base focus:border-brand focus:outline-none">
+                                @foreach ($product->colors as $color)
+                                    <option value="{{ $color->id }}">{{ $color->name }}</option>
+                                @endforeach
+                            </select>
+                        </label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label class="flex flex-col gap-2 text-sm font-medium" for="width_cm">
+                                Largura (cm)
+                                <input id="width_cm" name="width_cm" type="number" inputmode="numeric" required min="{{ $product->min_width_cm }}" max="{{ $product->max_width_cm }}" value="200" class="w-full rounded-lg border border-zinc-300 px-3 py-3 text-base focus:border-brand focus:outline-none">
+                                <span class="text-xs font-normal text-zinc-500">{{ $product->min_width_cm }} a {{ $product->max_width_cm }} cm</span>
+                            </label>
+                            <label class="flex flex-col gap-2 text-sm font-medium" for="height_cm">
+                                Altura (cm)
+                                <input id="height_cm" name="height_cm" type="number" inputmode="numeric" required min="{{ $product->min_height_cm }}" max="{{ $product->max_height_cm }}" value="100" class="w-full rounded-lg border border-zinc-300 px-3 py-3 text-base focus:border-brand focus:outline-none">
+                                <span class="text-xs font-normal text-zinc-500">{{ $product->min_height_cm }} a {{ $product->max_height_cm }} cm</span>
+                            </label>
+                        </div>
+                        @if ($product->installation_price_cents !== null)
+                            <label class="flex items-start gap-3 text-sm text-zinc-700">
+                                <input type="checkbox" name="include_installation" value="1" checked class="mt-0.5 h-4 w-4 accent-brand">
+                                Incluir instalação na simulação
+                            </label>
+                        @endif
+                        @if ($product->technical_visit_price_cents !== null)
+                            <label class="flex items-start gap-3 text-sm text-zinc-700">
+                                <input type="checkbox" name="include_technical_visit" value="1" checked class="mt-0.5 h-4 w-4 accent-brand">
+                                Incluir visita técnica na simulação
+                            </label>
+                        @endif
+                    </form>
+
+                    <section class="mt-7 border-t border-zinc-200 pt-6" aria-labelledby="quote-title">
+                        <h2 id="quote-title" class="text-lg font-semibold">Resumo do orçamento</h2>
+                        <p id="quote-status" role="status" aria-live="polite" class="mt-2 text-sm text-zinc-600">Calculando...</p>
+                        <ul id="quote-items" class="mt-4 flex flex-col gap-3 text-sm"></ul>
+                        <div class="mt-5 flex items-center justify-between border-t border-zinc-200 pt-4 text-lg font-bold">
+                            <span>Total estimado</span>
+                            <span id="quote-total">—</span>
+                        </div>
+                    </section>
+                    <p class="mt-5 text-xs leading-5 text-zinc-500">Esta é uma simulação. Medidas e condições de instalação precisam ser confirmadas pela loja. Os valores deste produto de demonstração são fictícios.</p>
+                </div>
+            </main>
+        </div>
+    </body>
+</html>

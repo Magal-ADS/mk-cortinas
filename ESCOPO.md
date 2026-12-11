@@ -59,6 +59,8 @@ Oferecer à loja uma vitrine pública de cortinas com simulação de orçamento 
 
 Não fixar essas regras em código antes de serem confirmadas.
 
+Enquanto essas respostas não chegam, a etapa 03 oferece um produto fictício com cálculo configurável para testar o fluxo. Seus preços e a escolha opcional dos serviços são apenas demonstração.
+
 ## Fora do MVP
 
 Compartilhamento de orçamento por WhatsApp, PDF, histórico, cadastro de clientes, pedidos, agendamento, relatórios, catálogo de enxovais, pagamentos, simulação de imagens por IA e multi-tenancy. Registrar essas possibilidades para evolução, sem tratá-las como entregas obrigatórias agora.

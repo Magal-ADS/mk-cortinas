@@ -4,12 +4,12 @@ Atualizado em: 2026-12-11
 
 ## Última entrega concluída
 
-**01 — Fundação Laravel e rotina de agentes.** Base inicial aceita pelo usuário em 2026-12-11 e registrada no commit `512a17c`. Registro: [001 — Fundação Laravel](atualizacoes/001-fundacao-laravel.md).
+**02 — Escopo, arquitetura e ambiente Docker.** Aceita pelo usuário em 2026-12-11 após a primeira implementação. Registro: [002 — Escopo e ambiente](atualizacoes/002-escopo-e-ambiente.md).
 
 ## Em andamento
 
-**02 — Escopo, arquitetura e ambiente Docker.** O usuário forneceu o escopo do MVP em 2026-12-11. O trabalho está em andamento; a regra de precificação e a forma de cobrar serviços aguardam definição antes da modelagem. Registro: [002 — Escopo e ambiente](atualizacoes/002-escopo-e-ambiente.md).
+**03 — Modelagem e regras de preço.** Um catálogo e simulador demonstrativos estão sendo preparados para teste em Docker. O método de preço real, a cobrança dos serviços e exemplos de produtos ainda precisam ser confirmados. Registro: [003 — Catálogo e cálculo](atualizacoes/003-catalogo-e-calculo.md).
 
 ## Próxima etapa
 
-**03 — Modelagem e regras de preço**, após confirmar os exemplos comerciais necessários.
+**04 — Acesso administrativo**, após revisar o recorte de demonstração e definir as regras comerciais.

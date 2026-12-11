@@ -2,12 +2,21 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Product;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
 
 class HomeController extends Controller
 {
     public function __invoke(): View
     {
-        return view('home');
+        $products = Product::query()
+            ->where('is_active', true)
+            ->whereHas('curtainModel', fn (Builder $query): Builder => $query->where('is_active', true))
+            ->with('curtainModel')
+            ->orderBy('name')
+            ->get();
+
+        return view('home', ['products' => $products]);
     }
 }

@@ -10,7 +10,7 @@ Administrador → painel autenticado → Form Requests → controllers → model
 Administrador → upload validado → disco público persistente → imagem na vitrine
 ```
 
-O cálculo fica em uma operação de backend reutilizável pelo endpoint público. Cada simulação deve validar as opções contra o catálogo ativo e retornar valores em centavos, componentes discriminados e total. A fórmula concreta será fechada com a loja antes da implementação. Nenhum valor informado pelo navegador será aceito como preço oficial.
+O cálculo fica em `QuoteCalculator`, usado pelo endpoint público. Cada simulação valida as opções contra o catálogo ativo e retorna valores em centavos, componentes discriminados e total. Os métodos fixo, por m² e por metro linear estão disponíveis no modelo do produto para a demonstração; a regra comercial real será confirmada com a loja. Nenhum valor informado pelo navegador é aceito como preço oficial.
 
 ## Organização prevista
 
@@ -24,6 +24,8 @@ O cálculo fica em uma operação de backend reutilizável pelo endpoint públic
 | Interface | `resources/views/`, `resources/css/`, `resources/js/` |
 | Banco e dados de demonstração | `database/migrations/`, `database/factories/`, `database/seeders/` |
 | Uploads públicos de produtos | `storage/app/public/` com volume Docker |
+
+O recorte demonstrativo tem `curtain_models`, `products` e `product_colors`. Um produto pertence a um modelo e tem cores próprias. O preço do produto e os valores opcionais de serviços ficam em centavos no banco. O cadastro de imagens múltiplas e as configurações comerciais no painel virão nas etapas 05 e 06.
 
 ## Infraestrutura
 

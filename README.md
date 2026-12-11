@@ -12,11 +12,14 @@ docker compose build
 docker compose run --rm --no-deps app php artisan key:generate
 docker compose up -d
 docker compose exec app php artisan migrate --force
+docker compose exec app php artisan db:seed --class=DemoCatalogSeeder
 ```
 
 Acesse `http://localhost:8083`. Os comandos acima geram a chave pelo contêiner e a gravam no `.env` local. Neste diretório, a chave local já foi gerada; nesse caso, `docker compose up --build -d` basta para iniciar a aplicação antes de aplicar migrations.
 
 Altere `MK_PORT` no `.env` para mudar a porta e `MK_DB_PASSWORD` para definir a senha local do PostgreSQL. O banco e as imagens futuras de produtos ficam em volumes separados (`postgres_data` e `product_images`). O banco não expõe porta ao host. Para parar sem apagar dados: `docker compose down`.
+
+O seeder de demonstração é opcional e não faz parte do seeder padrão. Ele cria uma cortina fictícia com três cores e valores ilustrativos. Depois de executá-lo, abra `http://localhost:8083/cortinas/cortina-demonstracao` para testar medidas, cores, instalação e visita. Não use esses valores como tabela comercial da loja.
 
 ## Executar sem Docker
 
