@@ -2,7 +2,7 @@
 
 Status: Em andamento
 Data: 2026-12-11
-Commit: ainda não criado
+Commit: `6930bda` (implementação em andamento)
 
 ## Objetivo
 
