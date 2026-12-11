@@ -20,16 +20,19 @@
             <main class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,420px)] lg:items-start">
                 <div class="flex flex-col gap-6">
                     @if ($product->images->isNotEmpty() || $product->image_path)
-                        <img src="{{ asset('storage/'.($product->images->first()?->path ?? $product->image_path)) }}" alt="{{ $product->images->first()?->alt_text ?: $product->name }}" class="aspect-[4/3] w-full rounded-2xl object-cover">
+                        <img data-product-gallery-main src="{{ asset('storage/'.($product->images->first()?->path ?? $product->image_path)) }}" alt="{{ $product->images->first()?->alt_text ?: $product->name }}" class="aspect-[4/3] w-full rounded-2xl object-cover">
                     @else
                         <div class="flex aspect-[4/3] items-center justify-center rounded-2xl bg-zinc-200 p-8 text-center text-zinc-600">A foto deste produto será cadastrada pela loja.</div>
                     @endif
                     @if ($product->images->count() > 1)
-                        <div class="grid grid-cols-3 gap-3" aria-label="Outras fotos de {{ $product->name }}">
-                            @foreach ($product->images->skip(1) as $image)
-                                <img src="{{ asset('storage/'.$image->path) }}" alt="{{ $image->alt_text ?: $product->name }}" class="aspect-square w-full rounded-lg object-cover">
+                        <div class="grid grid-cols-3 gap-3" role="group" aria-label="Fotos de {{ $product->name }}">
+                            @foreach ($product->images as $image)
+                                <button type="button" data-product-gallery-thumb data-gallery-alt="{{ $image->alt_text ?: $product->name }}" aria-label="Mostrar foto {{ $loop->iteration }} de {{ $product->name }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}" class="overflow-hidden rounded-lg transition hover:ring-2 hover:ring-brand/50 hover:ring-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand {{ $loop->first ? 'ring-2 ring-brand ring-offset-2' : '' }}">
+                                    <img src="{{ asset('storage/'.$image->path) }}" alt="" class="aspect-square w-full object-cover">
+                                </button>
                             @endforeach
                         </div>
+                        <p class="text-xs text-zinc-500">Selecione uma foto para vê-la em destaque.</p>
                     @endif
                     <div class="flex flex-col gap-3">
                         <p class="text-sm font-semibold uppercase tracking-widest text-brand">{{ $product->curtainModel->name }}</p>

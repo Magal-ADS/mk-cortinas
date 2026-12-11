@@ -1,3 +1,5 @@
+import './product-gallery.js';
+
 const form = document.querySelector('#quote-form');
 
 if (form) {

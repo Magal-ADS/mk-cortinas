@@ -22,12 +22,15 @@ Permitir que a loja mantenha modelos, produtos, cores, limites de medidas e foto
 - Vitrine pública usando a galeria e exibindo apenas produtos que tenham modelo e cor ativos.
 - Testes de autorização, validação, persistência, isolamento de fotos e cores e visibilidade pública.
 - Após o teste do usuário, a seleção de fotos ganhou miniaturas, nomes, tamanhos, contagem, avisos de limites e indicação de envio. O pedido veio do feedback visual enviado pelo usuário em 2026-12-11.
+- Após novo teste do usuário, as miniaturas da vitrine viraram controles de galeria: cada foto pode ocupar o destaque, a seleção fica marcada e a primeira miniatura permite voltar à capa.
 
 ## Verificações realizadas
 
 `pint` e `npm run build` passaram. A suíte completa passou com 33 testes e 131 assertions. O Docker foi reconstruído, a migration de `product_images` foi aplicada no PostgreSQL persistente e os contêineres iniciaram com saúde. `/up`, a vitrine e a página do produto demonstrativo responderam 200; uma rota administrativa sem sessão redirecionou ao login.
 
 Para o ajuste da seleção de fotos, `node --check` e o build do Vite passaram; a renderização da tela de edição foi confirmada pelo teste específico do catálogo.
+
+Para a galeria da vitrine, o build e o teste da página passaram. No Chrome com o Docker ativo, a página demonstrativa exibiu três miniaturas; clicar na segunda trocou a imagem principal e clicar na primeira restaurou a capa. A seleção acessível também foi atualizada.
 
 ## Pendências
 
