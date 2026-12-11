@@ -27,6 +27,8 @@ O cálculo fica em `QuoteCalculator`, usado pelo endpoint público. Cada simula�
 
 O recorte demonstrativo tem `curtain_models`, `products` e `product_colors`. Um produto pertence a um modelo e tem cores próprias. O preço do produto e os valores opcionais de serviços ficam em centavos no banco. O cadastro de imagens múltiplas e as configurações comerciais no painel virão nas etapas 05 e 06.
 
+O acesso administrativo usa a sessão padrão do Laravel. O campo `users.is_admin` é falso por padrão; login e gate exigem valor verdadeiro, e as rotas do painel também exigem autenticação. A primeira conta é criada por comando, sem credenciais fixas no repositório.
+
 ## Infraestrutura
 
 O Docker Compose terá aplicação PHP-FPM, servidor web Nginx e PostgreSQL. O banco e as imagens terão volumes separados. Segredos e parâmetros de execução virão de variáveis de ambiente. O ambiente local PHP já existente pode continuar usando SQLite para testes rápidos; o ambiente conteinerizado do MVP usa PostgreSQL.

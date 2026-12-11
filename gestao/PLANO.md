@@ -7,7 +7,7 @@ Fonte dos requisitos: [`ESCOPO.md`](../ESCOPO.md). A ordem abaixo permite entreg
 - [x] ~~**01. Fundação Laravel e rotina de agentes** — Iniciar o projeto em Laravel, organizar o fluxo MVC, instalar o Laravel Boost e adaptar a rotina de `Vaga.io` para acompanhamento de etapas.~~ [Registro](atualizacoes/001-fundacao-laravel.md).
 - [x] ~~**02. Escopo, arquitetura e ambiente Docker** — Documentar MVP, decisões abertas e arquitetura; configurar PHP, Nginx, PostgreSQL e volumes persistentes; aplicar a marca oficial à página inicial.~~ [Registro](atualizacoes/002-escopo-e-ambiente.md).
 - [ ] **03. Modelagem e regras de preço** — Confirmar a fórmula comercial real; criar migrations, models, relações, factories e cálculo com testes de valores e arredondamento. Um recorte demonstrativo com métodos configuráveis e catálogo público está implementado para teste; a regra definitiva depende da loja. [Registro](atualizacoes/003-catalogo-e-calculo.md).
-- [ ] **04. Acesso administrativo** — Implementar login, proteção das rotas, gestão inicial de administradores e testes de acesso.
+- [ ] **04. Acesso administrativo** — Implementar login, proteção das rotas, criação inicial de administradores e testes de acesso. Implementado; aguarda teste e aceite do usuário. [Registro](atualizacoes/004-acesso-administrativo.md).
 - [ ] **05. Catálogo no painel** — Gerenciar modelos, produtos, disponibilidade, descrições, cores, medidas e imagens persistentes com validação.
 - [ ] **06. Configurações comerciais** — Permitir configurar preços e critérios de precificação, instalação e visita técnica pelo painel, conforme as regras aprovadas.
 - [ ] **07. Vitrine pública** — Mostrar catálogo ativo e imagens em ambiente decorado com identidade visual responsiva.

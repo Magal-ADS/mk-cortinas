@@ -31,4 +31,4 @@ As opções de instalação e visita são selecionáveis na demonstração. O pr
 
 ## Pendências
 
-Confirmar fórmula e preços reais, política de instalação e visita, exemplos de produtos e avaliação do usuário. Só então marcar a etapa como concluída.
+O usuário aprovou o recorte demonstrativo em 2026-12-11. Confirmar fórmula e preços reais, política de instalação e visita e exemplos de produtos. A etapa permanece parcialmente aberta enquanto essas regras não estiverem definidas.

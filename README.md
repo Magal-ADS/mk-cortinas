@@ -21,6 +21,16 @@ Altere `MK_PORT` no `.env` para mudar a porta e `MK_DB_PASSWORD` para definir a 
 
 O seeder de demonstração é opcional e não faz parte do seeder padrão. Ele cria uma cortina fictícia com três cores e valores ilustrativos. Depois de executá-lo, abra `http://localhost:8083/cortinas/cortina-demonstracao` para testar medidas, cores, instalação e visita. Não use esses valores como tabela comercial da loja.
 
+## Acesso administrativo
+
+O login fica em `http://localhost:8083/admin/login`. Crie a primeira conta pelo comando abaixo. A senha é gerada aleatoriamente e exibida uma vez no terminal; guarde-a para entrar no painel.
+
+```bash
+docker compose exec app php artisan admin:create admin@exemplo.com --name="Administrador" --generate-password
+```
+
+Sem `--generate-password`, o comando solicita uma senha de pelo menos 12 caracteres sem mostrá-la enquanto é digitada. Nenhuma conta administrativa padrão é criada pelas migrations ou pelo seeder do catálogo. O painel atual mostra a base de acesso e os totais; o cadastro de produtos virá nas próximas etapas.
+
 ## Executar sem Docker
 
 Requisitos: PHP 8.3+, Composer, Node.js e um PostgreSQL acessível. Ajuste `DB_HOST` e as demais variáveis `DB_*` no `.env` para o banco local.
