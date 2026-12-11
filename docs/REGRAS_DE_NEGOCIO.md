@@ -139,16 +139,43 @@ Medidas intermediárias (inclusive 2,80 m), medidas acima de 4,00 m, outros tipo
 
 **Status: PARCIALMENTE VALIDADO.**
 
-**Origem:** dois orçamentos completos e observações verbais atribuídos à Tati na consolidação de 2026-12-11.
+**Origem:** dois orçamentos completos e observações verbais da consolidação inicial; tabela de instalação fornecida diretamente pela Tati e encaminhada pelo usuário em 2026-12-11. A redação original da última linha foi preservada abaixo.
 
-A instalação varia com a **largura do varão/cortina** e a **altura da cortina**. Valores confirmados nos exemplos:
+A instalação varia com a **largura do varão/cortina** e a **altura da cortina**. Os dois valores dos orçamentos completos anteriores permanecem validados para seus pontos exatos:
 
 | Largura | Altura | Instalação |
 |---:|---:|---:|
-| 2,00 m | 2,60 m | R$ 80,00 |
-| 2,00 m | 3,00 m | R$ 90,00 |
+| 2,00 m | 2,60 m | R$ 80,00 — CT-001 |
+| 2,00 m | 3,00 m | R$ 90,00 — CT-002 |
 
-Tati mencionou verbalmente R$ 100,00 para varão de 3,00 m (aparentemente até 3,00 m de altura), acréscimos de R$ 10,00 conforme aumentem as dimensões e alturas de 3,10 m e 3,20 m como exemplos. Essas falas **não** compõem uma fórmula completa. Aguardar a tabela específica de instalação prometida pela Tati antes de automatizar a regra definitiva. **Casos confirmados:** CT-001 e CT-002.
+#### Tabela recebida da Tati
+
+As linhas abaixo registram os **valores informados**, sem transformar as expressões “até”, “de 5 a 6” ou “acima” em limites operacionais. A inclusão dos extremos, a largura/altura mínima implícita, as medidas entre linhas e eventuais combinações sobrepostas ainda precisam ser confirmadas.
+
+| Largura informada | Altura informada | Instalação |
+|---|---|---:|
+| 2,00 m | 2,90 m | R$ 80,00 |
+| 2,00 m | 3,20 m | R$ 90,00 |
+| 2,00 m | 3,50 m até 4,50 m | R$ 100,00 |
+| 3,00 m | 2,90 m | R$ 100,00 |
+| 3,00 m | 3,00 m até 4,00 m | R$ 150,00 |
+| 3,50 m | 3,00 m | R$ 150,00 |
+| 3,50 m | 4,50 m | R$ 180,00 |
+| 3,50 m | 6,00 m | R$ 250,00 |
+| 4,00 m | 3,00 m | R$ 180,00 |
+| 4,00 m | 5,00 m | R$ 200,00 |
+| 4,00 m | 6,00 m | R$ 300,00 |
+| De 5 a 6 m | Até 3,50 m | R$ 350,00 |
+
+Última linha, **transcrição literal** da mensagem original, com escopo ambíguo: “acima de 5 e 6m larg e acima 4m R$450,00”. O valor informado é **R$ 450,00**, mas ainda não está definido se a largura começa acima de 5 m, acima de 6 m, ou outra condição. Não criar uma faixa a partir dessa frase sem esclarecimento.
+
+#### Divergência e limites em aberto
+
+A fala anterior indicava **R$ 100,00 para varão de 3,00 m**, aparentemente até 3,00 m de altura. A tabela nova indica **R$ 150,00 no ponto 3,00 × 3,00 m**. A fala anterior fica **EM REVISÃO**, sem ser apagada ou tratada como substituída, até a Tati esclarecer a diferença. Os comentários verbais sobre acréscimos de R$ 10,00, 3,10 m e 3,20 m também não definem fórmula geral.
+
+Não arredondar automaticamente largura ou altura para a próxima linha. Nem a tabela nova nem os dois casos antigos definem como precificar, por exemplo, 2,00 × 3,10 m, 3,25 × 3,00 m ou medidas fora das referências. **RN-007 permanece PARCIALMENTE VALIDADA**; CT-001 e CT-002 mantêm seus totais finais validados. CT-003 e CT-004 continuam sem instalação final confirmada. Ver [P-004 e P-014 a P-016](PENDENCIAS.md).
+
+**Sugestão técnica, ainda não aprovada como regra comercial:** uma tabela administrativa de instalação com `largura_minima`, `largura_maxima`, `altura_minima`, `altura_maxima`, `valor_instalacao` e `status`. Antes de implementá-la, definir a semântica dos limites e validar contra faixas conflitantes ou sobrepostas. Quando nenhuma faixa cobrir a medida, o sistema deverá ter um tratamento explícito a ser decidido com a loja; não inventar preço ou seleção automática de faixa.
 
 ### RN-008 — Composição do total
 

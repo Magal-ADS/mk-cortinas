@@ -30,3 +30,5 @@ Os 14 testes específicos do painel passaram com 85 assertions. A suíte complet
 Confirmar fórmula real, política de cobrança e escolha dos serviços com a loja. O recorte configurável está pronto para avaliação do usuário.
 
 Em 2026-12-11 o usuário enviou uma consolidação detalhada das regras da Tati e determinou uma rodada **somente de documentação**. A referência comercial passou a ser `docs/REGRAS_DE_NEGOCIO.md`; não houve alteração funcional nesta rodada. As diferenças do simulador demonstrativo estão em `docs/PENDENCIAS.md`.
+
+Depois, no mesmo dia, a Tati forneceu uma tabela de instalação. Os valores foram registrados em RN-007 e CT-005, com limites intermediários e a divergência de 3,00 × 3,00 m ainda pendentes. Nenhuma funcionalidade foi implementada nesta atualização documental.

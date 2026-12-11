@@ -10,6 +10,7 @@ Origem: exemplos da Tati consolidados pelo usuário em 2026-12-11. Os cálculos 
 | CT-002 | **VALIDADO**: total final | **R$ 1.070,00** |
 | CT-003 | **VALIDADO**: consumo e cortina; total final HIPÓTESE | R$ 450,00 de cortina; R$ 620,00 hipotéticos no total |
 | CT-004 | **PARCIALMENTE VALIDADO**: consumo e subtotal sem instalação | R$ 912,50 de subtotal; total final pendente |
+| CT-005 | **PARCIALMENTE VALIDADO**: referências de instalação recebidas | Valores da RN-007; limites de faixa e conflito em 3,00 × 3,00 m pendentes |
 
 ## CT-001 — Ilhós tradicional, varão simples, com inversão
 
@@ -104,6 +105,28 @@ Subtotal sem instalação = R$ 812,50 + R$ 100,00 = R$ 912,50
 
 **Subtotal documentado: R$ 912,50.** Não fixar um total final até a instalação ser confirmada. Este caso deve impedir que a fórmula rejeitada `ceil((3,00 × 2) / 2,90)` produza incorretamente **3 partes**.
 
+## CT-005 — Matriz de instalação recebida da Tati
+
+**Status: PARCIALMENTE VALIDADO.** Os valores foram fornecidos diretamente pela Tati; a cobertura e os limites entre as linhas não foram definidos. Este caso documenta referências para testes futuros, **sem** selecionar uma faixa para medidas intermediárias. Relacionado a RN-007 e P-004, P-014 a P-016.
+
+| Largura informada | Altura informada | Valor informado | Observação |
+|---|---|---:|---|
+| 2,00 m | 2,90 m | R$ 80,00 | Ponto informado. |
+| 2,00 m | 3,20 m | R$ 90,00 | Ponto informado. |
+| 2,00 m | 3,50 m até 4,50 m | R$ 100,00 | Limites e intervalos internos a confirmar. |
+| 3,00 m | 2,90 m | R$ 100,00 | Ponto informado. |
+| 3,00 m | 3,00 m até 4,00 m | R$ 150,00 | **EM REVISÃO** no ponto 3,00 × 3,00 m: fala anterior citava R$ 100,00. |
+| 3,50 m | 3,00 m | R$ 150,00 | Ponto informado. |
+| 3,50 m | 4,50 m | R$ 180,00 | Ponto informado. |
+| 3,50 m | 6,00 m | R$ 250,00 | Ponto informado. |
+| 4,00 m | 3,00 m | R$ 180,00 | Ponto informado. |
+| 4,00 m | 5,00 m | R$ 200,00 | Ponto informado. |
+| 4,00 m | 6,00 m | R$ 300,00 | Ponto informado. |
+| De 5 a 6 m | Até 3,50 m | R$ 350,00 | Largura e altura mínima/limites a confirmar. |
+| “acima de 5 e 6m larg” | “acima 4m” | R$ 450,00 | Transcrição ambígua; não há condição operacional definida. |
+
+**Regressão obrigatória:** CT-001 (2,00 × 2,60 m → instalação de R$ 80,00; total de **R$ 710,00**) e CT-002 (2,00 × 3,00 m → instalação de R$ 90,00; total de **R$ 1.070,00**) permanecem validados e não são substituídos pela nova tabela. CT-003 continua com total hipotético e CT-004 continua sem valor final de instalação. Não gerar resultado para 2,00 × 3,10 m, 3,25 × 3,00 m ou outras lacunas por arredondamento automático.
+
 ## Próximos casos a obter
 
-Quando P-001 a P-009 forem respondidos, registrar exemplos da Tati para: pouco franzida com inversão; medidas intermediárias de varão; larguras acima de 4,00 m; transição de altura imediatamente acima de 2,60 m; limites aceitos; arredondamento de centavos; instalação por outras larguras e alturas; visita técnica. Não atribuir resultados esperados antes da validação comercial.
+Quando P-001 a P-009 e P-014 a P-016 forem respondidos, registrar exemplos da Tati para: pouco franzida com inversão; medidas intermediárias de varão; larguras acima de 4,00 m; transição de altura imediatamente acima de 2,60 m; limites aceitos; arredondamento de centavos; instalação entre os pontos da tabela; visita técnica. Não atribuir resultados esperados antes da validação comercial.

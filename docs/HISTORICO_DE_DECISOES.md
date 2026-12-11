@@ -20,10 +20,20 @@ Atualizado em: 2026-12-11. Entradas novas devem ser **acrescentadas**; não apag
 | DEC-010 | Total soma cortina, varão, instalação e outros serviços aplicáveis; **VALIDADO para os exemplos**. | Demonstração somava somente produto e serviços selecionados → composição comercial inclui varão e instalação. | Totais confirmados de CT-001 e CT-002. | RN-008; CT-001 e CT-002. |
 | DEC-011 | Ocultar **preço individual da instalação** da vitrine e da API pública; comunicar “Instalação inclusa”; **VALIDADO**. | `ESCOPO.md` propunha linha monetária separada e o simulador demonstrativo a expõe → nova regra comercial substitui essa proposta pública; visão administrativa continua detalhada. | Orientação da Tati transmitida pelo usuário. O serviço compõe o total e não deve ser chamado de gratuito. **Nenhuma alteração funcional foi feita nesta rodada.** | RN-009; apresentação de CT-001 e CT-002; lacuna G-004. |
 
+## 2026-12-11 — Nova tabela de instalação da Tati
+
+**Origem desta rodada:** tabela e frase original sobre R$ 450,00 fornecidas diretamente pela Tati e encaminhadas pelo usuário em 2026-12-11. Limites das faixas e medidas intermediárias ainda não foram validados.
+
+| ID | Decisão e status | Situação anterior → registro atual | Motivo / evidência | Regras e casos |
+|---|---|---|---|---|
+| DEC-012 | Registrar os valores da nova tabela de instalação; RN-007 segue **PARCIALMENTE VALIDADA**. | Havia dois pontos completos confirmados e observações verbais; agora há mais valores por largura e altura, inclusive expressões de faixa ainda ambíguas. Os pontos anteriores **não foram substituídos**. | Nova tabela direta da Tati. A tabela não informa como cobrir todas as medidas nem se os extremos pertencem às faixas. | RN-007; CT-001 e CT-002 preservados; CT-005 novo. |
+| DEC-013 | Divergência em **3,00 × 3,00 m** fica **EM REVISÃO**. | Fala anterior: aparentemente R$ 100,00 para varão de 3,00 m até 3,00 m de altura. Tabela atual: R$ 150,00 para 3,00 m de largura e de 3,00 m até 4,00 m de altura. | A Tati precisa esclarecer se houve correção de preço, outra condição ou interpretação incorreta da fala. Nenhum dos registros foi apagado. | RN-007; P-014; CT-005. |
+| DEC-014 | Tabela administrativa por limites mínimos e máximos é **HIPÓTESE técnica**, sem implementação. | Antes não havia estrutura proposta para a instalação variável → sugeridos largura mínima/máxima, altura mínima/máxima, valor e status, com checagem de sobreposições e lacunas. | Pedido explícito do usuário para preparar a modelagem sem decidir faixas ou tratamento de medidas não cobertas. | RN-007; P-004, P-015, P-016; CT-005. |
+
 ## Como registrar uma próxima resposta
 
 1. Identifique a origem direta: mensagem, áudio transcrito, imagem de tabela ou decisão técnica, com data ou referência disponível.
 2. Compare a resposta com a regra e a pendência existentes. Separe fato confirmado, interpretação e hipótese.
 3. Atualize [REGRAS_DE_NEGOCIO.md](REGRAS_DE_NEGOCIO.md), [PENDENCIAS.md](PENDENCIAS.md) e [CASOS_DE_TESTE.md](CASOS_DE_TESTE.md) conforme o impacto.
-4. Acrescente uma entrada `DEC-012` em diante aqui. Se houver mudança, registre expressamente o texto ou comportamento anterior, o novo, o motivo e os casos afetados. Marque a regra antiga como **SUBSTITUÍDO** ou **EM REVISÃO** sem removê-la silenciosamente.
+4. Acrescente uma entrada `DEC-015` em diante aqui. Se houver mudança, registre expressamente o texto ou comportamento anterior, o novo, o motivo e os casos afetados. Marque a regra antiga como **SUBSTITUÍDO** ou **EM REVISÃO** sem removê-la silenciosamente.
 5. Resuma ao usuário o que mudou, o que continua aberto e, se útil, proponha uma mensagem curta para validar dúvidas restantes com a Tati.
