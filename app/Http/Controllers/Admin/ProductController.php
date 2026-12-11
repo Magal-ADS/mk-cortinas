@@ -26,8 +26,10 @@ class ProductController extends Controller
 
     public function store(SaveProductRequest $request): RedirectResponse
     {
-        $attributes = $request->safe()->except('unit_price');
+        $attributes = $request->safe()->except(['unit_price', 'installation_price', 'technical_visit_price']);
         $attributes['unit_price_cents'] = $request->unitPriceCents();
+        $attributes['installation_price_cents'] = $request->installationPriceCents();
+        $attributes['technical_visit_price_cents'] = $request->technicalVisitPriceCents();
         $product = Product::query()->create($attributes);
 
         return redirect()->route('admin.products.edit', $product)->with('status', 'Produto cadastrado. Adicione cores e fotos antes de divulgá-lo.');
@@ -42,8 +44,10 @@ class ProductController extends Controller
 
     public function update(SaveProductRequest $request, Product $product): RedirectResponse
     {
-        $attributes = $request->safe()->except('unit_price');
+        $attributes = $request->safe()->except(['unit_price', 'installation_price', 'technical_visit_price']);
         $attributes['unit_price_cents'] = $request->unitPriceCents();
+        $attributes['installation_price_cents'] = $request->installationPriceCents();
+        $attributes['technical_visit_price_cents'] = $request->technicalVisitPriceCents();
         $product->update($attributes);
 
         return redirect()->route('admin.products.edit', $product)->with('status', 'Produto atualizado.');

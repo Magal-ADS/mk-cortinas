@@ -89,6 +89,87 @@ class AdminCatalogTest extends TestCase
         $this->assertDatabaseMissing('products', ['name' => 'Cortina inválida']);
     }
 
+    public function test_service_prices_saved_in_admin_change_quote_and_can_be_cleared(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $model = CurtainModel::factory()->create();
+        $input = [
+            'curtain_model_id' => $model->id,
+            'name' => 'Cortina com serviços',
+            'pricing_method' => 'fixed',
+            'unit_price' => '850.00',
+            'installation_price' => '150.50',
+            'technical_visit_price' => '0',
+            'min_width_cm' => 80,
+            'max_width_cm' => 500,
+            'min_height_cm' => 100,
+            'max_height_cm' => 400,
+            'is_active' => '1',
+        ];
+
+        $this->actingAs($admin)->post(route('admin.products.store'), $input)->assertRedirect();
+
+        $product = Product::query()->where('slug', 'cortina-com-servicos')->firstOrFail();
+        $color = ProductColor::factory()->for($product)->create();
+        $this->assertSame(15050, $product->installation_price_cents);
+        $this->assertSame(0, $product->technical_visit_price_cents);
+
+        $quoteInput = [
+            'color_id' => $color->id,
+            'width_cm' => 200,
+            'height_cm' => 150,
+            'include_installation' => true,
+            'include_technical_visit' => true,
+        ];
+
+        $this->postJson(route('quotes.calculate', $product), $quoteInput)
+            ->assertOk()
+            ->assertJsonPath('items.1.amount_cents', 15050)
+            ->assertJsonPath('items.2.amount_cents', 0)
+            ->assertJsonPath('total_cents', 100050);
+
+        $this->actingAs($admin)->put(route('admin.products.update', $product), [
+            ...$input,
+            'installation_price' => '',
+            'technical_visit_price' => '',
+        ])->assertRedirect();
+
+        $product->refresh();
+        $this->assertNull($product->installation_price_cents);
+        $this->assertNull($product->technical_visit_price_cents);
+        $this->get(route('products.show', $product))
+            ->assertOk()
+            ->assertDontSee('Incluir instalação na simulação')
+            ->assertDontSee('Incluir visita técnica na simulação');
+        $this->postJson(route('quotes.calculate', $product), $quoteInput)
+            ->assertOk()
+            ->assertJsonPath('total_cents', 85000)
+            ->assertJsonCount(1, 'items');
+    }
+
+    public function test_invalid_service_price_does_not_change_product(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $product = Product::factory()->create();
+
+        $this->actingAs($admin)->put(route('admin.products.update', $product), [
+            'curtain_model_id' => $product->curtain_model_id,
+            'name' => $product->name,
+            'pricing_method' => 'fixed',
+            'unit_price' => '100.00',
+            'installation_price' => '10.999',
+            'technical_visit_price' => '-5',
+            'min_width_cm' => 80,
+            'max_width_cm' => 500,
+            'min_height_cm' => 100,
+            'max_height_cm' => 400,
+            'is_active' => '1',
+        ])->assertSessionHasErrors(['installation_price', 'technical_visit_price']);
+
+        $this->assertSame(15000, $product->fresh()->installation_price_cents);
+        $this->assertSame(5000, $product->fresh()->technical_visit_price_cents);
+    }
+
     public function test_administrator_can_edit_product_and_deactivate_it_in_the_storefront(): void
     {
         $admin = User::factory()->admin()->create();

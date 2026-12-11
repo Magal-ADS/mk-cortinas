@@ -25,7 +25,7 @@ O cálculo fica em `QuoteCalculator`, usado pelo endpoint público. Cada simula�
 | Banco e dados de demonstração | `database/migrations/`, `database/factories/`, `database/seeders/` |
 | Uploads públicos de produtos | `storage/app/public/` com volume Docker |
 
-O recorte demonstrativo tem `curtain_models`, `products` e `product_colors`. Um produto pertence a um modelo e tem cores próprias. O preço do produto e os valores opcionais de serviços ficam em centavos no banco. O cadastro de imagens múltiplas e as configurações comerciais no painel virão nas etapas 05 e 06.
+O recorte demonstrativo tem `curtain_models`, `products` e `product_colors`. Um produto pertence a um modelo e tem cores próprias. O preço do produto e os valores opcionais de serviços ficam em centavos no banco. O painel permite configurar o método e preço base demonstrativos, além dos valores opcionais de instalação e visita por produto. A política comercial definitiva aguarda confirmação da loja.
 
 O acesso administrativo usa a sessão padrão do Laravel. O campo `users.is_admin` é falso por padrão; login e gate exigem valor verdadeiro, e as rotas do painel também exigem autenticação. A primeira conta é criada por comando, sem credenciais fixas no repositório.
 

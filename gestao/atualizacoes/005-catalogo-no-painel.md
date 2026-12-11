@@ -1,6 +1,6 @@
 # Atualização 05 — Catálogo no painel
 
-Status: Em andamento
+Status: Concluída e aceita pelo usuário em 2026-12-11
 Data: 2026-12-11
 Commit principal: `c5a3ea3`
 
@@ -34,4 +34,4 @@ Para a galeria da vitrine, o build e o teste da página passaram. No Chrome com 
 
 ## Pendências
 
-Testar o fluxo no Docker e receber a avaliação do usuário.
+Nenhuma pendência técnica desta etapa. O usuário confirmou o fluxo após testar a seleção de fotos e a galeria.

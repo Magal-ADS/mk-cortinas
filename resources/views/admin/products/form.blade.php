@@ -42,6 +42,16 @@
             </label>
         </div>
         <fieldset class="grid gap-5 rounded-xl border border-zinc-200 p-4 sm:grid-cols-2">
+            <legend class="px-1 text-sm font-semibold">Serviços opcionais (demonstração)</legend>
+            <label class="flex flex-col gap-2 text-sm font-medium">Instalação (R$)
+                <input name="installation_price" type="number" inputmode="decimal" min="0" step="0.01" value="{{ old('installation_price', $product->installation_price_cents === null ? '' : number_format($product->installation_price_cents / 100, 2, '.', '')) }}" placeholder="Sem valor cadastrado" class="rounded-lg border border-zinc-300 px-3 py-3 text-base">
+            </label>
+            <label class="flex flex-col gap-2 text-sm font-medium">Visita técnica (R$)
+                <input name="technical_visit_price" type="number" inputmode="decimal" min="0" step="0.01" value="{{ old('technical_visit_price', $product->technical_visit_price_cents === null ? '' : number_format($product->technical_visit_price_cents / 100, 2, '.', '')) }}" placeholder="Sem valor cadastrado" class="rounded-lg border border-zinc-300 px-3 py-3 text-base">
+            </label>
+            <p class="text-xs leading-5 text-zinc-600 sm:col-span-2">Deixe em branco para não oferecer o serviço na simulação. Use 0 para oferecer sem cobrança. Os valores são configurados por produto até a loja definir a política final.</p>
+        </fieldset>
+        <fieldset class="grid gap-5 rounded-xl border border-zinc-200 p-4 sm:grid-cols-2">
             <legend class="px-1 text-sm font-semibold">Medidas aceitas (cm)</legend>
             <label class="flex flex-col gap-2 text-sm font-medium">Largura mínima
                 <input name="min_width_cm" type="number" min="1" max="10000" required value="{{ old('min_width_cm', $product->min_width_cm ?? 80) }}" class="rounded-lg border border-zinc-300 px-3 py-3 text-base">
