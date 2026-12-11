@@ -2,7 +2,7 @@
 
 Atualizado em: 2026-12-11
 
-Origem: exemplos da Tati consolidados pelo usuário em 2026-12-11. Os cálculos abaixo são **referências documentais**, não testes automatizados nem indicação de que o código atual os atende. Medidas em metros, consumo em metros lineares e valores em reais. Regras: [REGRAS_DE_NEGOCIO.md](REGRAS_DE_NEGOCIO.md).
+Origem: exemplos da Tati consolidados pelo usuário, tabela de instalação e três respostas posteriores encaminhadas em 2026-12-11. Os cálculos abaixo são **referências documentais**, não testes automatizados nem indicação de que o código atual os atende. Medidas em metros, consumo em metros lineares e valores em reais. Regras: [REGRAS_DE_NEGOCIO.md](REGRAS_DE_NEGOCIO.md).
 
 | Caso | Situação do resultado | Valor |
 |---|---|---:|
@@ -11,6 +11,10 @@ Origem: exemplos da Tati consolidados pelo usuário em 2026-12-11. Os cálculos 
 | CT-003 | **VALIDADO**: consumo e cortina; total final HIPÓTESE | R$ 450,00 de cortina; R$ 620,00 hipotéticos no total |
 | CT-004 | **PARCIALMENTE VALIDADO**: consumo e subtotal sem instalação | R$ 912,50 de subtotal; total final pendente |
 | CT-005 | **PARCIALMENTE VALIDADO**: referências de instalação recebidas | Valores da RN-007; limites de faixa e conflito em 3,00 × 3,00 m pendentes |
+| CT-006 | **VALIDADO para seleção de varão**: 2,80 m usa tamanho 3,00 m | R$ 100,00 na tabela cromada 28 mm |
+| CT-007 | **VALIDADO para seleção de varão**: 3,50 m usa tamanho 4,00 m | R$ 150,00 na tabela cromada 28 mm; seleção física em revisão |
+| CT-008 | **VALIDADO para o exemplo de varão**: 5,00 m usa duas barras de 2,50 m | R$ 180,00 na tabela cromada 28 mm |
+| CT-009 | **EM REVISÃO**: larguras informadas para tecido e opção ×3 | Sem total esperado; divergências e parâmetros pendentes |
 
 ## CT-001 — Ilhós tradicional, varão simples, com inversão
 
@@ -127,6 +131,32 @@ Subtotal sem instalação = R$ 812,50 + R$ 100,00 = R$ 912,50
 
 **Regressão obrigatória:** CT-001 (2,00 × 2,60 m → instalação de R$ 80,00; total de **R$ 710,00**) e CT-002 (2,00 × 3,00 m → instalação de R$ 90,00; total de **R$ 1.070,00**) permanecem validados e não são substituídos pela nova tabela. CT-003 continua com total hipotético e CT-004 continua sem valor final de instalação. Não gerar resultado para 2,00 × 3,10 m, 3,25 × 3,00 m ou outras lacunas por arredondamento automático.
 
+## CT-006 — Medida intermediária de varão: 2,80 m
+
+**Status: VALIDADO para a escolha do tamanho comercial; preço derivado da tabela cromada 28 mm.** Tati confirmou explicitamente **2,80 m → varão de 3,00 m**. A tabela da RN-006 informa **R$ 100,00** para 3,00 m. Este é apenas um caso do **varão**; não define o cálculo do tecido, a instalação ou o total de um orçamento. Relacionado a RN-006 e P-003, P-020.
+
+## CT-007 — Medida de 3,50 m de varão
+
+**Status: VALIDADO para a escolha informada; critério comercial em revisão.** Tati confirmou explicitamente **3,50 m → varão de 4,00 m**, cujo preço na tabela cromada 28 mm é **R$ 150,00**. A mesma tabela também contém uma linha para varão de **3,50 m por R$ 150,00**; o preço coincide, mas a escolha do tamanho comercial requer esclarecimento. Não inferir preço de tecido ou instalação. Relacionado a RN-006 e P-020.
+
+## CT-008 — Varão de 5,00 m com duas barras
+
+**Status: VALIDADO para o exemplo informado; sem regra geral para outras larguras.** Tati especificou **duas barras de 2,50 m** para 5,00 m. A tabela cromada 28 mm informa **R$ 90,00** por barra de 2,50 m; portanto, **2 × R$ 90,00 = R$ 180,00** para o conjunto do exemplo. Não concluir que exatamente 4,00 m ou qualquer outra largura usa a mesma decomposição. Relacionado a RN-006 e P-003, P-020.
+
+## CT-009 — Cenários ainda sem resultado comercial fechado
+
+**Status: EM REVISÃO; não são testes com total esperado.** Preservar os dados originais para construir casos validados após resposta da Tati:
+
+| Entrada ou cenário | Registro recebido | Por que não há resultado esperado definitivo |
+|---|---|---|
+| Largura 4,00 m, sem inversão | “8,70 e 10,80m larg” | Falta associar cada opção ao franzimento; 10,80 m não é múltiplo de 2,90 m. |
+| Largura 5,00 m, sem inversão | “10,80m larg” | 10,80 m não é múltiplo de 2,90 m; não há quantidade de partes validada. |
+| Largura 6,00 m, sem inversão | “13,60m larg” | 13,60 m não é múltiplo de 2,90 m; não há quantidade de partes validada. |
+| Largura exatamente 2,00 m | “até 2m” e “de 2m a 3m” | As expressões se sobrepõem; CT-002/CT-003 continuam válidos nos seus franzimentos específicos. |
+| Com inversão e franzimento ×3 | Multiplicador 3 informado | Confirmar margem adicional e nome comercial antes de calcular consumo e preço final. |
+
+Como referência aritmética, quatro partes de 2,90 m produzem **11,60 m**, e cinco produzem **14,50 m**. Não substituir por esses valores os **10,80 m** e **13,60 m** enviados pela Tati. Relacionado a RN-001 a RN-004 e P-017 a P-019.
+
 ## Próximos casos a obter
 
-Quando P-001 a P-009 e P-014 a P-016 forem respondidos, registrar exemplos da Tati para: pouco franzida com inversão; medidas intermediárias de varão; larguras acima de 4,00 m; transição de altura imediatamente acima de 2,60 m; limites aceitos; arredondamento de centavos; instalação entre os pontos da tabela; visita técnica. Não atribuir resultados esperados antes da validação comercial.
+Quando P-001 a P-009 e P-014 a P-020 forem respondidos, registrar exemplos da Tati para: franzimento ×3 com inversão; partes e opções de franzimento sem inversão nas larguras intermediárias; composição de varões em outras larguras acima de 4,00 m; transição de altura imediatamente acima de 2,60 m; limites aceitos; arredondamento de centavos; instalação entre os pontos da tabela; visita técnica. Não atribuir resultados esperados antes da validação comercial.

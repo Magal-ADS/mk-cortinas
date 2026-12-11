@@ -46,7 +46,7 @@ Vermelho nos destaques e ações, branco como base e preto pontual para texto e 
 
 ## Estado do levantamento
 
-A primeira modalidade documentada é **`ILHOS_TRADICIONAL_VARAO_SIMPLES`**, com inversão de tecido até 2,60 m de altura e sem inversão acima desse limite. Há dois resultados finais validados pela Tati: [CT-001 e CT-002](CASOS_DE_TESTE.md). A [RN-007](REGRAS_DE_NEGOCIO.md#rn-007--preço-da-instalação) já registra a tabela de instalação recebida, mas os limites e medidas intermediárias permanecem em [PENDENCIAS.md](PENDENCIAS.md), assim como a tabela de partes. Nenhuma dessas novas regras foi implementada nesta etapa de documentação.
+A primeira modalidade documentada é **`ILHOS_TRADICIONAL_VARAO_SIMPLES`**, com inversão de tecido até 2,60 m de altura e sem inversão acima desse limite. Há dois resultados finais validados pela Tati: [CT-001 e CT-002](CASOS_DE_TESTE.md). Novas respostas confirmam multiplicadores ×2 usual e ×3 para mais franzimento, o próximo tamanho comercial de varão para medidas intermediárias e duas barras de 2,50 m no exemplo de 5,00 m. A tabela de larguras para tecido ainda contém divergências com a padronização de 2,90 m por parte. A [RN-007](REGRAS_DE_NEGOCIO.md#rn-007--preço-da-instalação) registra a tabela de instalação recebida; seus limites e medidas intermediárias continuam em [PENDENCIAS.md](PENDENCIAS.md). Nenhuma dessas novas regras foi implementada nesta etapa de documentação.
 
 ## Outros registros do repositório
 

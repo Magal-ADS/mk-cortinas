@@ -27,13 +27,13 @@ Medidas de cálculo são expressas em **metros**: 40 cm = 0,40 m; 60 cm = 0,60 m
 
 ### RN-001 — Cálculo com inversão do tecido
 
-**Status: VALIDADO para o cálculo padrão apresentado.**
+**Status: VALIDADO para o padrão ×2; PARCIALMENTE VALIDADO para o franzimento ×3, cuja margem ainda não foi confirmada.**
 
-**Origem:** cálculo e parâmetros atribuídos à Tati na consolidação de 2026-12-11.
+**Origem:** cálculo e parâmetros atribuídos à Tati na consolidação de 2026-12-11; resposta original posterior: “QUALQUER TAMANHO DE VARÃO SÓ MULTIPLICAR POR 2, NÃO TEM SEGREDO. Se o cliente quiser mais franzido multiplica por 3, mas geralmente a maioria só sai o dobro.”
 
 **Aplica-se:** altura final menor ou igual a 2,60 m, nesta modalidade.
 
-A peça, originalmente com aproximadamente 3 m de largura, é invertida: essa largura passa a servir como altura e permite consumo horizontal contínuo. Parâmetros confirmados para o padrão: multiplicador de franzimento **2** e margem fixa **0,40 m**.
+A peça, originalmente com aproximadamente 3 m de largura, é invertida: essa largura passa a servir como altura e permite consumo horizontal contínuo. Para o franzimento usual, a Tati confirmou multiplicador **2** para qualquer largura de varão, dentro das medidas aceitas para esta modalidade. A margem fixa de **0,40 m** está validada para esse cálculo padrão. Se o cliente quiser mais franzimento, a Tati informou multiplicador **3**; ainda falta confirmar se os **0,40 m** permanecem iguais nessa opção.
 
 ```text
 consumo_tecido = (largura_varao × multiplicador) + margem
@@ -41,13 +41,13 @@ consumo_padrao = (largura_varao × 2) + 0,40 m
 valor_cortina = consumo_tecido × preco_metro
 ```
 
-O multiplicador para outros níveis de franzimento não está validado. A associação definitiva do multiplicador 2 ao rótulo comercial “bem franzida” também deve ser confirmada; não generalizar a fórmula padrão para “pouco franzida”. **Caso validado:** CT-001.
+Para a opção extra, apenas `multiplicador = 3` está confirmado; `consumo_extra = (largura_varao × 3) + margem_extra`, com `margem_extra` **PENDENTE**. A resposta foi dada em termos amplos, mas aqui está registrada para a situação **com inversão**; não aplicá-la automaticamente ao cálculo por partes sem inversão. A associação com os rótulos anteriores “pouco franzida” e “bem franzida” continua **EM REVISÃO**. **Caso validado sem alteração:** CT-001.
 
 ### RN-002 — Cálculo sem inversão do tecido
 
 **Status: PARCIALMENTE VALIDADO** — fórmulas e parâmetros abaixo confirmados; seleção da quantidade de partes depende de RN-003.
 
-**Origem:** explicação e padronização atribuídas à Tati na consolidação de 2026-12-11.
+**Origem:** explicação e padronização atribuídas à Tati na consolidação de 2026-12-11; nova tabela de larguras enviada em resposta posterior.
 
 **Aplica-se:** altura final superior a 2,60 m, nesta modalidade.
 
@@ -73,11 +73,13 @@ valor_cortina = consumo_tecido × preco_metro
 
 Emendar as partes ou mantê-las separadas é decisão de produção posterior e não altera estas fórmulas de consumo. **Casos:** CT-002, CT-003 e CT-004.
 
+A nova resposta cita **10,80 m** e **13,60 m** de largura disponível em algumas medidas. Esses valores não são múltiplos de 2,90 m: quatro partes padronizadas seriam **11,60 m** e cinco seriam **14,50 m**. A divergência fica **EM REVISÃO**. Não alterar a tabela de múltiplos acima, corrigir a resposta da Tati por conta própria ou converter 10,80 m/13,60 m em quantidade de partes antes do esclarecimento. A transcrição integral está na RN-003.
+
 ### RN-003 — Determinação da quantidade de partes
 
 **Status: PARCIALMENTE VALIDADO.**
 
-**Origem:** exemplos e correção atribuídos à Tati na consolidação de 2026-12-11.
+**Origem:** exemplos e correção atribuídos à Tati na consolidação de 2026-12-11; nova resposta original sobre larguras disponíveis reproduzida abaixo.
 
 A quantidade depende da largura do varão e do nível de franzimento. **Não** usar como regra definitiva `ceil((largura_varao × 2) / 2,90)`: para varão de 3,00 m ela produziria 3 partes, enquanto Tati confirmou **2 partes** suficientes no exemplo bem franzido. Uma tabela configurável por faixas de largura e nível de franzimento é **sugestão técnica**, ainda não uma tabela comercial aprovada.
 
@@ -96,13 +98,33 @@ A quantidade depende da largura do varão e do nível de franzimento. **Não** u
 
 Não interpolar, arredondar ou extrapolar entradas pendentes. Falta a tabela definitiva da Tati, inclusive o comportamento entre as larguras listadas.
 
+#### Nova tabela recebida — transcrição sem interpretação
+
+> até 2m = 2,90m larg
+>
+> de 2m a 3m = 5,80m larg
+>
+> 3,50m = 5,80 e 8,70m larg
+>
+> 4,00m = 8,70 e 10,80m larg
+>
+> 5m = 10,80m larg
+>
+> 6m = 13,60m larg
+
+Esses são valores de **largura disponível para franzimento informados pela Tati**, não valores de consumo linear de tecido nem uma tabela completa de partes. Não está indicado a qual nível de franzimento correspondem as alternativas de 3,50 m e 4,00 m; tampouco se as larguras com uma só metragem possuem outra opção. As expressões “até 2 m” e “de 2 m a 3 m” se sobrepõem em **exatamente 2,00 m**. O tratamento de 2,25 m, 3,25 m, 4,50 m e outras medidas intermediárias para **tecido/partes** não foi confirmado. A regra de tamanho comercial superior para **varões** (RN-006) não resolve automaticamente esta tabela de tecido.
+
+Em **4,00 m e 5,00 m**, 10,80 m diverge do múltiplo padronizado de 2,90 m; em **6,00 m**, 13,60 m também diverge. Esses pontos estão **EM REVISÃO** e não devem gerar uma quantidade de partes por arredondamento. Os valores de 2,90 m, 5,80 m e 8,70 m podem ser relacionados aritmeticamente a 1, 2 e 3 partes, mas a correspondência comercial entre cada linha, o franzimento e o número de partes ainda precisa da confirmação da Tati. Os pontos anteriores usados em CT-002, CT-003 e CT-004 permanecem validados para seus exemplos específicos.
+
 ### RN-004 — Níveis de franzimento
 
 **Status: PARCIALMENTE VALIDADO.**
 
-**Origem:** preferência comercial atribuída à Tati na consolidação de 2026-12-11.
+**Origem:** preferência comercial atribuída à Tati na consolidação de 2026-12-11 e resposta posterior sobre multiplicadores ×2 e ×3.
 
-O cliente poderá escolher **pouco franzida** ou **bem franzida**. Bem franzida é a apresentação comercial padrão, por priorizar mais tecido e acabamento encorpado. Imagens ilustrativas podem explicar as opções. A escolha pode afetar consumo, multiplicador com inversão, quantidade de partes sem inversão e preço final. Multiplicadores e faixas completas estão pendentes; a seleção não pode usar valores inventados.
+A consolidação anterior previa **pouco franzida** e **bem franzida**, com “bem franzida” como padrão comercial. Na nova fala, Tati disse que a maioria usa multiplicador **2** e que o cliente pode pedir **mais franzimento com multiplicador 3**. O multiplicador ×2 é o padrão usual **VALIDADO** para o cálculo com inversão; ×3 foi informado para a opção extra. A relação desses números com os rótulos antigos fica **EM REVISÃO**: não renomear silenciosamente uma opção nem tratar “bem franzida” do CT-002 como ×3.
+
+**“Franzimento tradicional” e “franzimento extra” são sugestões de nomenclatura**, ainda não aprovadas pela Tati. Imagens ilustrativas podem explicar as opções. A margem da opção ×3, a relação das larguras da nova tabela com cada nível e as regras de partes sem inversão continuam pendentes. A seleção poderá afetar consumo e valor final, mas não deve usar critérios inventados.
 
 ### RN-005 — Preço combinado de tecido e forro
 
@@ -118,7 +140,7 @@ Para varão duplo, tecido e forro deverão ser calculados separadamente; faltam 
 
 **Status: PARCIALMENTE VALIDADO.**
 
-**Origem:** tabela comercial do kit varão cromado de 28 mm transmitida pelo usuário na consolidação de 2026-12-11; imagem original ainda não anexada neste repositório.
+**Origem:** tabela comercial do kit varão cromado de 28 mm transmitida pelo usuário na consolidação de 2026-12-11; resposta posterior da Tati sobre medidas intermediárias e duas barras. A imagem original da tabela ainda não foi anexada neste repositório.
 
 O preço depende de metragem, modelo e características. A Tati informou que a loja costuma orçar pelo varão adequado mais caro como referência, podendo oferecer desconto se o cliente escolher opção mais econômica. A confirmação de que **esta tabela** é a referência mais cara para todas as metragens ainda está pendente. Todos os valores deverão ser administráveis.
 
@@ -133,7 +155,9 @@ O preço depende de metragem, modelo e características. A Tati informou que a l
 | 3,50 m | R$ 150,00 |
 | 4,00 m | R$ 150,00 |
 
-Medidas intermediárias (inclusive 2,80 m), medidas acima de 4,00 m, outros tipos e varões duplos ainda não possuem regra validada. Não supor arredondamento para a próxima metragem.
+Para **medidas intermediárias de varão**, a Tati confirmou usar o **próximo tamanho comercial maior**. Exemplos explícitos: largura solicitada de **2,80 m → varão de 3,00 m** (R$ 100,00 na tabela acima) e **3,50 m → varão de 4,00 m** (R$ 150,00). A tabela existente também lista 3,50 m a R$ 150,00; o preço coincide, mas a instrução de usar o tamanho 4,00 m deve ser esclarecida como critério de seleção física/comercial. Não aplicar esse arredondamento ao tecido, às partes ou à instalação.
+
+Para **5,00 m**, Tati confirmou **duas barras de 2,50 m**. Pela tabela recebida, `2 × R$ 90,00 = R$ 180,00` para esse exemplo. A frase “a partir de 4 m vai dobrar o valor” foi preservada, mas ainda não determina se **exatamente 4,00 m** usa duas barras, como dividir outras larguras ou qual barra/preço usar em cada combinação. A largura usada para calcular o tecido — solicitada pelo cliente ou tamanho comercial escolhido — também está pendente. Continua pendente confirmar se a tabela cromada de 28 mm é a referência padrão mais cara e como precificar outros tipos e varões duplos. **Casos novos:** CT-006 a CT-008.
 
 ### RN-007 — Preço da instalação
 
