@@ -4,7 +4,7 @@ Atualizado em: 2026-12-11
 
 Origem: escopo inicial do projeto e consolidação comercial enviada pelo usuário em 2026-12-11, com informações atribuídas à Tati.
 
-> Este documento descreve o produto. Para fórmulas, parâmetros e apresentação dos valores, a fonte oficial é [REGRAS_DE_NEGOCIO.md](REGRAS_DE_NEGOCIO.md). O código e o simulador atuais contêm um recorte demonstrativo; não representam automaticamente a regra comercial definitiva.
+> Este documento descreve o produto. Para fórmulas, parâmetros e apresentação dos valores, a fonte oficial é [REGRAS_DE_NEGOCIO.md](REGRAS_DE_NEGOCIO.md). O produto de demonstração ainda usa um recorte ilustrativo; produtos marcados como cortina sob medida usam o primeiro motor de cálculo real quando há configuração válida.
 
 ## Objetivo e jornada
 
@@ -46,7 +46,7 @@ Vermelho nos destaques e ações, branco como base e preto pontual para texto e 
 
 ## Estado do levantamento
 
-A primeira modalidade documentada é **`ILHOS_TRADICIONAL_VARAO_SIMPLES`**, com inversão de tecido até 2,60 m de altura e sem inversão acima desse limite. Há dois resultados finais validados pela Tati: [CT-001 e CT-002](CASOS_DE_TESTE.md). Novas respostas confirmam multiplicadores ×2 usual e ×3 para mais franzimento, o próximo tamanho comercial de varão para medidas intermediárias e duas barras de 2,50 m no exemplo de 5,00 m. A tabela de larguras para tecido ainda contém divergências com a padronização de 2,90 m por parte. A [RN-007](REGRAS_DE_NEGOCIO.md#rn-007--preço-da-instalação) registra a tabela de instalação recebida; seus limites e medidas intermediárias continuam em [PENDENCIAS.md](PENDENCIAS.md). Nenhuma dessas novas regras foi implementada nesta etapa de documentação.
+A primeira modalidade documentada é **`ILHOS_TRADICIONAL_VARAO_SIMPLES`**, com inversão de tecido até 2,60 m de altura e sem inversão acima desse limite. Há dois resultados finais validados pela Tati: [CT-001 e CT-002](CASOS_DE_TESTE.md). A Tati corrigiu a tabela de partes e confirmou a margem de 0,40 m para ×2 e ×3, duas barras acima de 4,00 m e a preservação da largura original no tecido. O primeiro motor de cálculo usa dados configurados no banco e pede confirmação manual quando falta regra válida. O cadastro administrativo dessas novas tabelas ainda é a próxima etapa. A [RN-007](REGRAS_DE_NEGOCIO.md#rn-007--preço-da-instalação) mantém limites e medidas intermediárias pendentes em [PENDENCIAS.md](PENDENCIAS.md).
 
 ## Outros registros do repositório
 

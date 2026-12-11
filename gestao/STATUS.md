@@ -4,7 +4,7 @@ Atualizado em: 2026-12-11
 
 ## Levantamento comercial atual
 
-As regras da modalidade `ILHOS_TRADICIONAL_VARAO_SIMPLES` estão centralizadas em [`docs/REGRAS_DE_NEGOCIO.md`](../docs/REGRAS_DE_NEGOCIO.md), com [pendências](../docs/PENDENCIAS.md), [casos de teste](../docs/CASOS_DE_TESTE.md) e [histórico](../docs/HISTORICO_DE_DECISOES.md). Novas respostas da Tati confirmaram multiplicadores de franzimento ×2/×3, seleção do tamanho comercial superior de varão e o exemplo de duas barras para 5,00 m. A tabela de larguras de tecido ainda precisa ser conciliada com os múltiplos de 2,90 m. Os limites da tabela de instalação e a divergência em 3,00 × 3,00 m continuam sem resposta. Esta rodada é exclusivamente documental; o simulador segue demonstrativo. A implementação das novas fórmulas aguarda os parâmetros pendentes e uma etapa de desenvolvimento solicitada pelo usuário.
+As regras da modalidade `ILHOS_TRADICIONAL_VARAO_SIMPLES` estão centralizadas em [`docs/REGRAS_DE_NEGOCIO.md`](../docs/REGRAS_DE_NEGOCIO.md), com [pendências](../docs/PENDENCIAS.md), [casos de teste](../docs/CASOS_DE_TESTE.md) e [histórico](../docs/HISTORICO_DE_DECISOES.md). A Tati corrigiu a tabela de partes e confirmou a margem de ×3, duas barras acima de 4,00 m e o uso da largura original no tecido. O MVP foi autorizado; o primeiro motor real e suas tabelas configuráveis estão implementados. O painel dessas tabelas ainda falta. Limites da instalação e a divergência em 3,00 × 3,00 m seguem sem resposta; lacunas retornam confirmação manual.
 
 ## Última entrega concluída
 
@@ -12,10 +12,10 @@ As regras da modalidade `ILHOS_TRADICIONAL_VARAO_SIMPLES` estão centralizadas e
 
 ## Em andamento
 
-**03 — Modelagem e regras de preço (parcial).** A modalidade de ilhós tradicional com varão simples tem fórmulas e dois totais de exemplo validados; a correspondência entre larguras e partes/franzimento, os limites de instalação e outras condições permanecem abertos. O código ainda é demonstrativo. Registro: [003 — Catálogo e cálculo](atualizacoes/003-catalogo-e-calculo.md).
+**03 — Modelagem e regras de preço (parcial).** O motor da modalidade simples usa tabelas do banco e reproduz CT-001/CT-002; combinações sem regra válida pedem confirmação manual. O produto demonstrativo anterior segue separado. Registro: [003 — Catálogo e cálculo](atualizacoes/003-catalogo-e-calculo.md).
 
-**06 — Configurações comerciais (parcial).** O painel permite valores demonstrativos; as regras reais de varão, instalação e visita precisam de validação antes da implementação. Registro: [006 — Configurações comerciais](atualizacoes/006-configuracoes-comerciais.md).
+**06 — Configurações comerciais (parcial).** As tabelas reais existem; faltam formulários administrativos e validação de sobreposição no cadastro. A visita técnica ainda depende de definição comercial. Registro: [006 — Configurações comerciais](atualizacoes/006-configuracoes-comerciais.md).
 
 ## Próxima etapa
 
-**Retomar 03 e 06** após as respostas comerciais da Tati; então avançar na vitrine pública da etapa 07.
+**Continuar 06** com telas administrativas das tabelas comerciais; depois revisar a vitrine e o configurador nas etapas 07 e 08.

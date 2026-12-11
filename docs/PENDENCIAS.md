@@ -8,9 +8,9 @@ Origem: consolidação do usuário, tabela de instalação e três respostas pos
 
 | ID | Questão ou material a obter da loja | Regras / casos afetados | Situação |
 |---|---|---|---|
-| P-001 | Como as larguras da nova resposta se convertem em **quantidade de partes** por faixa e nível de franzimento? Qual o tratamento das larguras intermediárias e das linhas com uma só metragem? | RN-002, RN-003, RN-004; CT-002 a CT-004, CT-009 | PARCIALMENTE VALIDADO. Preservados os exemplos de 2,00 m (1/2 partes), 2,50 m bem franzida (2) e 3,00 m bem franzida (2); nova tabela de larguras transcrita sem inferir partes. |
-| P-002 | Com inversão, o padrão `×2 + 0,40 m` está VALIDADO e Tati confirmou `×3` para mais franzimento. A margem de 0,40 m vale também para `×3`? Como esses multiplicadores correspondem aos rótulos anteriores “pouco franzida” e “bem franzida”? | RN-001, RN-004; CT-001, CT-009 | PARCIALMENTE VALIDADO; margem do extra e nomes EM REVISÃO. “Tradicional” e “extra” são sugestões, não nomes aprovados. |
-| P-003 | A tabela do kit varão cromado 28 mm representa a referência comercial padrão mais cara? Exatamente 4,00 m usa duas barras? Como dividir outras larguras acima de 4,00 m, e como selecionar/preçar outros modelos? | RN-006; CT-004, CT-006 a CT-008 | PARCIALMENTE VALIDADO. Para varão, medidas intermediárias usam o próximo tamanho comercial; 5,00 m usa duas barras de 2,50 m. Não generalizar esse único exemplo. |
+| P-001 | Quais limites exatos e opções adicionais valem para larguras intermediárias na tabela de partes? | RN-002 a RN-004; CT-002 a CT-004, CT-009 | PARCIALMENTE VALIDADO. Tabela corrigida recebida; 2,00 m admite 1/2 partes e 2,80 m admite 2/3. Outras faixas/opções aguardam validação. |
+| P-002 | Como os rótulos anteriores “pouco franzida” e “bem franzida” se relacionam aos multiplicadores ×2/×3 e às opções de partes? | RN-001, RN-004; CT-001, CT-009 | Multiplicadores e margem iguais de 0,40 m **VALIDADOS** com inversão; nomenclatura EM REVISÃO. |
+| P-003 | A tabela do kit varão cromado 28 mm é a referência padrão mais cara? Exatamente 4,00 m usa duas barras? Como selecionar/preçar outros modelos? | RN-006; CT-004, CT-006 a CT-008 | PARCIALMENTE VALIDADO. Acima de 4,00 m, dividir a largura por dois e precificar duas barras pelo tamanho comercial adequado. |
 | P-004 | Na tabela recebida, quais são os **limites exatos e inclusões** de cada faixa de largura e altura? Como tratar medidas entre as linhas, valores mínimos implícitos, alturas superiores às listadas e a influência do franzimento? | RN-007, RN-008, RN-009; CT-001 a CT-005 | PARCIALMENTE VALIDADO. Há valores novos e dois orçamentos completos anteriores, mas ainda não existe regra geral para medidas intermediárias. Não usar a próxima faixa automaticamente. |
 | P-005 | Visita técnica será cobrada, inclusa, opcional ou apenas informativa? Quando se aplica e como o valor é definido? | RN-008, RN-009 | PENDENTE. |
 | P-006 | Como a vitrine apresentará **tecido, forro, varão e outros serviços** sem revelar custos internos? A instalação será sempre comunicada como “inclusa” nesta modalidade? | RN-009 | PARCIALMENTE VALIDADO: ocultar o preço individual da instalação já está VALIDADO; detalhamento dos demais itens está PENDENTE. |
@@ -39,22 +39,23 @@ Origem: consolidação do usuário, tabela de instalação e três respostas pos
 
 | ID | Questão a confirmar | Regras / casos afetados | Situação |
 |---|---|---|---|
-| P-017 | Os **10,80 m** para 4,00/5,00 m e **13,60 m** para 6,00 m foram informados corretamente? Como conciliá-los com a largura padronizada de 2,90 m por parte (4 = 11,60 m; 5 = 14,50 m)? | RN-002, RN-003; CT-009 | **EM REVISÃO**. Preservar os números originais e não convertê-los automaticamente em partes. |
-| P-018 | Na nova tabela, qual metragem corresponde a cada franzimento? “Até 2 m” e “de 2 m a 3 m” incluem ambos exatamente **2,00 m**? Medidas intermediárias de tecido/partes seguem quais intervalos? Larguras com uma só metragem oferecem outra opção? | RN-003, RN-004; CT-002 a CT-004, CT-009 | **PENDENTE**. Os exemplos anteriormente validados continuam válidos para seus pontos específicos. |
-| P-019 | O multiplicador **×3** usa a mesma margem de **0,40 m**? Os rótulos antigos “pouco/bem franzida” correspondem a ×2/×3, ou a loja prefere “tradicional/extra”? | RN-001, RN-004; CT-001, CT-009 | **PENDENTE**; não criar fórmula completa ou renomear opções sem resposta. |
-| P-020 | Para o exemplo **3,50 m → varão comercial de 4,00 m**, por que a tabela também lista 3,50 m pelo mesmo preço? **Exatamente 4,00 m** já usa duas barras? Existe regra geral de dividir a largura por dois? O tecido usa a largura solicitada ou o tamanho comercial escolhido? | RN-001, RN-003, RN-006; CT-006 a CT-008 | **PENDENTE**. O caso de 5,00 m com duas barras de 2,50 m não define todas as larguras. |
+| P-017 | A divergência de **10,80 m/13,60 m** foi resolvida? | RN-002, RN-003; CT-009 | **SUBSTITUÍDO/RESOLVIDO**. Tati confirmou erro de multiplicação: 4 partes = 11,60 m; 5 partes = 14,50 m. Preservar resposta original no histórico. |
+| P-018 | Quais são os limites exatos das faixas intermediárias de partes e há opção extra nas linhas com uma só quantidade? | RN-003, RN-004; CT-009 | **PARCIALMENTE VALIDADO**. Exatamente 2,00 m admite 1/2 partes; 2,80 m admite 2/3; alternativas de 3,50 m e 4,00 m estão ordenadas por franzimento. Demais medidas dependem de validação. |
+| P-019 | A margem do ×3 foi confirmada? Como nomear as opções? | RN-001, RN-004; CT-009 | Margem de **0,40 m VALIDADA** para ×2 e ×3. Nomes “tradicional/extra” e relação com “pouco/bem” ainda **PENDENTES**. |
+| P-020 | Para **3,50 m → varão comercial de 4,00 m**, por que a tabela também lista 3,50 m pelo mesmo preço? **Exatamente 4,00 m** já usa duas barras? | RN-006; CT-006 a CT-008 | Regra acima de 4,00 m e uso da largura original do tecido **VALIDADOS**. Seleção física em 3,50 m e ponto exato 4,00 m **PENDENTES**. |
 
 ## Diferenças entre a regra documentada e o recorte demonstrativo existente
 
-Estas são **lacunas de implementação futuras**, não novas fórmulas. A tarefa de 2026-12-11 foi apenas documental.
+Estas são **lacunas de implementação** e não novas fórmulas. A etapa inicial do motor real foi iniciada em 2026-12-11.
 
 | ID | Estado demonstrativo existente | Regra comercial de referência / ação futura |
 |---|---|---|
 | G-001 | O simulador de exemplo usa preço fixo, por m² ou por metro linear de largura. | RN-001 e RN-002 calculam **consumo linear de tecido**, depois multiplicam pelo preço por metro para a modalidade em levantamento. Não tratar os modos de demonstração como regra da Tati. |
-| G-002 | Não há seleção/cálculo de partes, franzimento, tecido/forro combinado nem varão no orçamento demonstrativo. | Modelar somente após resolver P-001 a P-003 e P-008; validar com CT-001 a CT-004. |
-| G-003 | Instalação tem preço opcional estático por produto e pode ser desmarcada pelo cliente. | RN-007 agora registra pontos e expressões de faixa por largura e altura, mas limites e seleção entre faixas não estão fechados. Obrigatoriedade/escolha ainda precisa de validação. |
-| G-004 | A resposta pública e a interface demonstrativa expõem a instalação como linha monetária. | RN-009 exige incluir o custo no total **sem revelar seu valor individual**, inclusive na API. Corrigir antes de publicar orçamento real. A proposta anterior em `ESCOPO.md` foi substituída neste ponto. |
+| G-002 | O motor da modalidade real já calcula partes, franzimento, tecido/forro combinado e varão a partir das novas tabelas; o painel ainda não possui telas para administrar essas tabelas. | Criar formulários administrativos para materiais, perfis, opções, faixas e preços, com validação de sobreposição. O produto demonstrativo permanece separado. |
+| G-003 | A modalidade real exige uma única regra de instalação válida; ausência ou conflito retorna confirmação manual. O demonstrativo ainda usa preço opcional estático por produto. | Construir o cadastro administrativo de faixas, sem inserir automaticamente linhas ambíguas da Tati. P-004 e P-014 a P-016 seguem abertos. |
+| G-004 | Na nova modalidade, a resposta pública omite o valor individual da instalação. O produto demonstrativo antigo ainda expõe essa linha monetária. | Adequar ou retirar o demonstrativo antes de divulgar o sistema como orçamento real. RN-009 já se aplica à modalidade nova. |
 | G-005 | Visita técnica também é opção com preço por produto. | Manter como demonstração até P-005 definir sua aplicabilidade e apresentação. |
+| G-006 | Tabelas comerciais existem no banco, mas ainda não há cadastro administrativo para elas nem produto real de exemplo configurado para teste manual na vitrine. | Próxima etapa: painel de configuração e dados comerciais confirmados cadastrados pelo administrador. Não popular lacunas de instalação por extrapolação. |
 
 ## Mensagem anterior encaminhada à Tati; respostas parciais recebidas
 
@@ -80,4 +81,4 @@ A consolidação do usuário informa que a conversa estava neste ponto:
 >
 > Com isso e a tabelinha de instalação que você vai montar, acredito que conseguimos finalizar essa primeira modalidade de cortina.
 
-A tabela de instalação chegou e, depois dela, Tati enviou respostas sobre larguras disponíveis, multiplicadores e seleção de varões. Essas respostas resolveram **parte** das perguntas anteriores: ×2 usual, ×3 para mais franzimento, próximo tamanho comercial de varão para medidas intermediárias e o exemplo de duas barras em 5,00 m. As correspondências entre larguras e partes/franzimento, a margem de ×3 e a regra geral de barras continuam em aberto. A tabela de instalação **não recebeu esclarecimentos adicionais** sobre limites, medidas intermediárias ou a divergência em 3,00 × 3,00 m (P-004, P-014 a P-016).
+A Tati corrigiu os valores de quatro e cinco partes, confirmou a margem de ×3, explicitou as opções em 2,00 m e 2,80 m, confirmou duas barras acima de 4,00 m e determinou que só o varão usa arredondamento comercial. As dúvidas ainda abertas estão nas linhas acima e na tabela de instalação (P-004, P-014 a P-016).

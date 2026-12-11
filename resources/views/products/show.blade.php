@@ -44,7 +44,7 @@
                 <div class="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm sm:p-7">
                     <div class="mb-6 flex flex-col gap-2">
                         <h2 class="text-xl font-semibold">Personalize seu orçamento</h2>
-                        <p class="text-sm text-zinc-600">Preço base: {{ $product->pricing_method->label() }}. Valores em reais.</p>
+                        <p class="text-sm text-zinc-600">{{ $product->pricing_method === \App\Enums\PricingMethod::CustomCurtain ? 'Escolha os detalhes da sua cortina. A instalação está inclusa no total.' : 'Preço base: '.$product->pricing_method->label().'. Valores em reais.' }}</p>
                     </div>
                     <form id="quote-form" action="{{ route('quotes.calculate', $product) }}" class="flex flex-col gap-5">
                         <label class="flex flex-col gap-2 text-sm font-medium" for="color_id">
@@ -55,6 +55,34 @@
                                 @endforeach
                             </select>
                         </label>
+                        @if ($product->pricing_method === \App\Enums\PricingMethod::CustomCurtain)
+                            <label class="flex flex-col gap-2 text-sm font-medium">Tecido e forro
+                                <select name="material_combination_id" class="rounded-lg border border-zinc-300 bg-white px-3 py-3 text-base">
+                                    <option value="">Selecione ou peça confirmação à loja</option>
+                                    @foreach ($product->curtainPricingProfile?->materialCombinations ?? [] as $combination)
+                                        @if ($combination->fabric?->is_active && ($combination->lining_id === null || $combination->lining?->is_active))
+                                            <option value="{{ $combination->id }}">{{ $combination->fabric->name }}{{ $combination->lining ? ' + '.$combination->lining->name : '' }}</option>
+                                        @endif
+                                    @endforeach
+                                </select>
+                            </label>
+                            <label class="flex flex-col gap-2 text-sm font-medium">Franzimento
+                                <select name="pleat_option_id" class="rounded-lg border border-zinc-300 bg-white px-3 py-3 text-base">
+                                    <option value="">Selecione ou peça confirmação à loja</option>
+                                    @foreach ($product->curtainPricingProfile?->pleatOptions ?? [] as $option)
+                                        <option value="{{ $option->id }}">{{ $option->name }}</option>
+                                    @endforeach
+                                </select>
+                            </label>
+                            <label class="flex flex-col gap-2 text-sm font-medium">Varão
+                                <select name="rod_option_id" class="rounded-lg border border-zinc-300 bg-white px-3 py-3 text-base">
+                                    <option value="">Selecione ou peça confirmação à loja</option>
+                                    @foreach ($product->curtainPricingProfile?->rodOptions ?? [] as $rod)
+                                        <option value="{{ $rod->id }}">{{ $rod->name }}</option>
+                                    @endforeach
+                                </select>
+                            </label>
+                        @endif
                         <div class="grid grid-cols-2 gap-4">
                             <label class="flex flex-col gap-2 text-sm font-medium" for="width_cm">
                                 Largura (cm)
@@ -67,13 +95,13 @@
                                 <span class="text-xs font-normal text-zinc-500">{{ $product->min_height_cm }} a {{ $product->max_height_cm }} cm</span>
                             </label>
                         </div>
-                        @if ($product->installation_price_cents !== null)
+                        @if ($product->pricing_method !== \App\Enums\PricingMethod::CustomCurtain && $product->installation_price_cents !== null)
                             <label class="flex items-start gap-3 text-sm text-zinc-700">
                                 <input type="checkbox" name="include_installation" value="1" checked class="mt-0.5 h-4 w-4 accent-brand">
                                 Incluir instalação na simulação
                             </label>
                         @endif
-                        @if ($product->technical_visit_price_cents !== null)
+                        @if ($product->pricing_method !== \App\Enums\PricingMethod::CustomCurtain && $product->technical_visit_price_cents !== null)
                             <label class="flex items-start gap-3 text-sm text-zinc-700">
                                 <input type="checkbox" name="include_technical_visit" value="1" checked class="mt-0.5 h-4 w-4 accent-brand">
                                 Incluir visita técnica na simulação

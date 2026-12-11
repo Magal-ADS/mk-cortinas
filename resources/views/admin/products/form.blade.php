@@ -5,7 +5,7 @@
     <div>
         <p class="text-xs font-semibold uppercase tracking-widest text-brand">Catálogo</p>
         <h1 class="mt-2 text-3xl font-semibold">{{ $product->exists ? 'Editar produto' : 'Novo produto' }}</h1>
-        <p class="mt-2 text-sm text-zinc-600">Use valores de teste até a loja confirmar a regra comercial definitiva.</p>
+        <p class="mt-2 text-sm text-zinc-600">O modo “Cortina sob medida” usa regras comerciais cadastradas no banco. O painel para editar essas regras está na próxima etapa; enquanto faltarem dados, a vitrine pedirá confirmação manual.</p>
     </div>
     <form method="POST" action="{{ $product->exists ? route('admin.products.update', $product) : route('admin.products.store') }}" class="flex flex-col gap-6 rounded-2xl border border-zinc-200 bg-white p-5 sm:p-7">
         @csrf
@@ -30,7 +30,7 @@
             <textarea name="description" rows="4" maxlength="5000" class="rounded-lg border border-zinc-300 px-3 py-3 text-base">{{ old('description', $product->description) }}</textarea>
         </label>
         <div class="grid gap-5 sm:grid-cols-2">
-            <label class="flex flex-col gap-2 text-sm font-medium">Forma de preço demonstrativa
+            <label class="flex flex-col gap-2 text-sm font-medium">Forma de preço
                 <select name="pricing_method" required class="rounded-lg border border-zinc-300 bg-white px-3 py-3 text-base">
                     @foreach ($pricingMethods as $method)
                         <option value="{{ $method->value }}" @selected(old('pricing_method', $product->pricing_method?->value) === $method->value)>{{ $method->label() }}</option>

@@ -37,6 +37,12 @@ if (form) {
             }
 
             const quote = await response.json();
+            if (quote.status === 'manual_review') {
+                items.replaceChildren();
+                total.textContent = 'Sob confirmação';
+                status.textContent = quote.message;
+                return;
+            }
             items.replaceChildren(...quote.items.map((item) => {
                 const row = document.createElement('li');
                 row.className = 'flex justify-between gap-4';
@@ -51,9 +57,12 @@ if (form) {
                     details.textContent = item.details;
                     description.append(details);
                 }
-                const amount = document.createElement('strong');
-                amount.textContent = item.amount;
-                row.append(description, amount);
+                row.append(description);
+                if (item.amount) {
+                    const amount = document.createElement('strong');
+                    amount.textContent = item.amount;
+                    row.append(amount);
+                }
                 return row;
             }));
             total.textContent = quote.total;

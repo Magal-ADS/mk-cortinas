@@ -32,3 +32,13 @@ As opções de instalação e visita são selecionáveis na demonstração. O pr
 ## Pendências
 
 O usuário aprovou o recorte demonstrativo em 2026-12-11. Confirmar fórmula e preços reais, política de instalação e visita e exemplos de produtos. A etapa permanece parcialmente aberta enquanto essas regras não estiverem definidas.
+
+## Incremento do motor real — 2026-12-11
+
+Após a Tati corrigir a tabela de partes e confirmar os critérios de inversão, varão e medidas originais, foi iniciado o motor de `ILHOS_TRADICIONAL_VARAO_SIMPLES`. Foram criadas tabelas para perfil de cálculo, tecidos, forros, combinação com preço por metro, franzimento, faixas de partes, varões, preços comerciais e faixas de instalação. Os valores ficam nos registros do banco; a migration não insere preços.
+
+O cálculo usa centímetros inteiros para consumo e centavos para dinheiro. Até o limite configurado de inversão, usa `(largura original × multiplicador) + margem`; acima, `(altura + margem de corte) × partes`. O varão escolhe um tamanho comercial cadastrado que cubra a medida e, acima do limite de barra única, divide a largura pelo número de barras configurado. Uma faixa de partes ou instalação ausente ou sobreposta, um material inativo ou um preço de varão ausente retorna `manual_review`, sem total público.
+
+A rota pública da modalidade real mostra o total e “Instalação inclusa”, sem enviar o preço individual da instalação. O produto demonstrativo anterior ainda usa o cálculo antigo. O painel administrativo das novas tabelas e a remoção da divergência visual do demonstrativo são próximos passos; não houve carga automática dos pontos ambíguos da tabela da Tati.
+
+Verificações finais: `php artisan test --compact` passou com **40 testes e 191 assertions**; `npm run build`, Laravel Pint e `git diff --check` passaram. O Docker foi reconstruído, a migration nova foi aplicada no PostgreSQL persistente e `/up` e a vitrine responderam HTTP 200 na porta local 8083. Os valores comerciais da nova modalidade não foram semeados automaticamente.

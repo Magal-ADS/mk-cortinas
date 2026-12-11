@@ -44,10 +44,25 @@ Atualizado em: 2026-12-11. Entradas novas devem ser **acrescentadas**; não apag
 
 As respostas desta rodada **não esclarecem RN-007**: P-004 e P-014 a P-016 permanecem abertas. Nenhum caso previamente validado foi substituído e nenhuma funcionalidade foi implementada.
 
+## 2026-12-11 — Correções finais da Tati e autorização do MVP
+
+**Origem:** novas respostas da Tati encaminhadas pelo usuário, acompanhadas da autorização explícita para iniciar o desenvolvimento incremental do MVP.
+
+| ID | Decisão e status | Situação anterior → registro atual | Motivo / evidência | Regras e casos |
+|---|---|---|---|---|
+| DEC-020 | Largura útil por parte e tabela corrigida; **VALIDADO nos pontos informados**. | Os 10,80 m e 13,60 m de DEC-017 estavam EM REVISÃO → Tati confirmou erro de multiplicação: 4 partes = 11,60 m; 5 = 14,50 m. A tabela de 1 a 5 partes e seus pontos de largura foi corrigida; antigos números ficam **SUBSTITUÍDOS**. | Resposta direta da Tati. Preservar CT-001 a CT-004; atualizar CT-009. | RN-002, RN-003; P-017; CT-002 a CT-004, CT-009. |
+| DEC-021 | Exatamente 2,00 m pode ter 1 ou 2 partes; 2,80 m pode ter 2 ou 3; **VALIDADO nesses pontos**. | Sobreposição em 2,00 m e opções em intermediárias estavam pendentes → Tati confirmou as duas opções e que, quando há duas quantidades, a maior produz maior franzimento. Demais faixas continuam configuráveis e sob validação. | Resposta direta da Tati; 3 partes em 2,80 m são pouco comuns. | RN-003, RN-004; P-001, P-018; CT-002, CT-003, CT-009. |
+| DEC-022 | Margem de **0,40 m** vale para ×2 e ×3 com inversão; **VALIDADO**. | A margem de ×3 em DEC-015 estava pendente → Tati confirmou a mesma margem para ambos os multiplicadores. Nomes comerciais permanecem pendentes. | Resposta direta da Tati. CT-001 preservado; CT-010 acrescentado. | RN-001, RN-004; P-002, P-019; CT-001, CT-010. |
+| DEC-023 | Acima de 4,00 m, dividir a largura por dois e precificar duas barras comerciais; **VALIDADO nesse intervalo**. | DEC-019 validava apenas 5,00 m → a Tati confirmou o princípio geral acima de 4,00 m. Exatamente 4,00 m ainda não foi explicitado. | Resposta direta da Tati; exemplo 5,00 m = 2 × 2,50 m. | RN-006; P-003, P-020; CT-008. |
+| DEC-024 | Arredondamento comercial aplica-se apenas ao varão; **VALIDADO**. | A largura usada no tecido era pendente → Tati confirmou que o tecido usa a largura original solicitada, mesmo quando o varão usa tamanho comercial maior. | Exemplo 2,80 m de tecido e varão comercial 3,00 m. | RN-001, RN-003, RN-006; P-020; CT-006, CT-011. |
+| DEC-025 | Para lacuna ou conflito de instalação, pedir confirmação manual; **VALIDADO como comportamento do MVP**. | RN-007 não tinha política operacional para medidas sem regra válida → não apresentar total público numérico nem tratar ausência como R$ 0,00. | Diretriz explícita do usuário para iniciar o MVP sem criar orçamentos incorretos. | RN-007, RN-009; P-004, P-016; CT-005. |
+
+O desenvolvimento está autorizado. Cada etapa concluída deve registrar implementação, verificações e pendências sem promover faixas comerciais ainda não validadas.
+
 ## Como registrar uma próxima resposta
 
 1. Identifique a origem direta: mensagem, áudio transcrito, imagem de tabela ou decisão técnica, com data ou referência disponível.
 2. Compare a resposta com a regra e a pendência existentes. Separe fato confirmado, interpretação e hipótese.
 3. Atualize [REGRAS_DE_NEGOCIO.md](REGRAS_DE_NEGOCIO.md), [PENDENCIAS.md](PENDENCIAS.md) e [CASOS_DE_TESTE.md](CASOS_DE_TESTE.md) conforme o impacto.
-4. Acrescente uma entrada `DEC-020` em diante aqui. Se houver mudança, registre expressamente o texto ou comportamento anterior, o novo, o motivo e os casos afetados. Marque a regra antiga como **SUBSTITUÍDO** ou **EM REVISÃO** sem removê-la silenciosamente.
+4. Acrescente uma entrada `DEC-026` em diante aqui. Se houver mudança, registre expressamente o texto ou comportamento anterior, o novo, o motivo e os casos afetados. Marque a regra antiga como **SUBSTITUÍDO** ou **EM REVISÃO** sem removê-la silenciosamente.
 5. Resuma ao usuário o que mudou, o que continua aberto e, se útil, proponha uma mensagem curta para validar dúvidas restantes com a Tati.

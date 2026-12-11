@@ -19,6 +19,8 @@ class CalculateQuoteRequest extends FormRequest
     {
         $product = $this->route('product');
 
+        $profileId = $product->curtainPricingProfile?->id ?? 0;
+
         return [
             'color_id' => [
                 'required',
@@ -29,6 +31,9 @@ class CalculateQuoteRequest extends FormRequest
             'height_cm' => ['required', 'integer', 'between:'.$product->min_height_cm.','.$product->max_height_cm],
             'include_installation' => ['sometimes', 'boolean'],
             'include_technical_visit' => ['sometimes', 'boolean'],
+            'material_combination_id' => ['nullable', 'integer', Rule::exists('material_combinations', 'id')->where('curtain_pricing_profile_id', $profileId)->where('is_active', true)],
+            'pleat_option_id' => ['nullable', 'integer', Rule::exists('pleat_options', 'id')->where('curtain_pricing_profile_id', $profileId)->where('is_active', true)],
+            'rod_option_id' => ['nullable', 'integer', Rule::exists('rod_options', 'id')->where('curtain_pricing_profile_id', $profileId)->where('is_active', true)],
         ];
     }
 }
