@@ -2,6 +2,8 @@
 
 Fonte: descrição do projeto enviada pelo usuário em 2026-12-11. Este documento registra o MVP e separa decisões ainda abertas das funcionalidades futuras.
 
+> **Nota de evolução comercial:** este é o escopo inicial e permanece como histórico. As regras validadas posteriormente pela Tati estão em [`docs/REGRAS_DE_NEGOCIO.md`](docs/REGRAS_DE_NEGOCIO.md), que prevalece para orçamento. Em particular, a proposta abaixo de mostrar instalação como linha monetária pública foi substituída por RN-009: o custo integra o total, mas o cliente vê “Instalação inclusa”, sem valor individual. A implementação demonstrativa ainda não foi ajustada.
+
 ## Objetivo
 
 Oferecer à loja uma vitrine pública de cortinas com simulação de orçamento clara e visual. O cliente acessa um link sem cadastro, configura o produto, vê os valores discriminados e procura a loja para continuar a negociação. O orçamento é uma simulação sujeita à confirmação de medidas e condições de instalação.

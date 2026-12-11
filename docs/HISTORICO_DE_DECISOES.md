@@ -1,0 +1,29 @@
+# Histórico de decisões comerciais e técnicas
+
+Atualizado em: 2026-12-11. Entradas novas devem ser **acrescentadas**; não apague decisões substituídas. Para cada mudança, informe regra anterior, nova regra, origem, motivo e casos de teste afetados.
+
+## 2026-12-11 — Consolidação inicial das informações da Tati
+
+**Origem comum desta rodada:** documento enviado pelo usuário em 2026-12-11, contendo regras, exemplos e relatos atribuídos à Tati. A ordem abaixo é a ordem de consolidação neste repositório; não representa uma cronologia verificada das mensagens originais da Tati. Tabelas, mensagens e áudios originais poderão ser vinculados quando recebidos.
+
+| ID | Decisão e status | Situação anterior → registro atual | Motivo / evidência | Regras e casos |
+|---|---|---|---|---|
+| DEC-001 | `docs/` é a referência comercial oficial; **VALIDADO como decisão de documentação do usuário**. | Regras dispersas entre escopo, demonstração e conversa → regras, pendências, casos e histórico com identificadores estáveis. | Pedido explícito de centralização e preservação para futuras sessões. | Todos. |
+| DEC-002 | `ILHOS_TRADICIONAL_VARAO_SIMPLES` é a primeira modalidade em levantamento; **VALIDADO como delimitação**. | Preço genérico por produto na demonstração → fórmula específica por consumo linear para esta modalidade, condicionada pela altura. | Cálculos da Tati consolidados pelo usuário. | RN-001 a RN-009; CT-001 a CT-004. |
+| DEC-003 | Inversão até 2,60 m inclusive, com padrão `largura × 2 + 0,40 m`; **VALIDADO para o padrão**. | Método real em aberto → fórmula e limite confirmados; demais níveis de franzimento continuam pendentes. | CT-001 total de R$ 710,00. | RN-001, RN-004; CT-001. |
+| DEC-004 | Sem inversão acima de 2,60 m, com largura útil padronizada de 2,90 m por parte e margem de 0,60 m por parte; **PARCIALMENTE VALIDADO**. | Método real em aberto → fórmulas de consumo confirmadas, tabela de partes incompleta. | CT-002 a CT-004 e orientação de padronização atribuída à Tati. | RN-002, RN-003; CT-002 a CT-004. |
+| DEC-005 | Regra geral `ceil((largura × 2) / 2,90)` registrada como **HIPÓTESE descartada**, nunca validada. | Arredondamento matemático poderia selecionar 3 partes para varão de 3,00 m → Tati confirmou 2 partes nesse exemplo; tabela por faixa e franzimento é proposta a validar. | Contradição concreta de CT-004. | RN-003; CT-004. |
+| DEC-006 | Bem franzida é opção comercial padrão; pouco franzida também será oferecida; **PARCIALMENTE VALIDADO**. | Sem seleção de franzimento na demonstração → duas opções definidas, multiplicadores e faixas ainda pendentes. | Preferência da Tati consolidada pelo usuário. | RN-004; CT-001 a CT-004. |
+| DEC-007 | No varão simples, linho + microfibra podem usar preço combinado por metro; exemplo R$ 125,00/m; **VALIDADO para a combinação exemplificada**. | Preço genérico de demonstração → preço por metro de consumo desta combinação. | CT-001 e CT-002. Varão duplo permanece sem fórmula. | RN-005; CT-001 a CT-004. |
+| DEC-008 | Tabela do kit varão cromado 28 mm registrada; **PARCIALMENTE VALIDADO**. | Sem tabela real de varões → preços para oito metragens informados; seleção entre tamanhos e demais tipos pendente. | Tabela comercial atribuída à Tati pelo usuário. | RN-006; CT-001, CT-002, CT-004. |
+| DEC-009 | Instalação depende de largura e altura; dois valores concretos confirmados; **PARCIALMENTE VALIDADO**. | Preço fixo opcional por produto na demonstração → custo variável, tabela completa prometida pela Tati. | R$ 80,00 para 2,00 × 2,60 m e R$ 90,00 para 2,00 × 3,00 m nos orçamentos validados. | RN-007; CT-001, CT-002; CT-003 e CT-004 pendentes. |
+| DEC-010 | Total soma cortina, varão, instalação e outros serviços aplicáveis; **VALIDADO para os exemplos**. | Demonstração somava somente produto e serviços selecionados → composição comercial inclui varão e instalação. | Totais confirmados de CT-001 e CT-002. | RN-008; CT-001 e CT-002. |
+| DEC-011 | Ocultar **preço individual da instalação** da vitrine e da API pública; comunicar “Instalação inclusa”; **VALIDADO**. | `ESCOPO.md` propunha linha monetária separada e o simulador demonstrativo a expõe → nova regra comercial substitui essa proposta pública; visão administrativa continua detalhada. | Orientação da Tati transmitida pelo usuário. O serviço compõe o total e não deve ser chamado de gratuito. **Nenhuma alteração funcional foi feita nesta rodada.** | RN-009; apresentação de CT-001 e CT-002; lacuna G-004. |
+
+## Como registrar uma próxima resposta
+
+1. Identifique a origem direta: mensagem, áudio transcrito, imagem de tabela ou decisão técnica, com data ou referência disponível.
+2. Compare a resposta com a regra e a pendência existentes. Separe fato confirmado, interpretação e hipótese.
+3. Atualize [REGRAS_DE_NEGOCIO.md](REGRAS_DE_NEGOCIO.md), [PENDENCIAS.md](PENDENCIAS.md) e [CASOS_DE_TESTE.md](CASOS_DE_TESTE.md) conforme o impacto.
+4. Acrescente uma entrada `DEC-012` em diante aqui. Se houver mudança, registre expressamente o texto ou comportamento anterior, o novo, o motivo e os casos afetados. Marque a regra antiga como **SUBSTITUÍDO** ou **EM REVISÃO** sem removê-la silenciosamente.
+5. Resuma ao usuário o que mudou, o que continua aberto e, se útil, proponha uma mensagem curta para validar dúvidas restantes com a Tati.

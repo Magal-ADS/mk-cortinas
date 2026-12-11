@@ -174,3 +174,22 @@ Estas instruções complementam o Laravel Boost e valem para qualquer agente que
 4. Confira se status, plano e registro concordam. Código escrito, por si só, não encerra uma etapa.
 
 Use datas no formato `AAAA-MM-DD`. Mantenha esses registros versionados com o código.
+
+## Fonte permanente das regras comerciais
+
+- `docs/` é a fonte oficial de negócio. Antes de implementar ou modificar orçamento, leia `docs/VISAO_GERAL.md`, `docs/REGRAS_DE_NEGOCIO.md`, `docs/PENDENCIAS.md`, `docs/CASOS_DE_TESTE.md` e `docs/HISTORICO_DE_DECISOES.md`. `ESCOPO.md`, `ARQUITETURA.md`, `gestao/` e o código demonstrativo registram contexto e andamento, mas não prevalecem sobre uma regra comercial validada em `docs/`.
+- Nunca invente fórmulas, preços, multiplicadores, quantidades de partes, faixas, limites ou arredondamentos comerciais. Não transforme itens **PENDENTE**, **HIPÓTESE** ou **PARCIALMENTE VALIDADO** em regra definitiva. Identifique o trecho efetivamente validado e o contexto a que se aplica.
+- Não fixe valores comerciais no código sem justificativa e validação. Prefira parâmetros administráveis quando a regra estiver pronta. Modalidades de cortina podem ter estratégias de cálculo diferentes; não generalize a primeira para todas.
+- Preserve a diferença entre a visão administrativa e a pública. Em particular, a instalação integra o total, mas seu preço individual não deve ser exposto ao cliente em API, HTML ou scripts, conforme RN-009. O simulador atual é demonstrativo e ainda diverge dessa regra.
+- Toda mudança comercial implementada deve atualizar regras, pendências, casos de teste e histórico no mesmo trabalho, além dos testes automatizados correspondentes. Se uma informação nova contradisser uma regra, sinalize a divergência antes de alterar a lógica e registre regra anterior, nova regra, motivo e casos afetados. Não apague silenciosamente decisões antigas.
+- Durante o levantamento, priorize documentação e validação com a Tati. Não implemente funcionalidades comerciais novas apenas porque uma hipótese parece plausível. Não desenvolva funcionalidades não solicitadas.
+
+## Ao receber novas informações da Tati
+
+1. Identifique a origem disponível: mensagem, áudio transcrito, tabela, imagem ou decisão técnica, com data/referência.
+2. Compare com os identificadores RN, CT, P e DEC existentes; classifique fatos novos, confirmações, interpretações e contradições.
+3. Use os status **VALIDADO**, **PARCIALMENTE VALIDADO**, **PENDENTE**, **HIPÓTESE**, **EM REVISÃO** e **SUBSTITUÍDO**; indique exatamente qual parte foi confirmada.
+4. Atualize `docs/REGRAS_DE_NEGOCIO.md`, `docs/PENDENCIAS.md` e `docs/CASOS_DE_TESTE.md`, preservando identificadores estáveis.
+5. Acrescente a decisão em `docs/HISTORICO_DE_DECISOES.md`, incluindo origem, regra anterior, regra nova, motivo e casos impactados quando houver mudança.
+6. Resuma ao usuário o entendimento, as dúvidas restantes e, quando útil, sugira uma mensagem de WhatsApp para validar pontos com a Tati.
+7. Incorpore essas informações à documentação **antes** de qualquer implementação correspondente. Priorize soluções simples, modulares e adequadas ao escopo aprovado.

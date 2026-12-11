@@ -1,5 +1,7 @@
 # Arquitetura inicial
 
+> Este documento descreve a arquitetura demonstrativa existente. As regras comerciais oficiais para a próxima implementação estão em [`docs/REGRAS_DE_NEGOCIO.md`](docs/REGRAS_DE_NEGOCIO.md). A resposta pública atual discrimina a instalação, mas RN-009 exige ocultar seu valor individual quando o orçamento real for implementado; a divergência está registrada em [`docs/PENDENCIAS.md`](docs/PENDENCIAS.md).
+
 O MK Cortinas é um monólito Laravel com interfaces Blade. A estrutura MVC nativa organiza rotas, controllers, models Eloquent e views. Migrations versionam o banco. Não serão criadas camadas genéricas de repositório ou microserviços por antecipação.
 
 ## Fluxos

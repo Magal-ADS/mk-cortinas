@@ -1,6 +1,10 @@
 # MK Cortinas
 
-Sistema de orçamentos de cortinas para a MK Cortinas & Enxovais. O MVP está sendo construído em Laravel 13, Blade, Tailwind CSS e PostgreSQL, por etapas. Leia o [escopo](ESCOPO.md), a [arquitetura](ARQUITETURA.md) e o [estado atual](gestao/STATUS.md) antes de implementar uma funcionalidade.
+Sistema de orçamentos de cortinas para a MK Cortinas & Enxovais. O MVP está sendo construído em Laravel 13, Blade, Tailwind CSS e PostgreSQL, por etapas. Leia o [escopo](ESCOPO.md), a [arquitetura](ARQUITETURA.md), as [regras comerciais](docs/REGRAS_DE_NEGOCIO.md) e o [estado atual](gestao/STATUS.md) antes de implementar uma funcionalidade.
+
+## Regras comerciais
+
+O levantamento da Tati está centralizado em [`docs/REGRAS_DE_NEGOCIO.md`](docs/REGRAS_DE_NEGOCIO.md), com [visão geral](docs/VISAO_GERAL.md), [pendências](docs/PENDENCIAS.md), [casos de teste](docs/CASOS_DE_TESTE.md) e [histórico de decisões](docs/HISTORICO_DE_DECISOES.md). O simulador atual continua demonstrativo e ainda não aplica essas novas regras.
 
 ## Executar com Docker Compose
 

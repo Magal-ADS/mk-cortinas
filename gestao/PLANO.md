@@ -2,6 +2,8 @@
 
 Fonte dos requisitos: [`ESCOPO.md`](../ESCOPO.md). A ordem abaixo permite entregas pequenas e verificáveis. Novas necessidades entram na etapa apropriada com sua origem registrada.
 
+As regras comerciais levantadas após o escopo inicial estão em [`docs/REGRAS_DE_NEGOCIO.md`](../docs/REGRAS_DE_NEGOCIO.md). Antes de concluir as etapas 03, 06 e 08 com orçamento real, resolver as pendências comerciais aplicáveis e usar os resultados validados de CT-001 e CT-002. A rodada atual documenta requisitos e não implementa essas fórmulas.
+
 ## Etapas
 
 - [x] ~~**01. Fundação Laravel e rotina de agentes** — Iniciar o projeto em Laravel, organizar o fluxo MVC, instalar o Laravel Boost e adaptar a rotina de `Vaga.io` para acompanhamento de etapas.~~ [Registro](atualizacoes/001-fundacao-laravel.md).
