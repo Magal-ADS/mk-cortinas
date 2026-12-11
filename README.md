@@ -47,3 +47,4 @@ O andamento fica em [gestao/STATUS.md](gestao/STATUS.md), a sequência em [gesta
 php artisan test
 npm run build
 ```
+# mk-cortinas
