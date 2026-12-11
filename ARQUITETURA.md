@@ -29,6 +29,8 @@ O recorte demonstrativo tem `curtain_models`, `products` e `product_colors`. Um 
 
 O acesso administrativo usa a sessão padrão do Laravel. O campo `users.is_admin` é falso por padrão; login e gate exigem valor verdadeiro, e as rotas do painel também exigem autenticação. A primeira conta é criada por comando, sem credenciais fixas no repositório.
 
+O painel mantém `curtain_models`, `products`, `product_colors` e `product_images`. Produtos e modelos são desativados sem exclusão; cores podem ser desativadas. As fotos ficam no disco público persistente e a primeira imagem ordenada é usada como capa. O antigo `products.image_path` permanece para compatibilidade com os dados demonstrativos já criados. O catálogo público exige produto, modelo e ao menos uma cor ativos.
+
 ## Infraestrutura
 
 O Docker Compose terá aplicação PHP-FPM, servidor web Nginx e PostgreSQL. O banco e as imagens terão volumes separados. Segredos e parâmetros de execução virão de variáveis de ambiente. O ambiente local PHP já existente pode continuar usando SQLite para testes rápidos; o ambiente conteinerizado do MVP usa PostgreSQL.

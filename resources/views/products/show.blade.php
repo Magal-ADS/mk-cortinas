@@ -19,10 +19,17 @@
 
             <main class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,420px)] lg:items-start">
                 <div class="flex flex-col gap-6">
-                    @if ($product->image_path)
-                        <img src="{{ asset('storage/'.$product->image_path) }}" alt="{{ $product->name }}" class="aspect-[4/3] w-full rounded-2xl object-cover">
+                    @if ($product->images->isNotEmpty() || $product->image_path)
+                        <img src="{{ asset('storage/'.($product->images->first()?->path ?? $product->image_path)) }}" alt="{{ $product->images->first()?->alt_text ?: $product->name }}" class="aspect-[4/3] w-full rounded-2xl object-cover">
                     @else
                         <div class="flex aspect-[4/3] items-center justify-center rounded-2xl bg-zinc-200 p-8 text-center text-zinc-600">A foto deste produto será cadastrada pela loja.</div>
+                    @endif
+                    @if ($product->images->count() > 1)
+                        <div class="grid grid-cols-3 gap-3" aria-label="Outras fotos de {{ $product->name }}">
+                            @foreach ($product->images->skip(1) as $image)
+                                <img src="{{ asset('storage/'.$image->path) }}" alt="{{ $image->alt_text ?: $product->name }}" class="aspect-square w-full rounded-lg object-cover">
+                            @endforeach
+                        </div>
                     @endif
                     <div class="flex flex-col gap-3">
                         <p class="text-sm font-semibold uppercase tracking-widest text-brand">{{ $product->curtainModel->name }}</p>
@@ -48,12 +55,12 @@
                         <div class="grid grid-cols-2 gap-4">
                             <label class="flex flex-col gap-2 text-sm font-medium" for="width_cm">
                                 Largura (cm)
-                                <input id="width_cm" name="width_cm" type="number" inputmode="numeric" required min="{{ $product->min_width_cm }}" max="{{ $product->max_width_cm }}" value="200" class="w-full rounded-lg border border-zinc-300 px-3 py-3 text-base focus:border-brand focus:outline-none">
+                                <input id="width_cm" name="width_cm" type="number" inputmode="numeric" required min="{{ $product->min_width_cm }}" max="{{ $product->max_width_cm }}" value="{{ min(max(200, $product->min_width_cm), $product->max_width_cm) }}" class="w-full rounded-lg border border-zinc-300 px-3 py-3 text-base focus:border-brand focus:outline-none">
                                 <span class="text-xs font-normal text-zinc-500">{{ $product->min_width_cm }} a {{ $product->max_width_cm }} cm</span>
                             </label>
                             <label class="flex flex-col gap-2 text-sm font-medium" for="height_cm">
                                 Altura (cm)
-                                <input id="height_cm" name="height_cm" type="number" inputmode="numeric" required min="{{ $product->min_height_cm }}" max="{{ $product->max_height_cm }}" value="100" class="w-full rounded-lg border border-zinc-300 px-3 py-3 text-base focus:border-brand focus:outline-none">
+                                <input id="height_cm" name="height_cm" type="number" inputmode="numeric" required min="{{ $product->min_height_cm }}" max="{{ $product->max_height_cm }}" value="{{ min(max(100, $product->min_height_cm), $product->max_height_cm) }}" class="w-full rounded-lg border border-zinc-300 px-3 py-3 text-base focus:border-brand focus:outline-none">
                                 <span class="text-xs font-normal text-zinc-500">{{ $product->min_height_cm }} a {{ $product->max_height_cm }} cm</span>
                             </label>
                         </div>
@@ -80,7 +87,7 @@
                             <span id="quote-total">—</span>
                         </div>
                     </section>
-                    <p class="mt-5 text-xs leading-5 text-zinc-500">Esta é uma simulação. Medidas e condições de instalação precisam ser confirmadas pela loja. Os valores deste produto de demonstração são fictícios.</p>
+                    <p class="mt-5 text-xs leading-5 text-zinc-500">Esta é uma simulação. Medidas, valores e condições de instalação precisam ser confirmados pela loja.</p>
                 </div>
             </main>
         </div>

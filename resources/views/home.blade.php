@@ -19,13 +19,13 @@
             <section class="w-full pt-4 text-left" aria-labelledby="catalog-title">
                 <div class="mb-6 flex flex-col gap-2">
                     <h2 id="catalog-title" class="text-2xl font-semibold tracking-tight">Cortinas disponíveis</h2>
-                    <p class="text-sm text-zinc-600">Os produtos marcados como demonstração usam valores fictícios.</p>
+                    <p class="text-sm text-zinc-600">Escolha um modelo e personalize sua simulação.</p>
                 </div>
                 <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     @forelse ($products as $product)
                         <article class="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm">
-                            @if ($product->image_path)
-                                <img src="{{ asset('storage/'.$product->image_path) }}" alt="{{ $product->name }}" class="aspect-[4/3] w-full object-cover">
+                            @if ($product->images->isNotEmpty() || $product->image_path)
+                                <img src="{{ asset('storage/'.($product->images->first()?->path ?? $product->image_path)) }}" alt="{{ $product->images->first()?->alt_text ?: $product->name }}" class="aspect-[4/3] w-full object-cover">
                             @else
                                 <div class="flex aspect-[4/3] items-center justify-center bg-zinc-100 px-5 text-center text-sm text-zinc-500">Imagem do produto ainda não cadastrada</div>
                             @endif

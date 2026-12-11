@@ -13,7 +13,8 @@ class HomeController extends Controller
         $products = Product::query()
             ->where('is_active', true)
             ->whereHas('curtainModel', fn (Builder $query): Builder => $query->where('is_active', true))
-            ->with('curtainModel')
+            ->whereHas('colors', fn (Builder $query): Builder => $query->where('is_active', true))
+            ->with(['curtainModel', 'images'])
             ->orderBy('name')
             ->get();
 

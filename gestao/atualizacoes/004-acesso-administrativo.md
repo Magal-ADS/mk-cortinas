@@ -1,6 +1,6 @@
 # Atualização 04 — Acesso administrativo
 
-Status: Em andamento
+Status: Concluída e aceita pelo usuário em 2026-12-11
 Data: 2026-12-11
 Commit principal: `9121f21`
 
@@ -32,4 +32,4 @@ O Docker foi reconstruído e continua ativo. A migration foi aplicada no Postgre
 
 ## Pendências
 
-Receber avaliação do usuário sobre o acesso administrativo antes de encerrar a etapa.
+Nenhuma pendência técnica desta etapa. O usuário autorizou a continuidade após testar a entrega.

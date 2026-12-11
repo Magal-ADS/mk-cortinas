@@ -15,6 +15,7 @@ class ProductQuoteTest extends TestCase
     public function test_catalog_lists_only_available_products(): void
     {
         $available = Product::factory()->create(['name' => 'Cortina disponível']);
+        ProductColor::factory()->for($available)->create();
         Product::factory()->create(['name' => 'Cortina inativa', 'is_active' => false]);
 
         $this->get(route('home'))

@@ -29,7 +29,9 @@ O login fica em `http://localhost:8083/admin/login`. Crie a primeira conta pelo 
 docker compose exec app php artisan admin:create admin@exemplo.com --name="Administrador" --generate-password
 ```
 
-Sem `--generate-password`, o comando solicita uma senha de pelo menos 12 caracteres sem mostrá-la enquanto é digitada. Nenhuma conta administrativa padrão é criada pelas migrations ou pelo seeder do catálogo. O painel atual mostra a base de acesso e os totais; o cadastro de produtos virá nas próximas etapas.
+Sem `--generate-password`, o comando solicita uma senha de pelo menos 12 caracteres sem mostrá-la enquanto é digitada. Nenhuma conta administrativa padrão é criada pelas migrations ou pelo seeder do catálogo.
+
+No painel, abra **Modelos** para cadastrar os tipos de cortina e **Produtos** para editar descrições, limites de medidas e preço base demonstrativo. Depois de criar um produto, adicione pelo menos uma cor ativa e fotos na tela de edição. Um produto só aparece na vitrine quando ele, seu modelo e pelo menos uma cor estiverem ativos. As imagens ficam no volume `product_images` do Docker e continuam disponíveis após reconstruir os contêineres.
 
 ## Executar sem Docker
 
