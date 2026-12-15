@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\CommercialSettingController;
 use App\Http\Controllers\Admin\CurtainModelController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\LoginController;
@@ -22,6 +23,10 @@ Route::prefix('admin')->group(function (): void {
     Route::middleware(['auth', 'can:access-admin'])->group(function (): void {
         Route::get('/', DashboardController::class)->name('admin.dashboard');
         Route::post('/logout', [LoginController::class, 'destroy'])->name('admin.logout');
+
+        Route::get('commercial/{section?}', [CommercialSettingController::class, 'index'])->name('admin.commercial.index');
+        Route::post('commercial/{section}', [CommercialSettingController::class, 'store'])->name('admin.commercial.store');
+        Route::put('commercial/{section}/{record}', [CommercialSettingController::class, 'update'])->whereNumber('record')->name('admin.commercial.update');
 
         Route::resource('models', CurtainModelController::class)
             ->parameters(['models' => 'curtain_model'])

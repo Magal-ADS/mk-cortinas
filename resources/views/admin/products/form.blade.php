@@ -5,7 +5,7 @@
     <div>
         <p class="text-xs font-semibold uppercase tracking-widest text-brand">Catálogo</p>
         <h1 class="mt-2 text-3xl font-semibold">{{ $product->exists ? 'Editar produto' : 'Novo produto' }}</h1>
-        <p class="mt-2 text-sm text-zinc-600">O modo “Cortina sob medida” usa regras comerciais cadastradas no banco. O painel para editar essas regras está na próxima etapa; enquanto faltarem dados, a vitrine pedirá confirmação manual.</p>
+        <p class="mt-2 text-sm text-zinc-600">O modo “Cortina sob medida” usa as <a href="{{ route('admin.commercial.index') }}" class="text-brand underline">configurações comerciais</a>. Enquanto faltarem dados válidos, a vitrine pedirá confirmação manual.</p>
     </div>
     <form method="POST" action="{{ $product->exists ? route('admin.products.update', $product) : route('admin.products.store') }}" class="flex flex-col gap-6 rounded-2xl border border-zinc-200 bg-white p-5 sm:p-7">
         @csrf

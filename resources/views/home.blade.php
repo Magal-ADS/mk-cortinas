@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="description" content="{{ config('app.name') }} — cortinas e enxovais com uma experiência de orçamento clara e personalizada.">
         <title>{{ config('app.name') }}</title>
+        <link rel="icon" type="image/jpeg" href="{{ asset('images/logo.jpg') }}">
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="min-h-screen bg-white text-zinc-950 antialiased">

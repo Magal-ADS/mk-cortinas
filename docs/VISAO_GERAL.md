@@ -1,6 +1,6 @@
 # Visão geral do MK Cortinas
 
-Atualizado em: 2026-12-11
+Atualizado em: 2026-12-15
 
 Origem: escopo inicial do projeto e consolidação comercial enviada pelo usuário em 2026-12-11, com informações atribuídas à Tati.
 
@@ -46,7 +46,9 @@ Vermelho nos destaques e ações, branco como base e preto pontual para texto e 
 
 ## Estado do levantamento
 
-A primeira modalidade documentada é **`ILHOS_TRADICIONAL_VARAO_SIMPLES`**, com inversão de tecido até 2,60 m de altura e sem inversão acima desse limite. Há dois resultados finais validados pela Tati: [CT-001 e CT-002](CASOS_DE_TESTE.md). A Tati corrigiu a tabela de partes e confirmou a margem de 0,40 m para ×2 e ×3, duas barras acima de 4,00 m e a preservação da largura original no tecido. O primeiro motor de cálculo usa dados configurados no banco e pede confirmação manual quando falta regra válida. O cadastro administrativo dessas novas tabelas ainda é a próxima etapa. A [RN-007](REGRAS_DE_NEGOCIO.md#rn-007--preço-da-instalação) mantém limites e medidas intermediárias pendentes em [PENDENCIAS.md](PENDENCIAS.md).
+A primeira modalidade documentada é **`ILHOS_TRADICIONAL_VARAO_SIMPLES`**, com inversão de tecido até 2,60 m de altura e sem inversão acima desse limite. [CT-001](CASOS_DE_TESTE.md) mantém seu resultado final validado; após a autocorreção da Tati, CT-002 usa **R$ 100,00 de instalação em 2,00 × 3,00 m** e total **derivado de R$ 1.080,00**, preservando o antigo R$ 1.070,00 como histórico. A Tati corrigiu a tabela de partes e confirmou a margem de 0,40 m para ×2 e ×3, duas barras acima de 4,00 m e a preservação da largura original no tecido. O primeiro motor de cálculo usa dados configurados no banco e pede confirmação manual quando falta regra válida. O painel já permite administrar essas tabelas; uma carga explícita inseriu pontos comerciais confirmados em um produto interno inativo, sem publicar faixas ambíguas. Em 2026-12-14, Tati confirmou os pontos de instalação 2,00 × 3,00 m = R$ 100,00, 2,00 × 3,10 m = R$ 100,00, 2,00 × 3,20 m = R$ 110,00, 3,00 × 3,00 m = R$ 100,00, 3,00 × 3,50 m = R$ 120,00 e 5,00 × 5,00 m = R$ 450,00; os pontos estão cadastrados no produto interno. A [RN-007](REGRAS_DE_NEGOCIO.md#rn-007--preço-da-instalação) mantém limites e preços intermediários pendentes. A fala sobre cidades foi [documentada e adiada pelo usuário](REGRAS_DE_NEGOCIO.md#rn-010--instalação-por-cidade-e-deslocamento), sem efeito no orçamento atual.
+
+Em 2026-12-15, o usuário informou que Tati conferiu e aprovou [o resumo da modalidade com varão simples](resumo-para-tati-varao-simples.pdf). A validação cobre os itens apresentados no PDF, sem completar os preços das medidas omitidas; lacunas seguem para confirmação manual. Tati anunciou que explicará a modalidade com **trilho**, a ser levantada separadamente antes de qualquer cálculo novo.
 
 ## Outros registros do repositório
 

@@ -1,10 +1,12 @@
 # Regras de negócio e precificação
 
-Atualizado em: 2026-12-11
+Atualizado em: 2026-12-15
 
-Fonte desta versão: consolidação e respostas posteriores da Tati encaminhadas pelo usuário em 2026-12-11. Os áudios e imagens originais não acompanharam esta consolidação; anexá-los e referenciá-los quando forem fornecidos.
+Fonte desta versão: consolidação e respostas posteriores da Tati encaminhadas pelo usuário em 2026-12-11; transcrição de nova resposta de áudio enviada pelo usuário em 2026-12-14. Os arquivos originais de áudio e imagem não acompanharam as transcrições; anexá-los e referenciá-los quando forem fornecidos.
 
-**Este é o documento principal para regras comerciais.** A modalidade real agora possui um primeiro motor configurável no backend; o produto demonstrativo anterior mantém sua lógica ilustrativa. Não utilizar preços demonstrativos nem itens pendentes como política definitiva da loja. Consulte [PENDENCIAS.md](PENDENCIAS.md), [CASOS_DE_TESTE.md](CASOS_DE_TESTE.md) e [HISTORICO_DE_DECISOES.md](HISTORICO_DE_DECISOES.md).
+**Este é o documento principal para regras comerciais.** A modalidade real agora possui um primeiro motor configurável no backend; o produto demonstrativo anterior mantém sua lógica ilustrativa. A carga explícita `ConfirmedCurtainSettingsSeeder` cadastra somente parâmetros, preços e pontos exatos confirmados para a primeira modalidade em um produto interno inativo. Os limites desse produto e seu preço base de R$ 0,00 são preenchimentos técnicos sem validade comercial; não ativar o produto por causa deles. Não utilizar preços demonstrativos nem itens pendentes como política definitiva da loja. Consulte [PENDENCIAS.md](PENDENCIAS.md), [CASOS_DE_TESTE.md](CASOS_DE_TESTE.md) e [HISTORICO_DE_DECISOES.md](HISTORICO_DE_DECISOES.md).
+
+**Conferência de 2026-12-15:** o usuário informou que Tati leu [o resumo enviado em PDF](resumo-para-tati-varao-simples.pdf) e disse que seu conteúdo está “completamente certo”. A validação cobre somente o que o PDF apresenta: método de tecido até/acima de 2,60 m, multiplicadores e margens, opções de partes nas larguras listadas, exemplo linho + microfibra, oito preços do kit varão cromado 28 mm, seleção exemplificada de varão, quinze preços de instalação por medida exata, referência de R$ 350,00 da tabela original e apresentação pública da instalação como inclusa no total. A fala sobre R$ 10,00 a cada 20 cm e maior dificuldade por volta de 4,50 m continua qualitativa: o PDF não define início, arredondamento, abrangência por largura ou acréscimo posterior. Faixas e medidas não apresentadas permanecem **PARCIALMENTE VALIDADAS/PENDENTES**, sem extrapolação. A cortina com trilho será levantada separadamente quando Tati explicar suas regras; nenhuma fórmula do varão se transfere a ela por esta confirmação.
 
 ## Status e convenções
 
@@ -172,14 +174,14 @@ Para **larguras acima de 4,00 m**, Tati confirmou dividir a largura solicitada p
 
 **Status: PARCIALMENTE VALIDADO.**
 
-**Origem:** dois orçamentos completos e observações verbais da consolidação inicial; tabela de instalação fornecida diretamente pela Tati e encaminhada pelo usuário em 2026-12-11. A redação original da última linha foi preservada abaixo.
+**Origem:** dois orçamentos completos e observações verbais da consolidação inicial; tabela de instalação fornecida diretamente pela Tati e encaminhada pelo usuário em 2026-12-11. Respostas transcritas encaminhadas em 2026-12-14. A redação original da última linha foi preservada abaixo.
 
-A instalação varia com a **largura do varão/cortina** e a **altura da cortina**. Os dois valores dos orçamentos completos anteriores permanecem validados para seus pontos exatos:
+A instalação varia com a **largura do varão/cortina** e a **altura da cortina**. Os dois orçamentos completos anteriores registraram os valores abaixo. A correção posterior da Tati substituiu a instalação do segundo exemplo:
 
 | Largura | Altura | Instalação |
 |---:|---:|---:|
 | 2,00 m | 2,60 m | R$ 80,00 — CT-001 |
-| 2,00 m | 3,00 m | R$ 90,00 — CT-002 |
+| 2,00 m | 3,00 m | R$ 90,00 — CT-002 histórico, SUBSTITUÍDO por R$ 100,00 no ponto exato |
 
 #### Tabela recebida da Tati
 
@@ -188,10 +190,10 @@ As linhas abaixo registram os **valores informados**, sem transformar as express
 | Largura informada | Altura informada | Instalação |
 |---|---|---:|
 | 2,00 m | 2,90 m | R$ 80,00 |
-| 2,00 m | 3,20 m | R$ 90,00 |
-| 2,00 m | 3,50 m até 4,50 m | R$ 100,00 |
+| 2,00 m | 3,20 m | R$ 90,00 — SUBSTITUÍDO no ponto exato por R$ 110,00 após confirmação posterior |
+| 2,00 m | 3,50 m até 4,50 m | R$ 100,00 — EM REVISÃO diante dos R$ 110,00 confirmados em 3,20 m e do acréscimo por altura |
 | 3,00 m | 2,90 m | R$ 100,00 |
-| 3,00 m | 3,00 m até 4,00 m | R$ 150,00 |
+| 3,00 m | 3,00 m até 4,00 m | R$ 150,00 — SUBSTITUÍDO nos pontos exatos 3,00 × 3,00 m e 3,00 × 3,50 m pelas respostas posteriores; restante da faixa EM REVISÃO |
 | 3,50 m | 3,00 m | R$ 150,00 |
 | 3,50 m | 4,50 m | R$ 180,00 |
 | 3,50 m | 6,00 m | R$ 250,00 |
@@ -200,17 +202,53 @@ As linhas abaixo registram os **valores informados**, sem transformar as express
 | 4,00 m | 6,00 m | R$ 300,00 |
 | De 5 a 6 m | Até 3,50 m | R$ 350,00 |
 
-Última linha, **transcrição literal** da mensagem original, com escopo ambíguo: “acima de 5 e 6m larg e acima 4m R$450,00”. O valor informado é **R$ 450,00**, mas ainda não está definido se a largura começa acima de 5 m, acima de 6 m, ou outra condição. Não criar uma faixa a partir dessa frase sem esclarecimento.
+Última linha, **transcrição literal** da mensagem original, com escopo ambíguo: “acima de 5 e 6m larg e acima 4m R$450,00”. A resposta de 2026-12-14 esclareceu que a **largura é de 5,00 a 6,00 m** e confirmou **5,00 × 5,00 m → R$ 450,00**. A inclusão dos extremos da largura e o limite de altura para a faixa inteira ainda não foram definidos; o ponto exato 5,00 × 5,00 m pode ser cadastrado sem generalização.
+
+#### Resposta de áudio transcrita em 2026-12-14
+
+**Origem:** mensagem do usuário com transcrição atribuída diretamente à Tati, recebida em 2026-12-14. A data do áudio original não foi informada.
+
+- **VALIDADO no ponto exato:** para **2,00 × 3,10 m**, instalação de **R$ 100,00**.
+- **VALIDADO no ponto exato:** para **5,00 × 5,00 m**, instalação de **R$ 450,00**. A largura geral mencionada para essa faixa é de **5,00 a 6,00 m**, mas a cobertura das demais alturas e dos extremos não foi fechada.
+- **EM REVISÃO nesta resposta:** a Tati disse que em **2,00 × 3,20 m** “já pode acrescentar aí dez reais” depois de mencionar R$ 100,00 em 3,10 m. A leitura de **R$ 110,00** era plausível, mas não foi dita como total final e conflitava com **R$ 90,00** da tabela anterior para exatamente 2,00 × 3,20 m. A confirmação posterior está registrada abaixo.
+- **PENDENTE:** “cada 20 centímetros” acrescentaria R$ 10,00, mas a passagem de 3,10 m para 3,20 m tem 10 cm. Faltam a medida inicial, os limites inclusivos, a direção do arredondamento e a mudança de preço ao chegar a 4,00 m. Não transformar essa fala em fórmula geral.
+
+#### Resposta complementar transcrita em 2026-12-14
+
+**Origem:** mensagem do usuário com respostas atribuídas à Tati, recebida em 2026-12-14. A data e o arquivo do áudio original não foram informados.
+
+- **VALIDADO no ponto exato:** para **3,00 × 3,00 m**, Tati disse que pode manter **R$ 100,00**. O valor de R$ 150,00 da tabela anterior fica **SUBSTITUÍDO somente nesse ponto**; o restante da linha “3,00 m × 3,00 m até 4,00 m = R$ 150,00” permanece **EM REVISÃO**. A fala anterior de R$ 100,00 ganha confirmação nesse ponto, sem estabelecer uma faixa.
+- **PARCIALMENTE VALIDADO nesta resposta:** Tati indicou aumento para alturas maiores, citou **3,00 × 3,50 m** próximo de **R$ 120,00** e uma progressão de **R$ 10,00 a cada 20 cm**, com exemplos de R$ 120,00, R$ 130,00 e R$ 140,00. A expressão transcrita “já entra entre 120” não fixava inequivocamente o preço de 3,00 × 3,50 m; a confirmação posterior do ponto exato está abaixo. A progressão geral continua sem limites definidos.
+- **EM REVISÃO nesta resposta:** à pergunta com duas alternativas para **2,00 × 3,20 m**, a resposta foi apenas “sim”. Ela não identificava se confirmou **R$ 90,00** da tabela ou **R$ 110,00** sugeridos pelo acréscimo. A confirmação posterior está registrada abaixo.
+- **PENDENTE:** “pode manter a mesma coisa” e o exemplo transcrito como “2 por 3 por 4” não esclarecem de qual altura começa o acréscimo, o que muda em 4,00 m ou o limite superior da faixa de R$ 450,00. O comentário de que a instalação precisa equilibrar o custo do Renato e o preço para o cliente é critério comercial qualitativo, sem valor calculável.
+
+#### Confirmação posterior transcrita em 2026-12-14
+
+**Origem:** nova resposta atribuída à Tati, transcrita pelo usuário em 2026-12-14; data e arquivo do áudio original não informados.
+
+- **VALIDADO no ponto exato:** **2,00 × 3,20 m → R$ 110,00**. A resposta “pode pôr cento e dez” resolve o “sim” anterior. Os R$ 90,00 da tabela original ficam **SUBSTITUÍDOS nesse ponto**. Não aplicar o valor a outras alturas.
+- **VALIDADO no ponto exato:** **3,00 × 3,50 m → R$ 120,00**. A resposta “pode pôr cento e vinte sim” substitui os R$ 150,00 da linha original **nesse ponto**. Os R$ 100,00 em 3,00 × 3,00 m continuam válidos.
+- **PARCIALMENTE VALIDADO:** Tati reiterou **R$ 10,00 a cada 20 cm de altura** e disse que, depois de certa altura, o preço deve aumentar mais devido à dificuldade da instalação. A transcrição “até os quatro, cinco metros de altura” pode significar **4,50 m** ou uma referência aproximada entre **4,00 e 5,00 m**. O ponto de partida, o alcance por largura, o tratamento das frações de 20 cm e o acréscimo após esse limite não foram definidos. Os pontos confirmados não determinam uma fórmula única: entre 3,00 e 3,50 m há 50 cm e uma diferença de R$ 20,00. Não gerar faixas automáticas.
+- **EM REVISÃO:** a antiga linha de **2,00 m × 3,50 a 4,50 m = R$ 100,00** conflita com os R$ 110,00 confirmados em 3,20 m e com a indicação de aumento por altura. Preservar a linha como fonte histórica, sem cadastro operacional.
+
+#### Nova fala sobre 2,00 × 3,00 m e local da instalação — 2026-12-14
+
+**Origem:** resposta atribuída à Tati e transcrita pelo usuário em 2026-12-14; data e arquivo do áudio original não informados.
+
+- **VALIDADO no ponto exato após autocorreção:** Tati começou dizendo “dois por três dá noventa”, repetindo o preço usado em CT-002, mas terminou corrigindo: “Não, dá cem. Dois por três é cem, né? É isso aí.” Em **2,00 × 3,00 m**, usar **R$ 100,00**; os R$ 90,00 do orçamento anterior ficam **SUBSTITUÍDOS nesse ponto**. O total de CT-002 passa a **R$ 1.080,00, derivado** dos componentes já documentados; Tati não afirmou o novo total em voz alta. A fala foi reavaliada após o usuário perguntar, em 2026-12-14, se ainda seria preciso consultá-la sobre esse preço.
+- **PARCIALMENTE VALIDADO:** Tati voltou a citar R$ 10,00 a cada 20 cm e disse que por volta de **4,50 m** a instalação passa a custar mais pela dificuldade. O limite parece mais claro do que na fala anterior, mas continua aproximado (“mais ou menos”) e o novo acréscimo não foi informado. Não gerar automaticamente faixas.
 
 #### Divergência e limites em aberto
 
-A fala anterior indicava **R$ 100,00 para varão de 3,00 m**, aparentemente até 3,00 m de altura. A tabela nova indica **R$ 150,00 no ponto 3,00 × 3,00 m**. A fala anterior fica **EM REVISÃO**, sem ser apagada ou tratada como substituída, até a Tati esclarecer a diferença. Os comentários verbais sobre acréscimos de R$ 10,00, 3,10 m e 3,20 m também não definem fórmula geral.
+A fala anterior indicava **R$ 100,00 para varão de 3,00 m**, aparentemente até 3,00 m de altura. A tabela posterior indicava **R$ 150,00 no ponto 3,00 × 3,00 m**. A resposta complementar confirmou R$ 100,00 **apenas nesse ponto**, substituindo o valor conflitante da tabela nele. A cobertura de outras alturas da linha permanece **EM REVISÃO**.
 
-Não arredondar automaticamente largura ou altura para a próxima linha. Nem a tabela nova nem os dois casos antigos definem como precificar, por exemplo, 2,00 × 3,10 m, 3,25 × 3,00 m ou medidas fora das referências. **RN-007 permanece PARCIALMENTE VALIDADA**; CT-001 e CT-002 mantêm seus totais finais validados. CT-003 e CT-004 continuam sem instalação final confirmada. Ver [P-004 e P-014 a P-016](PENDENCIAS.md).
+Não arredondar automaticamente largura ou altura para a próxima linha. Os pontos 2,00 × 3,00 m, 2,00 × 3,10 m, 2,00 × 3,20 m, 3,00 × 3,00 m, 3,00 × 3,50 m e 5,00 × 5,00 m possuem valores exatos; medidas como 3,25 × 3,00 m ainda não têm preço definido. **RN-007 permanece PARCIALMENTE VALIDADA**; CT-001 mantém seu total final validado e CT-002 tem total atualizado derivado. CT-003 e CT-004 continuam sem instalação final confirmada. Ver [P-004, P-014, P-015 e P-021](PENDENCIAS.md).
+
+Em resposta posterior, Tati esclareceu que as duas tabelas já enviadas, de varão e instalação, são o material disponível; os demais critérios de preço estão na experiência dela. Essa informação não acrescenta limites ou preços às linhas recebidas e não autoriza criar uma tabela nova por inferência.
 
 Quando a combinação não tiver uma regra de instalação **válida e sem conflito**, a simulação pública deve pedir **confirmação manual da loja**, sem apresentar total numérico como orçamento fechado. Ausência de configuração não equivale a valor zero. Somente uma regra explicitamente configurada com R$ 0,00 pode representar instalação sem cobrança.
 
-**Sugestão técnica, ainda não aprovada como regra comercial:** uma tabela administrativa de instalação com `largura_minima`, `largura_maxima`, `altura_minima`, `altura_maxima`, `valor_instalacao` e `status`. Antes de implementá-la, definir a semântica dos limites e validar contra faixas conflitantes ou sobrepostas. Quando nenhuma faixa cobrir a medida, o sistema deverá ter um tratamento explícito a ser decidido com a loja; não inventar preço ou seleção automática de faixa.
+**Implementação técnica do MVP:** a tabela administrativa de instalação possui limites mínimos e máximos inclusivos de largura e altura, valor e estado ativo. O painel rejeita faixas ativas sobrepostas no mesmo perfil. Esses campos permitem cadastrar somente intervalos confirmados; não transformam os limites ambíguos da tabela da Tati em regras validadas. Sem uma única faixa válida, o motor pede confirmação manual, sem inventar preço ou selecionar automaticamente outra faixa.
 
 ### RN-008 — Composição do total
 
@@ -222,17 +260,17 @@ Quando a combinação não tiver uma regra de instalação **válida e sem confl
 valor_total = valor_cortina + valor_varao + valor_instalacao + outros_servicos_aplicaveis
 ```
 
-A visita técnica pode ter valor configurável ou não gerar cobrança, conforme decisão administrativa futura. Sua aplicabilidade e política ainda não estão validadas. **Casos finais validados:** CT-001 e CT-002.
+A visita técnica pode ter valor configurável ou não gerar cobrança, conforme decisão administrativa futura. Sua aplicabilidade e política ainda não estão validadas. **CT-001** mantém o total final validado diretamente; o total atualizado de **CT-002 (R$ 1.080,00)** é derivado da nova instalação de R$ 100,00 e dos demais componentes antes confirmados.
 
 ### RN-009 — Visibilidade dos valores
 
-**Status: VALIDADO.**
+**Status: VALIDADO para a ocultação do preço individual; política por cidade adiada pelo usuário.**
 
 **Origem:** orientação comercial atribuída à Tati na consolidação de 2026-12-11.
 
 **Visão administrativa:** apresentar consumo de tecido, quantidade de partes, multiplicadores, preço do tecido/forro, preço do varão, preço da instalação, outros serviços e total.
 
-**Visão pública:** a instalação integra o total, mas seu **valor monetário individual não é exibido**. Comunicar **“Instalação inclusa”**; evitar chamá-la de gratuita, pois o custo está incorporado. Os detalhes internos não podem ser enviados na API pública, HTML, atributos, scripts ou outros mecanismos acessíveis ao cliente. A forma de mostrar os demais componentes ainda será refinada.
+**Visão pública:** a instalação integra o total, mas seu **valor monetário individual não é exibido**. Comunicar **“Instalação inclusa”**; evitar chamá-la de gratuita, pois o custo está incorporado. A fala posterior sobre “instalação cortesia” por cidade está registrada em RN-010 para análise futura, sem efeito no fluxo atual por orientação do usuário. Os detalhes internos não podem ser enviados na API pública, HTML, atributos, scripts ou outros mecanismos acessíveis ao cliente. A forma de mostrar os demais componentes ainda será refinada.
 
 Exemplo de comunicação pública, sem abertura dos custos internos:
 
@@ -245,4 +283,14 @@ Instalação inclusa
 Valor total: R$ 710,00
 ```
 
-Esta regra substitui **somente a proposta anterior de expor a instalação como linha monetária ao cliente** em `ESCOPO.md` e no simulador demonstrativo. A composição interna detalhada permanece. A implementação atual ainda diverge; consulte [PENDENCIAS.md](PENDENCIAS.md) e o [histórico](HISTORICO_DE_DECISOES.md). Nenhuma alteração funcional foi feita nesta etapa.
+Esta regra substitui **somente a proposta anterior de expor a instalação como linha monetária ao cliente** em `ESCOPO.md` e no simulador demonstrativo. A composição interna detalhada permanece. A modalidade real já oculta o valor individual na resposta pública; o produto demonstrativo antigo ainda diverge. Consulte [PENDENCIAS.md](PENDENCIAS.md) e o [histórico](HISTORICO_DE_DECISOES.md).
+
+### RN-010 — Instalação por cidade e deslocamento
+
+**Status: PENDENTE para implementação; levantamento adiado pelo usuário em 2026-12-14.**
+
+**Origem:** nova resposta atribuída à Tati e transcrita pelo usuário em 2026-12-14.
+
+Tati pediu a expressão **“instalação cortesia”** para **“Rio Preto”, Mirassol e “Badivacite”**, conforme a transcrição. “Rio Preto” parece referir-se a São José do Rio Preto e “Badivacite” pode ser Bady Bassitt; confirmar os nomes exatos antes de cadastrar cidades. Para **demais cidades**, incluindo Cedral e Catanduva citadas como exemplos, a orientação é **consultar uma tabela de preço de deslocamento**. A tabela não foi fornecida.
+
+Ainda falta esclarecer se “cortesia” significa mão de obra sem cobrança, deslocamento sem cobrança, ou apenas a forma de comunicar uma instalação incluída no total. Não alterar RN-007, RN-008 ou o texto público com base nessa interpretação. Não calcular deslocamento nem prometer cortesia para uma cidade não confirmada. Ver [P-023](PENDENCIAS.md).

@@ -25,7 +25,7 @@ class CurtainPricingTest extends TestCase
         [$product, $color, $material, $usual, , $rod, $profile] = $this->fixture();
         $usual->partRules()->create(['min_width_cm' => 200, 'max_width_cm' => 200, 'parts' => 2]);
         $this->installation($profile, 200, 260, 8000);
-        $this->installation($profile, 200, 300, 9000);
+        $this->installation($profile, 200, 300, 10000);
 
         $this->postJson(route('quotes.calculate', $product), $this->input($color, $material, $usual, $rod, 200, 260))
             ->assertOk()->assertJsonPath('total', 'R$ 710,00')
@@ -33,8 +33,8 @@ class CurtainPricingTest extends TestCase
             ->assertDontSee('installation_cents')->assertDontSee('8000');
 
         $this->postJson(route('quotes.calculate', $product), $this->input($color, $material, $usual, $rod, 200, 300))
-            ->assertOk()->assertJsonPath('total', 'R$ 1.070,00')
-            ->assertDontSee('installation_cents')->assertDontSee('9000');
+            ->assertOk()->assertJsonPath('total', 'R$ 1.080,00')
+            ->assertDontSee('installation_cents')->assertDontSee('10000');
     }
 
     public function test_height_limit_multipliers_margins_and_parts(): void

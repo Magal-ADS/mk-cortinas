@@ -4,6 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>@yield('title', 'Painel') · {{ config('app.name') }}</title>
+        <link rel="icon" type="image/jpeg" href="{{ asset('images/logo.jpg') }}">
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="min-h-screen bg-zinc-50 text-zinc-950 antialiased">
@@ -17,6 +18,7 @@
                     <a href="{{ route('admin.dashboard') }}" class="hover:text-brand">Início</a>
                     <a href="{{ route('admin.models.index') }}" class="hover:text-brand">Modelos</a>
                     <a href="{{ route('admin.products.index') }}" class="hover:text-brand">Produtos</a>
+                    <a href="{{ route('admin.commercial.index') }}" class="hover:text-brand">Configurações comerciais</a>
                     <form method="POST" action="{{ route('admin.logout') }}">
                         @csrf
                         <button type="submit" class="rounded-lg border border-zinc-300 px-3 py-2 hover:border-brand hover:text-brand">Sair</button>

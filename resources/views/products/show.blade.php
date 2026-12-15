@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <title>{{ $product->name }} · {{ config('app.name') }}</title>
+        <link rel="icon" type="image/jpeg" href="{{ asset('images/logo.jpg') }}">
         @vite(['resources/css/app.css', 'resources/js/quote.js'])
     </head>
     <body class="min-h-screen bg-zinc-50 text-zinc-950 antialiased">

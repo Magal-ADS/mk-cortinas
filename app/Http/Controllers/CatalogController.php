@@ -17,7 +17,10 @@ class CatalogController extends Controller
 
         if ($product->pricing_method === PricingMethod::CustomCurtain) {
             $product->load([
-                'curtainPricingProfile.materialCombinations' => fn (HasMany $query): HasMany => $query->where('is_active', true)->with(['fabric', 'lining'])->orderBy('id'),
+                'curtainPricingProfile.materialCombinations' => fn (HasMany $query): HasMany => $query->where('is_active', true)
+                    ->whereHas('fabric', fn ($fabric) => $fabric->where('is_active', true))
+                    ->where(fn ($material) => $material->whereNull('lining_id')->orWhereHas('lining', fn ($lining) => $lining->where('is_active', true)))
+                    ->with(['fabric', 'lining'])->orderBy('id'),
                 'curtainPricingProfile.pleatOptions' => fn (HasMany $query): HasMany => $query->where('is_active', true)->orderByDesc('is_default')->orderBy('id'),
                 'curtainPricingProfile.rodOptions' => fn (HasMany $query): HasMany => $query->where('is_active', true)->orderBy('name'),
             ]);
