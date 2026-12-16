@@ -82,7 +82,8 @@ class CurtainPricingTest extends TestCase
         [$product, $color, $material, $usual, , $rod, $profile] = $this->fixture();
         $input = $this->input($color, $material, $usual, $rod, 200, 260);
         $this->postJson(route('quotes.calculate', $product), $input)
-            ->assertOk()->assertJsonPath('status', 'manual_review')->assertJsonPath('total', null);
+            ->assertOk()->assertJsonPath('status', 'manual_review')->assertJsonPath('total', null)
+            ->assertDontSee('reasons')->assertDontSee('installation_missing');
 
         $this->installation($profile, 200, 260, 8000);
         $this->installation($profile, 200, 260, 9000);

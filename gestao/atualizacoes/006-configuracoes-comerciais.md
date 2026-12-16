@@ -114,3 +114,93 @@ Após revisão do usuário, o texto do PDF foi reescrito em primeira pessoa do s
 Origem: relato do usuário de que Tati leu o PDF em primeira pessoa e disse que o conteúdo estava “completamente certo”. A validação se limita ao conteúdo do documento: cálculo do tecido, opções de partes nas larguras listadas, exemplo de material, tabela e exemplos do varão cromado, quinze preços de instalação por medida exata, referência de R$ 350,00 e apresentação da instalação no total. Não surgiram preços ou limites novos para medidas intermediárias; a confirmação manual permanece. Tati anunciou uma explicação sobre trilho, diferente de varão, que o usuário encaminhará depois. O levantamento do trilho deve começar pelo relato dela, sem reutilizar fórmulas do varão. A etapa 06 permanece parcial até a avaliação do painel pelo usuário e o fechamento de seus demais itens.
 
 Verificações antes do commit: Laravel Pint passou; 25 testes direcionados ao painel comercial, carga dos pontos confirmados, cálculo real e catálogo passaram com 222 assertions; `git diff --check` passou. Os dados comerciais não foram alterados nesta validação documental.
+
+## Montagem interna de orçamento — 2026-12-15
+
+Durante o teste manual, o usuário apontou que o painel permite cadastrar produtos e regras, mas não oferece uma tela para montar o orçamento de um cliente. Foi acrescentada a esta etapa uma prévia interna protegida para a modalidade real, usando o motor existente e permitindo calcular mesmo com o produto ainda inativo na vitrine. O administrador verá o detalhamento, inclusive o preço da instalação; o resumo para o cliente manterá apenas “Instalação inclusa” e o total. Falta de regra válida continuará pedindo confirmação manual, sem inventar valor. Este incremento não salva histórico ou clientes e não define novos preços comerciais. Origem e comportamento esperado: DEC-038, G-007 e CT-017.
+
+Implementação: `AdminQuoteController` e `CalculateAdminQuoteRequest` coordenam a prévia e validam produto/opções do mesmo perfil. A view `admin/quotes/index.blade.php` mostra o formulário, resultado detalhado para a equipe e resumo para o cliente. O menu e o início do painel agora levam a **Orçamentos**. A modalidade real pode ser calculada internamente antes de publicar o produto e sem exigir cor ainda não cadastrada. O cálculo reutiliza `CurtainQuoteCalculator` e não persiste a simulação. O teste `AdminQuoteTest` cobre acesso, CT-001, ocultação do preço individual no resumo para o cliente e confirmação manual quando falta regra de partes.
+
+Verificações até aqui: Laravel Pint passou; os 12 testes direcionados à prévia administrativa, ao motor real e ao painel comercial passaram com 133 assertions. A tela administrativa ainda precisa ser conferida pelo usuário no ambiente local após a reconstrução dos contêineres.
+
+Os contêineres locais foram reconstruídos com o novo Blade e os assets do Vite. A rota `GET /admin/quotes` está registrada no contêiner, redireciona visitantes sem login para a tela de acesso, e `/up` respondeu HTTP 200. `php artisan view:cache --no-interaction` e `git diff --check` passaram. A avaliação visual e de uso pelo usuário continua pendente.
+
+Ao testar a prévia, o usuário mostrou 3,50 × 4,00 m com franzimento ×2 e não entendeu a mensagem genérica de confirmação manual. O cadastro atual não tem uma regra de partes para essa opção e largura nem instalação para a medida exata. A tela administrativa passará a listar esses motivos, sem calcular um total ou mostrar detalhes internos na API pública. A origem e o caso estão em DEC-039, G-008 e CT-017.
+
+Implementação: `CurtainQuoteCalculator` retorna os motivos internos de falta ou conflito de perfil, material, franzimento, partes, varão e instalação, podendo apontar mais de um motivo na mesma tentativa. `AdminQuoteController` os converte em frases com as medidas informadas; a view lista essas frases para a equipe. `ProductQuoteController` continua devolvendo somente a mensagem pública genérica. Os 8 testes direcionados à prévia e ao motor passaram com 67 assertions, incluindo os dois motivos para 3,50 × 4,00 m e a ausência dos códigos internos na resposta pública.
+
+Após a reconstrução dos contêineres, o serviço web local ficou saudável e `/up` respondeu HTTP 200. `php artisan view:cache --no-interaction` e `git diff --check` passaram. A avaliação visual da mensagem atualizada pelo usuário continua pendente.
+
+## Preferir o maior valor plausível na prévia interna — 2026-12-15
+
+Origem: áudio da Tati transcrito pelo usuário. Ela prefere considerar o maior valor de instalação em orçamento remoto porque acesso, esforço e fixação podem aumentar o custo do Renato; depois pode negociar desconto. Reconheceu a contradição entre a progressão de R$ 10,00 por 20 cm e alguns pontos da tabela. O exemplo de R$ 200,00 para 3,00 × 4,00 m foi uma cobrança praticada em determinada situação, não preço fixo. RN-007, CT-018 e DEC-040 preservam essa distinção.
+
+Por pedido anterior do usuário de automatizar o padrão com liberdade de ajuste, a prévia interna agora usa uma sugestão técnica quando dois pontos exatos da mesma largura delimitam a altura: considera o maior entre o preço do ponto superior e a progressão desde o inferior. Em 3,50 × 4,00 m, sugere R$ 200,00, editáveis. A equipe também pode informar partes do tecido para calcular o total; a correspondência automática com os rótulos provisórios de franzimento continua pendente. Pontos exatos mantêm prioridade, e a resposta pública não usa essas sugestões. DEC-041 registra a decisão técnica, que não se apresenta como fórmula validada pela Tati.
+
+Verificações: 9 testes direcionados à prévia e ao motor passaram com 80 assertions; Laravel Pint, compilação das views e `git diff --check` passaram. Os contêineres locais foram reconstruídos e `/up` respondeu HTTP 200. A equipe ainda deve avaliar o valor sugerido e a escolha de partes na tela.
+
+## Correção da prévia sem total — 2026-12-15
+
+O usuário testou 3,50 × 4,00 m e mostrou que, mesmo com R$ 200,00 de instalação sugeridos, o orçamento continuava sem total porque a quantidade de partes permanecia vazia. A prévia interna agora sugere partes nas larguras exatas documentadas, usando as opções provisórias ×2/×3 somente como orientação ajustável. Em 3,50 m com ×2, sugere 2 partes; combinadas com a instalação sugerida, o total interno estimado é R$ 1.500,00. Uma regra ativa cadastrada prevalece sobre a sugestão, e a equipe pode alterar ambos os valores. A sugestão não é usada no cálculo público. RN-004, CT-019 e DEC-042 registram o limite da inferência.
+
+Verificações direcionadas: 10 testes passaram com 87 assertions, cobrindo o total de 3,50 × 4,00 m, os ajustes e a prioridade da regra ativa.
+
+Após Laravel Pint, as 10 verificações direcionadas continuaram passando com 87 assertions. As views compilaram, `git diff --check` passou, os contêineres foram reconstruídos e `/up` respondeu HTTP 200. A avaliação visual da prévia corrigida pelo usuário segue pendente.
+
+O usuário também mostrou uma simulação de **3,00 × 5,50 m**: 2 partes sugeridas, instalação de **R$ 250,00 digitada manualmente**, cortina de R$ 1.525,00, varão de R$ 100,00 e total aritmético de R$ 1.875,00. O cenário foi registrado em CT-020 como **NÃO VALIDADO COMERCIALMENTE**; aguarda resposta da Tati sobre partes e instalação. Esse print não demonstra que o sistema saiba sugerir automaticamente a instalação nessa altura.
+
+## Tati validou o orçamento de 3,00 × 5,50 m — 2026-12-15
+
+Origem: captura da conversa enviada pelo usuário. Tati repetiu as medidas, linho com forro de microfibra e o total de **R$ 1.875,00**, concluindo “Sim validado”. O print que ela recebeu continha **2 partes, 12,20 m de consumo, R$ 1.525,00 de cortina, R$ 100,00 de varão comercial de 3,00 m e R$ 250,00 de instalação**. CT-020 passou de hipótese a **VALIDADO no orçamento exato**; RN-007 e DEC-043 registram a instalação nesse ponto. A fala “varão comum com 5,80 m larg” não coincide literalmente com o varão do print; permanece registrada como ambígua e não altera a regra do varão.
+
+O seeder de pontos confirmados recebeu **3,00 × 5,50 m = R$ 250,00**, mantendo o cadastro idempotente. A sugestão administrativa foi limitada a pontos superiores até aproximadamente 4,50 m para que esse ponto alto não passe a sugerir R$ 250,00 em 3,00 × 4,00 m. O limite é proteção técnica, não regra comercial da Tati (DEC-044). Os 12 testes direcionados à carga e aos orçamentos passaram com 118 assertions.
+
+Após Laravel Pint, os 12 testes direcionados continuaram passando com 118 assertions; views compilaram e `git diff --check` passou. A imagem local foi reconstruída, o seeder foi executado no PostgreSQL do Docker e a leitura do banco confirmou o ponto ativo **300 × 550 cm = 25000 centavos**. O serviço web ficou saudável e `/up` respondeu HTTP 200. A etapa 06 continua parcial, aguardando avaliação do usuário e as demais regras comerciais.
+
+## Início do levantamento do trilho de teto — 2026-12-15
+
+Origem: transcrições de áudios da Tati, captura das mensagens e fotografia ilustrativa de uma sanca encaminhadas pelo usuário. Ele orientou levantar, esclarecer e documentar o trilho **antes de desenvolver**. RN-011 a RN-013, P-024 a P-027, CT-021 a CT-023 e DEC-045 a DEC-047 registram o primeiro recorte.
+
+Para inversão com altura de 2,60 m e menor franzimento, Tati exemplificou trilho de 2,00 m → 4,20 m de largura de tecido + 0,40 m de margem = 4,60 m faturáveis; linho + microfibra Wave a R$ 130,00/m = R$ 598,00. Ela citou R$ 30,00 de trilho suíço simples de teto e R$ 80,00 de instalação, sem afirmar um total nem esclarecer a unidade do preço do trilho. As referências 2,10/2,60 m de tecido por metro de trilho valem, segundo ela, com e sem inversão; o método faturável sem inversão ainda não foi exemplificado. Barras inteiras podem chegar a 6,00 m; 7,00 m foi exemplificado com duas de 3,50 m. A tabela de trilhos foi prometida e ainda não recebida.
+
+Sobre a sanca, Tati esclareceu que a recomendação de 15 a 20 cm se relaciona à prega Wave e a mais tecido; um trilho simples de cerca de 3 cm pode ser instalado num vão de 8 cm com outra prega ou menor volume de tecido. A fotografia não fornece uma medida física verificável. Prega macho e franzidor foram mencionados sem cálculo/preço. Nenhum código ou dado comercial do trilho foi alterado nesta rodada; a etapa segue parcial.
+
+## Tabela de trilhos recebida — 2026-12-16
+
+Tati confirmou por mensagem que **R$ 30,00 é o preço do trilho suíço simples de teto completo de 2,00 m** e enviou uma fotografia manuscrita. A imagem foi preservada em `docs/tabela-trilhos-tati-2026-12-16.png`. RN-014 e CT-024 transcrevem os preços legíveis de três categorias distintas: trilho simples branco de teto, trilho simples branco de parede com suportes e varão suíço prata de parede. A linha de 3,50 m do varão suíço contém um algarismo sobrescrito e ficou **EM REVISÃO**, sem preço fixado. DEC-048/DEC-049 preservam a confirmação, o contexto anterior e essa pendência.
+
+Com o valor do trilho de 2,00 m confirmado como total da barra, o exemplo CT-021 soma **R$ 708,00 derivados** (R$ 598,00 de cortina + R$ 30,00 de trilho + R$ 80,00 de instalação). Tati ainda não afirmou o total. Para concluir o levantamento, faltam a seleção de comprimentos intermediários, o preço de conjuntos acima de 6,00 m, o método sem inversão e os tipos de prega em sanca estreita (P-024 a P-028). Nenhuma tabela de trilho foi implementada no sistema nesta rodada.
+
+Verificação documental: a cópia preservada da fotografia é idêntica ao arquivo recebido; `git diff --check` passou. Não houve alteração de código nem execução de testes nesta rodada de levantamento.
+
+## Confirmação do valor e seleção do tamanho do trilho — 2026-12-16
+
+Origem: nova resposta da Tati encaminhada pelo usuário. A linha sobrescrita do **varão suíço prata de parede de 3,50 m é R$ 330,00**; os R$ 380,00 eram apenas uma leitura possível da foto e ficaram substituídos. Para medida entre os comprimentos da tabela, Tati confirmou: **“Isso mesmo sempre arredonda pra cima”**. Assim, 2,80 m de trilho suíço simples de teto usa o tamanho comercial de 3,00 m e o preço de **R$ 45,00**, sem mudar a largura usada no cálculo do tecido. RN-012/RN-014, P-025/P-028, CT-024/CT-025 e DEC-050/DEC-051 foram atualizados.
+
+Continuam pendentes o cálculo sem inversão, a composição/preço final de trilhos acima de 6,00 m e as alternativas de prega para sanca estreita. Nenhuma regra de trilho foi implementada no sistema nesta resposta; a etapa permanece parcial.
+
+Verificação desta atualização documental: `git diff --check` passou. Não foram executados testes porque não houve alteração de código.
+
+## Exemplo Wave sem inversão recebido — 2026-12-16
+
+Origem: áudio da Tati transcrito pelo usuário. Para cortina em fita Wave de **2,00 × 4,00 m sem inversão**, a largura de tecido precisa superar os 4,00 m do dobro do trilho. Duas partes de 2,90 m oferecem **5,80 m de largura para franzir**. O consumo faturável é **(4,00 + 0,60) × 2 = 9,20 m**; linho + microfibra Wave a R$ 130,00/m resulta em **R$ 1.196,00 de cortina**. RN-011, P-024, CT-023 e DEC-052 registram esse cálculo no exemplo exato.
+
+Tati acrescentou R$ 30,00 por um trilho que chamou de “teflon” e R$ 100,00 de instalação, chegando a **R$ 1.326,00**. A soma está correta, mas ela perguntou se a instalação era R$ 100,00; o preço conflita com **2,00 × 3,20 m = R$ 110,00** confirmado anteriormente e com sua preferência pelo valor maior em orçamento remoto. A equivalência entre os nomes de trilho também não foi afirmada. RN-007/RN-011, P-025/P-029, CT-023 e DEC-053 preservam a divergência. Não foi cadastrado preço de instalação nem implementado cálculo de trilho; a etapa continua parcial.
+
+Após a sugestão de perguntar novamente o preço de instalação desse exemplo, o usuário reiterou que **não quer consultar cada valor isoladamente**. A proposta de pergunta foi retirada. Os **R$ 1.326,00** permanecem como total do exemplo narrado pela Tati; os R$ 100,00 usados nessa conta não viram faixa geral de instalação. RN-007/RN-011, P-029, CT-023 e DEC-054 registram a direção. O levantamento segue no método do trilho, e a instalação continua ajustável no orçamento concreto.
+
+## Método Wave sem inversão confirmado para outras medidas — 2026-12-16
+
+Origem: novo áudio da Tati transcrito pelo usuário. Em resposta à pergunta sobre somar partes de 2,90 m até haver tecido suficiente e aplicar 0,60 m de acabamento em cada parte, ela confirmou que **segue o mesmo raciocínio**. No trilho Wave, apenas dobrar a largura pode deixar tecido insuficiente; no ilhós com varão, a cortina ainda pode ser feita mais aberta. Repetiu o exemplo de 2,00 m de trilho com duas partes, 5,80 m de largura para franzir e consumo `(4,00 + 0,60) × 2` antes de multiplicar pelo preço do metro e somar trilho e instalação.
+
+RN-011, P-024, CT-023 e DEC-055 registram a estrutura validada do cálculo. A fala ainda não delimita a escolha entre as referências de 2,10/2,60 m por metro de trilho nem o limiar numérico para selecionar partes automaticamente em toda largura. Não houve implementação de trilho; a etapa permanece parcial.
+
+## Esclarecimento dos dois franzimentos Wave — 2026-12-16
+
+Origem: nova fala da Tati transcrita pelo usuário. Ela explicou que **2,10 m de tecido por metro de trilho** é a opção que descreve como “dobro”, e **2,60 m** é a opção mais cheia, acima do dobro. O termo visual não altera o fator numérico de 2,10 usado no exemplo com inversão. A foto de comparação mencionada por ela na conversa não foi encaminhada ao projeto; não há necessidade de repetir a pergunta sobre o significado das duas opções. RN-011, P-024, CT-021/CT-023 e DEC-056 foram atualizados. A escolha operacional conforme situação permanece parcial, sem novo código comercial.
+
+## Pausa do levantamento de trilhos — 2026-12-16
+
+O usuário informou que pretende iniciar a próxima parte da explicação dos trilhos **em 2026-12-17** e pediu para registrar e versionar o trabalho atual. Esta é uma pausa do levantamento, não a conclusão das etapas 03 ou 06. A documentação comercial preserva os exemplos, a tabela manuscrita, os pontos validados e as dúvidas restantes; nenhuma regra de trilho foi implementada. Na retomada, receber a explicação seguinte da Tati sem repetir perguntas já respondidas nem solicitar instalação medida por medida.
+
+Verificações desta rodada antes do commit: Laravel Pint e `git diff --check` passaram; os testes direcionados da prévia administrativa, da carga dos pontos confirmados e do cálculo comercial passaram (**12 testes, 118 assertions**). Os arquivos alterados e a fotografia manuscrita preservada foram conferidos para o versionamento.

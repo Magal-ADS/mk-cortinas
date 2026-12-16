@@ -1,6 +1,6 @@
 # Histórico de decisões comerciais e técnicas
 
-Atualizado em: 2026-12-14. Entradas novas devem ser **acrescentadas**; não apague decisões substituídas. Para cada mudança, informe regra anterior, nova regra, origem, motivo e casos de teste afetados.
+Atualizado em: 2026-12-16. Entradas novas devem ser **acrescentadas**; não apague decisões substituídas. Para cada mudança, informe regra anterior, nova regra, origem, motivo e casos de teste afetados.
 
 ## 2026-12-11 — Consolidação inicial das informações da Tati
 
@@ -141,10 +141,113 @@ O desenvolvimento está autorizado. Cada etapa concluída deve registrar impleme
 |---|---|---|---|---|
 | DEC-037 | **Conteúdo do PDF VALIDADO no escopo apresentado; trilho PENDENTE.** | DEC-036 registrava as duas tabelas como material disponível, com pontos confirmados e lacunas. Agora Tati conferiu sem correções o resumo de duas páginas: métodos de tecido, opções de partes listadas, exemplo de material, tabela e exemplos do kit de varão, quinze valores de instalação por medidas exatas, referência de R$ 350,00 e apresentação da instalação ao cliente. A orientação de acréscimo por altura continua sem limites operacionais; a confirmação não amplia o PDF para medidas omitidas. | A validação permite seguir para o relato da Tati sobre trilho sem repetir perguntas sobre cada preço do varão. Não transferir fórmulas nem preços do varão ao trilho. | RN-001 a RN-007, RN-009; P-001, P-003, P-004, P-013 a P-015, P-018 a P-021; CT-001, CT-002, CT-005, CT-009, CT-016. |
 
+## 2026-12-15 — Montagem de orçamento pela equipe no painel
+
+**Origem:** pergunta do usuário ao testar o painel administrativo em 2026-12-15: os cadastros estão visíveis, mas falta o lugar onde a equipe monta o orçamento de um cliente.
+
+| ID | Decisão e status | Situação anterior → nova informação | Motivo / evidência | Regras e casos |
+|---|---|---|---|---|
+| DEC-038 | **Prévia interna de orçamento autorizada como fluxo do painel; nenhuma regra comercial nova.** | O cálculo estava acessível pela vitrine e por testes, enquanto o painel só cadastrava dados. Acrescentar uma tela protegida para calcular com o produto sob medida cadastrado, inclusive inativo, e mostrar valores detalhados ao administrador e um resumo seguro para o cliente. Lacunas continuam em confirmação manual; a prévia não salva orçamento nem cadastra cliente. | Pedido direto do usuário. Reutilizar o motor comercial evita resultados diferentes entre painel e vitrine e preserva RN-009. | RN-007 a RN-009; G-007; CT-001, CT-017. |
+
+## 2026-12-15 — Esclarecer por que o orçamento pede confirmação manual
+
+**Origem:** captura da prévia administrativa enviada pelo usuário, mostrando 3,50 m de largura, 4,00 m de altura, franzimento ×2 e a mensagem genérica de confirmação manual.
+
+| ID | Decisão e status | Situação anterior → nova informação | Motivo / evidência | Regras e casos |
+|---|---|---|---|---|
+| DEC-039 | **Mostrar os motivos da revisão no painel; decisão técnica, sem regra comercial nova.** | A prévia interna dizia apenas que a combinação precisava de confirmação manual. Para 3,50 × 4,00 m, o cadastro atual não contém quantidade de partes vinculada ao franzimento ×2 nem preço de instalação no ponto exato. A tela administrativa deve apontar cada lacuna, mantendo o total vazio; a resposta pública permanece genérica. | A mensagem anterior não ajudava o atendente a saber o que faltava. Não inferir o preço entre 3,50 × 3,00 m e 3,50 × 4,50 m nem associar automaticamente 2 ou 3 partes aos rótulos provisórios. | RN-003, RN-007, RN-009; G-008; CT-017. |
+
+## 2026-12-15 — Preferência da Tati pelo maior valor plausível
+
+**Origem:** áudio da Tati transcrito pelo usuário em 2026-12-15, após pergunta sobre 3,50 × 4,00 m. O usuário havia pedido que o sistema sugerisse valores para medidas intermediárias com liberdade de ajuste pela equipe.
+
+| ID | Decisão e status | Regra anterior → nova regra | Motivo / casos afetados |
+|---|---|---|---|
+| DEC-040 | **Preferir o maior valor plausível em orçamento remoto — VALIDADO como critério qualitativo; automação PARCIALMENTE VALIDADA.** | Antes, a falta de ponto exato levava sempre à confirmação manual. Tati agora orienta considerar o maior valor na dúvida e negociar eventual desconto após avaliar o local. Ela reconhece que a progressão de R$ 10,00 por 20 cm pode contradizer a tabela. Não forneceu base, limite ou adicional que produza uma fórmula geral. O exemplo de R$ 200,00 em 3,00 × 4,00 m é histórico de uma cobrança, não preço tabelado. | Dificuldade física, acesso e tipo de fixação podem elevar o custo do Renato. Impacta RN-007, P-004/P-021, CT-017/CT-018. Uma sugestão técnica ajustável não deve ser apresentada como preço confirmado. |
+| DEC-041 | **Sugestão ajustável no orçamento interno — decisão técnica solicitada pelo usuário, HIPÓTESE para medidas intermediárias.** | A prévia antes bloqueava toda medida sem preço exato. Agora, quando dois pontos exatos da mesma largura delimitarem a altura, sugerir o maior entre o ponto superior e a progressão de R$ 10,00 por 20 cm iniciados desde o ponto inferior. A equipe pode substituir o valor e escolher as partes. Pontos exatos confirmados prevalecem; a API pública continua exigindo regra configurada. | Pedido do usuário de automatizar o padrão com liberdade de alteração e orientação qualitativa da Tati pelo valor maior. Em 3,50 × 4,00 m, sugere R$ 200,00. O método é uma opção técnica visível, não uma fórmula validada pela Tati; impacta RN-007/RN-009 e CT-017/CT-018. |
+
+## 2026-12-15 — Completar a prévia interna com sugestão de partes
+
+**Origem:** nova captura do usuário mostrando 3,50 × 4,00 m com instalação sugerida em R$ 200,00 e sem total, pois o campo de partes ficou vazio.
+
+| ID | Decisão e status | Regra anterior → nova regra | Motivo / casos afetados |
+|---|---|---|---|
+| DEC-042 | **Sugerir partes nos pontos confirmados para a prévia interna — HIPÓTESE TÉCNICA AJUSTÁVEL.** | Antes, a equipe precisava preencher partes manualmente mesmo em larguras com quantidades documentadas. A prévia agora sugere partes somente nas larguras exatas da RN-003, associando provisoriamente ×2 à opção usual/menor e ×3 à maior quando informada; em 2,00 m ×2 usa as 2 partes de CT-002. Regras ativas cadastradas mantêm prioridade; a equipe pode alterar a sugestão. | Corrige o bloqueio observado pelo usuário em 3,50 × 4,00 m, cujo total interno estimado passa a R$ 1.500,00 (CT-019). Não promove a associação dos rótulos a regra definitiva nem altera a simulação pública. |
+
+## 2026-12-15 — Validação pela Tati do orçamento de 3,00 × 5,50 m
+
+**Origem:** print da prévia administrativa de 3,00 × 5,50 m enviado pelo usuário à Tati e captura da resposta dela, recebida em 2026-12-15.
+
+| ID | Decisão e status | Regra anterior → nova regra | Motivo / casos afetados |
+|---|---|---|---|
+| DEC-043 | **R$ 1.875,00 para o orçamento exato de 3,00 × 5,50 m — VALIDADO; instalação de R$ 250,00 no ponto.** | CT-020 antes era hipótese com R$ 250,00 digitados manualmente. Tati repetiu dimensões, linho com microfibra e total, encerrando com “Sim validado”. O print enviado mostrava 2 partes, 12,20 m de consumo, R$ 1.525,00 de cortina, R$ 100,00 de varão de 3,00 m e R$ 250,00 de instalação. Cadastrar o último valor apenas no ponto exato e preservar ajustes por dificuldade local. | Confirmação direta atribuída à Tati. A expressão dela “varão comum com 5,80 m larg” não coincide literalmente com o varão de 3,00 m do print e fica registrada sem nova regra física de varão. Impacta RN-003, RN-007, CT-020 e P-004. |
+| DEC-044 | **Restringir sugestões intermediárias antes da altura alta — decisão técnica.** | DEC-041 sugeria entre quaisquer dois pontos da mesma largura. O novo ponto de 3,00 × 5,50 m poderia induzir R$ 250,00 em 3,00 × 4,00 m. A prévia agora só usa a sugestão quando o ponto superior é até 4,50 m; pontos exatos acima disso continuam válidos. | Tati indicou dificuldade e aumento mais forte após aproximadamente 4,50 m, sem fórmula. O limite protege CT-018/CT-020, mas não é regra comercial definitiva. |
+
+## 2026-12-15 — Início do levantamento do trilho de teto
+
+**Origem:** áudios da Tati transcritos pelo usuário, captura das mensagens e fotografia ilustrativa de uma sanca recebidos em 2026-12-15. O usuário pediu levantamento, esclarecimento e documentação antes de desenvolver a modalidade. Nenhuma regra de trilho foi implementada.
+
+| ID | Decisão e status | Regra anterior → nova regra | Motivo / casos afetados |
+|---|---|---|---|
+| DEC-045 | **Cálculo com inversão no trilho Wave — PARCIALMENTE VALIDADO no exemplo.** | O trilho antes estava PENDENTE. Tati informou 2,10 ou 2,60 m de largura de tecido por metro de trilho, válidos com e sem inversão. Para 2,00 × 2,60 m com menor franzimento e inversão: 4,20 + 0,40 = 4,60 m; linho + microfibra Wave a R$ 130,00/m = R$ 598,00. Citou R$ 30,00 de trilho suíço simples de teto e R$ 80,00 de instalação, mantendo o critério da instalação do varão. | RN-011; CT-021; P-024/P-025/P-027. Os R$ 30,00 não têm unidade/preço total esclarecido; R$ 708,00 é só soma derivada. O acréscimo de R$ 5,00/m não foi generalizado para outros materiais. |
+| DEC-046 | **Barras de trilho até 6,00 m inteiras; acima, divisão — PARCIALMENTE VALIDADO.** | Não havia regra de composição do trilho. Tati informou barra inteira até 6,00 m e exemplo de 7,00 m com duas barras de 3,50 m. Prometeu as tabelas dos trilhos. | RN-012; P-025. Não transferir a tabela do varão nem fixar preços ou acessórios antes da tabela própria. |
+| DEC-047 | **Espaço de sanca e alternativas de prega — PARCIALMENTE VALIDADO.** | A fala inicial de “mínimo 15 a 20 cm” poderia ser lida como bloqueio de qualquer trilho. Tati esclareceu que o espaço é relevante para a onda Wave e o volume de tecido: numa sanca de 8 cm, o trilho simples de cerca de 3 cm pode ser instalado, mas a Wave não cabe adequadamente; pode-se reduzir tecido ou mudar para prega macho/franzidor. | RN-013; CT-022/CT-023; P-026. A fotografia não tem escala; não definir um limite universal nem preço/cálculo das pregas alternativas. |
+
+## 2026-12-16 — Tabela manuscrita de trilhos e varão suíço
+
+**Origem:** mensagem da Tati confirmando o preço do trilho de 2,00 m e [fotografia da tabela manuscrita](tabela-trilhos-tati-2026-12-16.png) enviada pelo usuário em 2026-12-16.
+
+| ID | Decisão e status | Regra anterior → nova regra | Motivo / casos afetados |
+|---|---|---|---|
+| DEC-048 | **R$ 30,00 pelo trilho suíço simples de teto completo de 2,00 m — VALIDADO; demais preços legíveis da tabela recebidos.** | DEC-045 deixava aberta a unidade dos R$ 30,00 e DEC-046 aguardava a tabela. Tati confirmou o valor do trilho de 2,00 m e a foto trouxe preços por comprimento para trilho branco de teto, trilho branco de parede com suportes e varão suíço prata de parede. A soma de CT-021 passa a R$ 708,00 **derivados**, ainda não afirmados diretamente por ela. | RN-011/RN-012/RN-014; P-025; CT-021/CT-024. Preços intermediários, acessórios e conjuntos com duas barras continuam pendentes. |
+| DEC-049 | **Varão suíço de parede é tabela própria; preço de 3,50 m EM REVISÃO.** | A foto acrescentou uma opção de ferragem distinta do kit cromado de 28 mm de RN-006. A linha de 3,50 m do varão suíço tem algarismo sobrescrito e não pode ser lida com segurança como R$ 330,00 ou R$ 380,00. Não cadastrar esse ponto nem substituir o preço do kit anterior. | RN-006/RN-014; P-028; CT-024. A origem fotografada foi preservada para conferência da Tati. |
+
+## 2026-12-16 — Confirmação do preço sobrescrito e da escolha de tamanho
+
+**Origem:** resposta da Tati encaminhada pelo usuário em 2026-12-16. Ela confirmou **R$ 330,00** para o varão suíço prata de parede de 3,50 m e, sobre a medida intermediária usar a próxima barra da tabela, disse “Isso mesmo sempre arredonda pra cima”.
+
+| ID | Decisão e status | Regra anterior → nova regra | Motivo / casos afetados |
+|---|---|---|---|
+| DEC-050 | **Varão suíço prata de 3,50 m = R$ 330,00 — VALIDADO.** | DEC-049 mantinha o algarismo sobrescrito EM REVISÃO entre R$ 330,00 e R$ 380,00. A resposta direta da Tati fixa **R$ 330,00**; a leitura alternativa de R$ 380,00 fica **SUBSTITUÍDA**. O contexto de uso dessa ferragem segue P-028. | RN-014; P-028; CT-024. O valor não substitui o kit cromado 28 mm de RN-006. |
+| DEC-051 | **Medida intermediária usa a próxima linha maior da tabela — VALIDADO para seleção da ferragem.** | DEC-048/P-025 deixavam a seleção entre comprimentos em aberto. A resposta confirma o arredondamento comercial para cima: um trilho simples de teto de **2,80 m** usa a linha de **3,00 m por R$ 45,00**. | RN-012/RN-014; P-025; CT-025. Não arredondar por isso o tecido, a instalação ou os preços de conjuntos divididos acima de 6,00 m. |
+
+## 2026-12-16 — Exemplo Wave sem inversão de 2,00 × 4,00 m
+
+**Origem:** novo áudio da Tati transcrito e encaminhado pelo usuário em 2026-12-16. A fala cita “trilho de teflon” de R$ 30,00, pergunta se a instalação era R$ 100,00 e calcula R$ 1.326,00 no total.
+
+| ID | Decisão e status | Regra anterior → nova informação | Motivo / casos afetados |
+|---|---|---|---|
+| DEC-052 | **Cálculo de tecido Wave sem inversão em 2,00 × 4,00 m — VALIDADO no exemplo.** | DEC-045/CT-023 deixavam sem método a referência de 5,80 m. Tati esclareceu que são **duas partes de 2,90 m de largura**, pois uma parte não supera o dobro do trilho de 2,00 m. A metragem faturável é **(4,00 + 0,60) × 2 = 9,20 m**; linho + microfibra Wave a R$ 130,00/m = **R$ 1.196,00** de cortina. | RN-011; P-024; CT-023. Os 5,80 m representam a largura disponível para franzir, e 9,20 m o consumo faturável. A fórmula geral fora deste ponto continua parcialmente validada. |
+| DEC-053 | **Total narrado de R$ 1.326,00; instalação geral EM REVISÃO.** | A tabela histórica de RN-007 indicava R$ 100,00 para 2,00 m de largura e 3,50–4,50 m de altura, mas essa linha já estava EM REVISÃO após confirmação de **R$ 110,00 em 2,00 × 3,20 m**. Tati voltou a citar R$ 100,00 para 2,00 × 4,00 m como pergunta (“não é?”) e somou **R$ 1.196,00 + R$ 30,00 + R$ 100,00 = R$ 1.326,00**. O nome “trilho de teflon” ainda não foi equiparado ao suíço simples da tabela. | RN-007/RN-011; P-025/P-029; CT-023. Preservar o resultado do exemplo, sem transformar R$ 100,00 em faixa operacional nem repetir consulta isolada de preço. A equipe ajusta a instalação no orçamento concreto. |
+
+## 2026-12-16 — Evitar pergunta de preço isolado no levantamento de trilhos
+
+**Origem:** correção direta do usuário após a sugestão de perguntar novamente à Tati a instalação do exemplo de 2,00 × 4,00 m.
+
+| ID | Decisão e status | Situação anterior → nova direção | Motivo / casos afetados |
+|---|---|---|---|
+| DEC-054 | **Não consultar a instalação do exemplo medida por medida — VALIDADO como direção de trabalho.** | DEC-053/P-029 antes indicavam pedir esclarecimento pontual dos R$ 100,00. Essa proposta fica **SUBSTITUÍDA**. Registrar que Tati montou o exemplo com R$ 100,00 e total de R$ 1.326,00, enquanto R$ 110,00 já estavam confirmados para 2,00 × 3,20 m. Manter o valor de instalação ajustável para o caso real e concentrar o levantamento no método geral do trilho. | Reitera DEC-035 e o pedido do usuário de não transformar a coleta comercial em pergunta sobre cada preço. Afeta RN-007/RN-011, P-029 e CT-023; não cria fórmula nem preço fixo. |
+
+## 2026-12-16 — Tati confirmou o raciocínio geral da Wave sem inversão
+
+**Origem:** novo áudio da Tati transcrito pelo usuário em resposta à pergunta sobre aplicar o mesmo método de partes de 2,90 m e 0,60 m de acabamento a outras medidas.
+
+| ID | Decisão e status | Regra anterior → nova informação | Motivo / casos afetados |
+|---|---|---|---|
+| DEC-055 | **Estrutura do cálculo Wave sem inversão — VALIDADA; seleção automática de partes PARCIALMENTE VALIDADA.** | DEC-052 havia validado o consumo apenas em 2,00 × 4,00 m. Tati disse que para outras medidas **segue o mesmo raciocínio**: escolher partes de 2,90 m até haver tecido para franzir, considerar 0,60 m de acabamento em cada parte, calcular `(altura + 0,60 m) × partes × preço por metro` e somar trilho e instalação. Repetiu o exemplo com 2 partes, 5,80 m de largura e 9,20 m faturáveis. No trilho Wave, apenas dobrar a largura pode não bastar, ao contrário do ilhós no varão, que pode ficar mais aberto. | RN-011; P-024; CT-023. A fala não escolhe entre as referências anteriores de 2,10/2,60 m por metro de trilho em todas as larguras nem define um limiar numérico único para automatizar partes. Não transferir a flexibilidade do varão para Wave. |
+
+## 2026-12-16 — Significado dos dois franzimentos Wave
+
+**Origem:** nova resposta da Tati transcrita pelo usuário. Ela disse que 2,10 m de tecido por metro de trilho é o “dobro” e 2,60 m é “mais que o dobro”, remetendo a uma foto anterior na conversa dela com o usuário. A foto específica dos franzimentos não foi encaminhada neste registro.
+
+| ID | Decisão e status | Regra anterior → nova informação | Motivo / casos afetados |
+|---|---|---|---|
+| DEC-056 | **2,10 e 2,60 m por metro de trilho são níveis de franzimento — VALIDADO como descrição; escolha operacional PARCIALMENTE VALIDADA.** | DEC-045/DEC-055 tinham os números e os exemplos, mas ainda tratavam seu sentido visual como dúvida. Tati esclareceu: **2,10** é a opção que chama de “dobro” e **2,60** é a opção mais cheia, além do dobro. O termo “dobro” não substitui o fator numérico 2,10 por 2,00. | RN-011; P-024; CT-021/CT-023. A foto poderia ilustrar a apresentação ao cliente, mas não acrescenta por si só preço, fórmula ou critério de seleção por altura/sanca. Não repetir a pergunta sobre o significado das duas opções. |
+
 ## Como registrar uma próxima resposta
 
 1. Identifique a origem direta: mensagem, áudio transcrito, imagem de tabela ou decisão técnica, com data ou referência disponível.
 2. Compare a resposta com a regra e a pendência existentes. Separe fato confirmado, interpretação e hipótese.
 3. Atualize [REGRAS_DE_NEGOCIO.md](REGRAS_DE_NEGOCIO.md), [PENDENCIAS.md](PENDENCIAS.md) e [CASOS_DE_TESTE.md](CASOS_DE_TESTE.md) conforme o impacto.
-4. Acrescente uma entrada `DEC-038` em diante aqui. Se houver mudança, registre expressamente o texto ou comportamento anterior, o novo, o motivo e os casos afetados. Marque a regra antiga como **SUBSTITUÍDO** ou **EM REVISÃO** sem removê-la silenciosamente.
+4. Acrescente uma entrada `DEC-057` em diante aqui. Se houver mudança, registre expressamente o texto ou comportamento anterior, o novo, o motivo e os casos afetados. Marque a regra antiga como **SUBSTITUÍDO** ou **EM REVISÃO** sem removê-la silenciosamente.
 5. Resuma ao usuário o que mudou, o que continua aberto e, se útil, proponha uma mensagem curta para validar dúvidas restantes com a Tati.

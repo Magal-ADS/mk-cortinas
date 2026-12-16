@@ -36,11 +36,12 @@ class ConfirmedCurtainSettingsSeederTest extends TestCase
         $this->assertSame(12500, $material->price_per_meter_cents);
         $this->assertSame(8, $rod->prices()->count());
         $this->assertFalse(RodPrice::query()->where('rod_option_id', $rod->id)->where('length_cm', 350)->sole()->is_selectable);
-        $this->assertSame(15, $profile->installationRules()->count());
+        $this->assertSame(16, $profile->installationRules()->count());
         $this->assertDatabaseHas('installation_rules', ['curtain_pricing_profile_id' => $profile->id, 'min_width_cm' => 200, 'min_height_cm' => 300, 'price_cents' => 10000, 'is_active' => true]);
         $this->assertDatabaseHas('installation_rules', ['curtain_pricing_profile_id' => $profile->id, 'min_width_cm' => 300, 'min_height_cm' => 300, 'price_cents' => 10000]);
         $this->assertDatabaseHas('installation_rules', ['curtain_pricing_profile_id' => $profile->id, 'min_width_cm' => 200, 'min_height_cm' => 320, 'price_cents' => 11000, 'is_active' => true]);
         $this->assertDatabaseHas('installation_rules', ['curtain_pricing_profile_id' => $profile->id, 'min_width_cm' => 300, 'min_height_cm' => 350, 'price_cents' => 12000, 'is_active' => true]);
+        $this->assertDatabaseHas('installation_rules', ['curtain_pricing_profile_id' => $profile->id, 'min_width_cm' => 300, 'min_height_cm' => 550, 'price_cents' => 25000, 'is_active' => true]);
         $this->assertDatabaseHas('installation_rules', ['curtain_pricing_profile_id' => $profile->id, 'min_width_cm' => 200, 'min_height_cm' => 310, 'price_cents' => 10000]);
         $this->assertDatabaseHas('installation_rules', ['curtain_pricing_profile_id' => $profile->id, 'min_width_cm' => 500, 'min_height_cm' => 500, 'price_cents' => 45000]);
         $this->assertDatabaseCount('part_rules', 0);
@@ -67,6 +68,6 @@ class ConfirmedCurtainSettingsSeederTest extends TestCase
         $this->assertDatabaseCount('curtain_pricing_profiles', 1);
         $this->assertDatabaseCount('material_combinations', 1);
         $this->assertDatabaseCount('rod_prices', 8);
-        $this->assertDatabaseCount('installation_rules', 15);
+        $this->assertDatabaseCount('installation_rules', 16);
     }
 }

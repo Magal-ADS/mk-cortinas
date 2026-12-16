@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminQuoteController;
 use App\Http\Controllers\Admin\CommercialSettingController;
 use App\Http\Controllers\Admin\CurtainModelController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -23,6 +24,9 @@ Route::prefix('admin')->group(function (): void {
     Route::middleware(['auth', 'can:access-admin'])->group(function (): void {
         Route::get('/', DashboardController::class)->name('admin.dashboard');
         Route::post('/logout', [LoginController::class, 'destroy'])->name('admin.logout');
+
+        Route::get('quotes', [AdminQuoteController::class, 'index'])->name('admin.quotes.index');
+        Route::post('quotes', [AdminQuoteController::class, 'calculate'])->name('admin.quotes.calculate');
 
         Route::get('commercial/{section?}', [CommercialSettingController::class, 'index'])->name('admin.commercial.index');
         Route::post('commercial/{section}', [CommercialSettingController::class, 'store'])->name('admin.commercial.store');

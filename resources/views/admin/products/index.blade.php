@@ -16,7 +16,12 @@
                     <h2 class="font-semibold">{{ $product->name }}</h2>
                     <p class="text-sm text-zinc-600">{{ $product->curtainModel->name }} · {{ $product->colors_count }} cor(es) · {{ $product->images_count }} foto(s) · {{ $product->is_active ? 'Ativo' : 'Desativado' }}</p>
                 </div>
-                <a href="{{ route('admin.products.edit', $product) }}" class="text-sm font-semibold text-brand underline underline-offset-4">Editar</a>
+                <div class="flex items-center gap-4">
+                    @if ($product->pricing_method === \App\Enums\PricingMethod::CustomCurtain)
+                        <a href="{{ route('admin.quotes.index', ['product' => $product->slug]) }}" class="text-sm font-semibold text-brand underline underline-offset-4">Montar orçamento</a>
+                    @endif
+                    <a href="{{ route('admin.products.edit', $product) }}" class="text-sm font-semibold text-brand underline underline-offset-4">Editar</a>
+                </div>
             </div>
         @empty
             <p class="p-6 text-sm text-zinc-600">Nenhum produto cadastrado.</p>

@@ -18,6 +18,7 @@
                     <a href="{{ route('admin.dashboard') }}" class="hover:text-brand">Início</a>
                     <a href="{{ route('admin.models.index') }}" class="hover:text-brand">Modelos</a>
                     <a href="{{ route('admin.products.index') }}" class="hover:text-brand">Produtos</a>
+                    <a href="{{ route('admin.quotes.index') }}" class="font-semibold text-brand hover:underline">Orçamentos</a>
                     <a href="{{ route('admin.commercial.index') }}" class="hover:text-brand">Configurações comerciais</a>
                     <form method="POST" action="{{ route('admin.logout') }}">
                         @csrf

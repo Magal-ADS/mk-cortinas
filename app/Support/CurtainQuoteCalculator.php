@@ -7,13 +7,13 @@ use App\Models\Product;
 
 class CurtainQuoteCalculator
 {
-    /** @return array<string, int|string|null> */
-    public function calculate(Product $product, int $widthCm, int $heightCm, int $materialCombinationId, int $pleatOptionId, int $rodOptionId): array
+    /** @return array<string, int|string|array|null> */
+    public function calculate(Product $product, int $widthCm, int $heightCm, int $materialCombinationId, int $pleatOptionId, int $rodOptionId, ?int $partsOverride = null, ?int $installationCentsOverride = null): array
     {
         $profile = $product->curtainPricingProfile;
 
         if (! $profile?->is_active || ! $this->validProfile($profile)) {
-            return $this->manualReview();
+            return $this->manualReview(['profile']);
         }
 
         $material = $profile->materialCombinations()
@@ -25,14 +25,32 @@ class CurtainQuoteCalculator
         $pleat = $profile->pleatOptions()->whereKey($pleatOptionId)->where('is_active', true)->first();
         $rod = $profile->rodOptions()->whereKey($rodOptionId)->where('is_active', true)->first();
 
-        if (! $material || ! $pleat || ! $rod || $pleat->inversion_multiplier < 1) {
-            return $this->manualReview();
+        $reasons = [];
+
+        if (! $material) {
+            $reasons[] = 'material';
+        }
+
+        if (! $pleat || $pleat->inversion_multiplier < 1) {
+            $reasons[] = 'pleat';
+        }
+
+        if (! $rod) {
+            $reasons[] = 'rod';
+        }
+
+        if ($reasons !== []) {
+            return $this->manualReview($reasons);
         }
 
         $parts = null;
+        $consumptionCm = null;
 
         if ($heightCm <= $profile->inversion_height_limit_cm) {
             $consumptionCm = ($widthCm * $pleat->inversion_multiplier) + $profile->inversion_margin_cm;
+        } elseif ($partsOverride !== null && $partsOverride > 0) {
+            $parts = $partsOverride;
+            $consumptionCm = ($heightCm + $profile->cut_margin_cm) * $parts;
         } else {
             $rules = $pleat->partRules()
                 ->where('is_active', true)
@@ -41,12 +59,16 @@ class CurtainQuoteCalculator
                 ->limit(2)
                 ->get();
 
-            if ($rules->count() !== 1 || $rules->first()->parts < 1) {
-                return $this->manualReview();
+            if ($rules->isEmpty()) {
+                $reasons[] = 'parts_missing';
+            } elseif ($rules->count() > 1) {
+                $reasons[] = 'parts_conflict';
+            } elseif ($rules->first()->parts < 1) {
+                $reasons[] = 'parts_invalid';
+            } else {
+                $parts = $rules->first()->parts;
+                $consumptionCm = ($heightCm + $profile->cut_margin_cm) * $parts;
             }
-
-            $parts = $rules->first()->parts;
-            $consumptionCm = ($heightCm + $profile->cut_margin_cm) * $parts;
         }
 
         $segments = $widthCm > $profile->max_single_rod_cm ? $profile->long_rod_segments : 1;
@@ -58,25 +80,36 @@ class CurtainQuoteCalculator
             ->first();
 
         if (! $rodPrice) {
-            return $this->manualReview();
+            $reasons[] = 'rod_price_missing';
         }
 
-        $installationRules = $profile->installationRules()
-            ->where('is_active', true)
-            ->where('min_width_cm', '<=', $widthCm)
-            ->where('max_width_cm', '>=', $widthCm)
-            ->where('min_height_cm', '<=', $heightCm)
-            ->where('max_height_cm', '>=', $heightCm)
-            ->limit(2)
-            ->get();
+        $installationCents = $installationCentsOverride;
 
-        if ($installationRules->count() !== 1) {
-            return $this->manualReview();
+        if ($installationCents === null) {
+            $installationRules = $profile->installationRules()
+                ->where('is_active', true)
+                ->where('min_width_cm', '<=', $widthCm)
+                ->where('max_width_cm', '>=', $widthCm)
+                ->where('min_height_cm', '<=', $heightCm)
+                ->where('max_height_cm', '>=', $heightCm)
+                ->limit(2)
+                ->get();
+
+            if ($installationRules->isEmpty()) {
+                $reasons[] = 'installation_missing';
+            } elseif ($installationRules->count() > 1) {
+                $reasons[] = 'installation_conflict';
+            } else {
+                $installationCents = $installationRules->first()->price_cents;
+            }
+        }
+
+        if ($reasons !== []) {
+            return $this->manualReview($reasons);
         }
 
         $curtainCents = intdiv(($consumptionCm * $material->price_per_meter_cents) + 50, 100);
         $rodCents = $segments * $rodPrice->price_cents;
-        $installationCents = $installationRules->first()->price_cents;
         $material->loadMissing(['fabric', 'lining']);
 
         return [
@@ -103,9 +136,12 @@ class CurtainQuoteCalculator
             && $profile->long_rod_segments > 0;
     }
 
-    /** @return array{status: string} */
-    private function manualReview(): array
+    /**
+     * @param  list<string>  $reasons
+     * @return array{status: string, reasons: list<string>}
+     */
+    private function manualReview(array $reasons): array
     {
-        return ['status' => 'manual_review'];
+        return ['status' => 'manual_review', 'reasons' => $reasons];
     }
 }

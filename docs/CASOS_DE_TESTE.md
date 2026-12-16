@@ -1,8 +1,8 @@
 # Casos comerciais para validação futura
 
-Atualizado em: 2026-12-15
+Atualizado em: 2026-12-16
 
-Origem: exemplos da Tati consolidados pelo usuário, tabela de instalação e respostas encaminhadas em 2026-12-11 e 2026-12-14. Os cálculos abaixo são **referências documentais**; CT-001 e o total atualizado de CT-002 também têm regressões automatizadas no motor real. Medidas em metros, consumo em metros lineares e valores em reais. Regras: [REGRAS_DE_NEGOCIO.md](REGRAS_DE_NEGOCIO.md).
+Origem: exemplos da Tati consolidados pelo usuário, tabela de instalação, respostas posteriores e fotografia da tabela de trilhos encaminhada em 2026-12-16. Os cálculos abaixo são **referências documentais**; os casos da modalidade com varão possuem regressões automatizadas específicas. Medidas em metros, consumo em metros lineares e valores em reais. Regras: [REGRAS_DE_NEGOCIO.md](REGRAS_DE_NEGOCIO.md).
 
 Em 2026-12-15, o usuário informou que Tati aprovou integralmente o [resumo em PDF](resumo-para-tati-varao-simples.pdf). CT-016 delimita o que essa conferência reforça; não cria resultados para medidas ausentes do PDF.
 
@@ -24,6 +24,7 @@ Em 2026-12-15, o usuário informou que Tati aprovou integralmente o [resumo em P
 | CT-014 | **PARCIALMENTE VALIDADO**: confirmação de dois preços de instalação | 2,00 × 3,20 m = R$ 110,00; 3,00 × 3,50 m = R$ 120,00; regra geral ainda pendente |
 | CT-015 | **VALIDADO no preço exato; política por cidade adiada** | 2,00 × 3,00 m = R$ 100,00 após autocorreção; cidades e deslocamento fora do escopo atual |
 | CT-016 | **VALIDADO no conteúdo apresentado à Tati** | Resumo do varão simples conferido; faixas intermediárias, trilho e demais pontos omitidos seguem sem resultado esperado |
+| CT-017 | **DECISÃO TÉCNICA para a prévia interna** | Administrador calcula CT-001 mesmo com produto inativo; 2,00 × 3,00 m sem regra de partes pede confirmação manual; resumo do cliente oculta o preço individual da instalação |
 
 ## CT-001 — Ilhós tradicional, varão simples, com inversão
 
@@ -233,6 +234,56 @@ A autocorreção final para R$ 100,00 resolve o ponto 2,00 × 3,00 m. A decisão
 ## CT-016 — Conferência do resumo da modalidade com varão simples
 
 **Origem:** relato do usuário em 2026-12-15 de que Tati considerou “completamente certo” o PDF de duas páginas em primeira pessoa. A confirmação reforça RN-001 a RN-007 e RN-009 somente no conteúdo apresentado: fórmulas e margens de tecido, quantidades de partes nas larguras listadas, exemplo de material, tabela do kit cromado 28 mm, exemplo de duas barras para 5,00 m, quinze preços de instalação por medida exata, referência de R$ 350,00 para largura de 5 a 6 m e altura até 3,50 m, e texto “instalação inclusa”. CT-001 e CT-002 mantêm seus resultados. Não há resultado novo para larguras/alturas intermediárias, nem fórmula de instalação acima de aproximadamente 4,50 m. O trilho permanece sem caso numérico até a explicação da Tati.
+
+## CT-017 — Montagem de orçamento no painel
+
+**Origem:** usuário observou em 2026-12-15 que o painel permite cadastrar preços, mas não montar o orçamento de um cliente. Para a modalidade real, a tela administrativa deve permitir escolher o produto interno inativo, a combinação de tecido/forro, o franzimento, o varão e as medidas, sem exigir publicação na vitrine ou cor ainda não cadastrada. Com os dados confirmados de CT-001 (2,00 × 2,60 m), o resultado interno é R$ 550,00 de cortina + R$ 80,00 de varão + R$ 80,00 de instalação = **R$ 710,00**, com o valor individual da instalação visível apenas ao administrador. O resumo para o cliente mostra o total e “Instalação inclusa”, sem o preço individual. Em 2,00 × 3,00 m, enquanto a faixa de partes estiver ausente, a tela pede confirmação manual e não exibe total. O acesso é restrito a administradores; não há histórico persistido.
+
+**Correção de clareza:** no exemplo de **3,50 × 4,00 m**, com franzimento ×2, a prévia administrativa deve explicar que faltam **a regra de quantidade de partes** para essa largura e franzimento e **o preço da instalação** para a medida. Nenhum total é exibido. A resposta pública continua genérica e não revela os motivos internos.
+
+## CT-018 — Preferência pelo maior valor em orçamento remoto
+
+**Status: VALIDADO para o critério qualitativo; PARCIALMENTE VALIDADO para uma fórmula automática.** Origem: áudio da Tati transcrito pelo usuário em 2026-12-15. Tati prefere o valor maior de instalação quando há dúvida, pois acesso, esforço e dificuldade da parede só podem ser avaliados no local. Ela reconheceu que R$ 10,00 por 20 cm pode conflitar com a tabela. Para 3,50 m de largura, a tabela traz R$ 150,00 em 3,00 m de altura e R$ 180,00 em 4,50 m; aplicar R$ 10,00 a cada 20 cm desde 3,00 m produziria R$ 200,00 em 4,00 m. O valor de R$ 200,00 para 3,00 × 4,00 m foi citado como preço já cobrado em determinada situação, sem virar preço fixo desse ponto. Uma sugestão administrativa deve ser ajustável e identificada como estimativa; preço exato confirmado prevalece. A seleção de partes de CT-017 continua separada.
+
+**Comportamento técnico da prévia:** em 3,50 × 4,00 m, a instalação sugerida é R$ 200,00; com 3,50 × 4,50 m, o preço exato de R$ 180,00 prevalece. Em 3,00 × 4,00 m, sem ponto superior utilizável até aproximadamente 4,50 m na mesma largura, a equipe informa o valor; não promover o exemplo de R$ 200,00 a regra. A equipe pode ajustar a instalação e escolher a quantidade de partes para obter um total interno. O cálculo público continua exigindo configuração confirmada.
+
+Com o novo ponto exato de 3,00 × 5,50 m, a prévia continua sem sugestão de instalação para **3,00 × 4,00 m**: um ponto superior acima de aproximadamente 4,50 m não deve ser usado para preencher automaticamente alturas menores. Essa proteção técnica evita levar os R$ 250,00 do exemplo alto para uma altura não validada.
+
+## CT-019 — Prévia interna de 3,50 × 4,00 m sem preenchimento manual
+
+**Status: HIPÓTESE TÉCNICA AJUSTÁVEL, derivada de pontos confirmados.** Origem: captura do usuário em 2026-12-15 mostrando que o painel sugeriu R$ 200,00 de instalação, mas não fechou o orçamento porque deixou as partes em branco. Com franzimento provisório ×2, a prévia interna sugere **2 partes** para 3,50 m e **R$ 200,00** de instalação. Consumo: (4,00 + 0,60) × 2 = **9,20 m**; linho + microfibra: **R$ 1.150,00**; varão cromado comercial de 4,00 m: **R$ 150,00**; total interno estimado: **R$ 1.500,00**. A equipe pode ajustar partes e instalação. O total não valida o preço de R$ 200,00 nem a associação ×2→2 partes como regra definitiva da Tati. O cálculo público mantém confirmação manual.
+
+## CT-020 — Orçamento interno de 3,00 × 5,50 m confirmado pela Tati
+
+**Status: VALIDADO para o orçamento exato apresentado.** Origem: captura do painel enviada pelo usuário à Tati e resposta dela reproduzida em captura em 2026-12-15. Com linho + microfibra, opção provisória ×2 e **3,00 × 5,50 m**, a prévia sugeriu **2 partes**. O usuário informou manualmente **R$ 250,00 de instalação**; o sistema mostrou 12,20 m de consumo, cortina de **R$ 1.525,00**, varão comercial de **3,00 m por R$ 100,00** e total de **R$ 1.875,00**. Tati repetiu as dimensões, materiais e total e respondeu “Sim validado”. O preço de instalação pode ser cadastrado no ponto exato; a prévia interna deve reproduzir o total sem preenchimento manual da instalação, mantendo a possibilidade de ajuste conforme o local.
+
+Tati usou a expressão “varão comum com 5,80 m larg”, diferente do varão de 3,00 m exibido na captura. **5,80 m** também é a largura útil de **2 partes de 2,90 m**; não há confirmação explícita de que ela se referia a essa largura. Preservar a expressão sem convertê-la em regra de varão, nem estender este orçamento a outras medidas ou condições.
+
+## CT-021 — Trilho suíço simples de teto com inversão, 2,00 × 2,60 m
+
+**Status: VALIDADO para os componentes do ponto exato; total derivado ainda não afirmado pela Tati.** Origem: mensagens da Tati em captura e áudio transcrito pelo usuário em 2026-12-15, complementados por confirmação e fotografia da tabela em 2026-12-16. Na opção de **menor franzimento**, a largura inicial de tecido é **2,00 × 2,10 = 4,20 m**. Com inversão, acrescentar **0,40 m**, chegando a **4,60 m faturáveis**. Para linho + forro de microfibra em **prega Wave**, usar **R$ 130,00/m**: **4,60 × R$ 130,00 = R$ 598,00**. Tati acrescentou **R$ 30,00 pelo trilho suíço simples de teto completo de 2,00 m** e **R$ 80,00 de instalação**. A soma aritmética é **R$ 708,00**, ainda não afirmada por ela como total final. A opção de 2,60 m por metro de trilho ainda não tem exemplo completo.
+
+Tati esclareceu depois que chama a referência de **2,10 m por metro de trilho** de tecido “em dobro” e a de **2,60 m** de mais que o dobro, com franzimento maior. O nome visual da primeira opção não altera o cálculo deste caso: o fator é **2,10**, não 2,00. A foto ilustrativa mencionada por ela não acompanha a transcrição encaminhada ao projeto.
+
+## CT-022 — Espaço de sanca e escolha da prega
+
+**Status: PARCIALMENTE VALIDADO; sem preço numérico.** Origem: áudios transcritos, mensagens e fotografia de uma sanca encaminhados pelo usuário em 2026-12-15. Para prega **Wave** e mais tecido, Tati recomenda **15 a 20 cm** de espaço. A onda foi descrita como cerca de **7,5 cm à frente** e **7 cm atrás** do trilho; numa sanca de **10 cm**, pode esfregar e amassar. Num vão de **8 cm**, um trilho simples de aproximadamente **3 cm** ainda pode ser instalado, mas a Wave não cabe adequadamente. Pode-se reduzir tecido ou usar outro tipo de prega, como **prega macho** ou **franzidor**. A fotografia ilustra o vão, mas não fornece escala para atribuir centímetros à obra mostrada. A seleção e o preço dessas alternativas continuam pendentes.
+
+## CT-023 — Trilho de 2,00 m com altura de 4,00 m
+
+**Status: VALIDADO para a escolha de partes, consumo e cortina neste exemplo; total narrado registrado, instalação geral EM REVISÃO.** Origem: explicação inicial da Tati em 2026-12-15 e áudio complementar transcrito pelo usuário em 2026-12-16. Para **2,00 m de largura × 4,00 m de altura, fita Wave, sem inversão**, o tecido vem em partes de 2,90 m de largura. Uma parte não supera o dobro da largura do trilho (4,00 m); **duas partes oferecem 5,80 m de largura de tecido para franzir**. Cada parte consome **4,00 + 0,60 = 4,60 m** para altura e acabamento; **4,60 × 2 = 9,20 m faturáveis**. Com linho + microfibra Wave a R$ 130,00/m, a cortina custa **R$ 1.196,00**. Os **5,80 m** explicam a largura disponível para franzir, e os **9,20 m** são a metragem faturável neste caso.
+
+Tati acrescentou **R$ 30,00 por um trilho chamado de “teflon”** e usou **R$ 100,00 de instalação**, somando **R$ 1.326,00**. Esse é o **resultado do exemplo que ela narrou**; a conta confere. Ela formulou o valor da instalação como pergunta (“não é?”), enquanto 2,00 × 3,20 m já foi confirmado por R$ 110,00. Os R$ 30,00 coincidem com a linha do trilho suíço simples de teto de 2,00 m, sem confirmação de equivalência entre os nomes. Não generalizar os R$ 100,00 para toda instalação de 2,00 × 4,00 m; a equipe pode ajustar o orçamento concreto. Não abrir nova rodada de perguntas sobre esse preço isolado. Relacionado a RN-007/RN-011 e P-024/P-025/P-029.
+
+Em resposta posterior, Tati confirmou que **o mesmo raciocínio vale para Wave sem inversão em outras medidas**: escolher partes de 2,90 m para franzir, usar **0,60 m de acabamento em cada parte**, calcular `(altura + 0,60 m) × partes × preço por metro` e somar trilho e instalação. Ela ressaltou que, diferentemente do ilhós no varão, a Wave não deve ficar apenas com o dobro da largura do trilho quando isso não dá tecido suficiente; em 2,00 m, usam-se os 5,80 m das duas partes. O esclarecimento seguinte chamou **2,10 m por metro de trilho** de tecido “em dobro” e **2,60 m** de opção mais cheia; isso não muda as duas partes deste caso. Não atribuir ainda número esperado de partes a outras larguras nem uma escolha automática entre os níveis de franzimento; ver P-024.
+
+## CT-024 — Tabela manuscrita de trilhos e varão suíço
+
+**Status: VALIDADO nos preços listados; uso do varão suíço em uma modalidade ainda pendente.** Origem: [fotografia enviada pela Tati em 2026-12-16](tabela-trilhos-tati-2026-12-16.png) e confirmações textuais do preço do trilho de teto de 2,00 m e do varão suíço de 3,50 m. A tabela completa está em RN-014: teto branco de 2,00/2,50/3,00/3,50/4,00/6,00 m custa R$ 30/38/45/53/60/90; parede branca com suportes nos mesmos comprimentos custa R$ 80/90/110/130/160/210; varão suíço prata de parede custa R$ 195/245/270/**330**/450/500. Os **R$ 80,00 do trilho de parede de 2,00 m** são preço da ferragem, diferentes dos **R$ 80,00 de instalação** do CT-021. Para 7,00 m, Tati exemplificou duas barras de 3,50 m; o preço final do conjunto ainda está pendente. Não usar a tabela de varão suíço para substituir o kit cromado de 28 mm.
+
+## CT-025 — Escolha da barra para comprimento intermediário
+
+**Status: VALIDADO para seleção do tamanho comercial.** Origem: resposta da Tati encaminhada pelo usuário em 2026-12-16: “Isso mesmo sempre arredonda pra cima”, referindo-se a uma medida intermediária de **2,80 m** e à linha de **3,00 m** da tabela. Para o **trilho suíço simples de teto**, selecionar a barra comercial de **3,00 m por R$ 45,00**. O arredondamento escolhe a linha da ferragem; o tecido continua usando a largura solicitada de 2,80 m. Não usar este exemplo para arredondar altura, metragem de tecido ou instalação. Relacionado a RN-012/RN-014 e P-025.
 
 ## Próximos casos a obter
 
