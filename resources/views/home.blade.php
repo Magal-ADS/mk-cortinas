@@ -9,13 +9,15 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="min-h-screen bg-white text-zinc-950 antialiased">
-        <main class="mx-auto flex min-h-screen max-w-5xl flex-col items-center justify-center gap-8 px-6 py-14 text-center sm:gap-10">
+        <header class="mx-auto flex w-full max-w-5xl justify-end px-6 pt-6">
+            <a href="{{ route('login') }}" class="inline-flex items-center rounded-lg border border-zinc-200 px-3 py-2 text-xs font-medium text-zinc-600 transition hover:border-zinc-300 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">Área do admin</a>
+        </header>
+        <main class="mx-auto flex w-full max-w-5xl flex-col items-center justify-center gap-8 px-6 py-14 text-center sm:gap-10">
             <img src="{{ asset('images/logo.jpg') }}" alt="MK Cortinas &amp; Enxovais" class="h-44 w-44 object-contain sm:h-52 sm:w-52" width="208" height="208">
             <div class="flex max-w-2xl flex-col items-center gap-5">
                 <p class="text-sm font-semibold uppercase tracking-[0.22em] text-brand">Sua casa, do seu jeito</p>
                 <h1 class="text-4xl font-semibold tracking-tight text-zinc-950 sm:text-6xl">Cortinas escolhidas com clareza e confiança.</h1>
                 <p class="max-w-xl text-lg leading-8 text-zinc-600">Explore os modelos disponíveis, informe as medidas e veja cada item do orçamento com clareza.</p>
-                <a href="{{ route('login') }}" class="inline-flex items-center rounded-lg border border-brand px-5 py-2.5 text-sm font-semibold text-brand transition hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">Área do admin</a>
             </div>
             <div class="h-1 w-20 rounded-full bg-brand" aria-hidden="true"></div>
             <section class="w-full pt-4 text-left" aria-labelledby="catalog-title">

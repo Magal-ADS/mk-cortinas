@@ -11,7 +11,7 @@ Revisar o MVP em produção, facilitar o acesso da equipe ao painel e explicar o
 
 - Application no Dokploy com o estágio Apache + PHP do Dockerfile; PostgreSQL gerenciado, volume persistente de imagens, domínio e certificado HTTPS válidos.
 - Nove migrações aplicadas no PostgreSQL de produção. O `ConfirmedCurtainSettingsSeeder` carregou o produto interno inativo e 16 pontos exatos de instalação, sem publicar uma cortina incompleta na vitrine.
-- Botão **Área do admin** na home, ligado à rota de login existente.
+- Botão **Área do admin** discreto no canto superior direito da home, ligado à rota de login existente. A vitrine permanece voltada aos clientes; orçamentos internos e gerenciamento ficam no painel da equipe.
 - Primeira conta administrativa criada pelo comando `admin:create` com senha inicial aleatória. A senha não foi adicionada ao código, ao vídeo ou à documentação.
 - [Tutorial visual da área administrativa](../tutorial-area-admin.mp4) com duração de aproximadamente 12 minutos e meio, 42 capturas de telas reais, legendas visíveis, setas e capítulos. [Arquivo VTT](../tutorial-area-admin.vtt) disponível para acessibilidade e busca.
 
@@ -23,4 +23,4 @@ O tutorial cobre acesso, navegação, modelos, produtos, cores, fotos, tabelas c
 
 ## Pendências
 
-A etapa 09 permanece aberta para a revisão completa dos fluxos, acessibilidade, estados de erro e carregamento, persistência Docker e avaliação do usuário. As lacunas comerciais e as modalidades futuras permanecem nas etapas 03, 06, 07 e 08. A conta administrativa usa o endereço inicial escolhido para o primeiro acesso; o usuário pode solicitar outro endereço.
+A etapa 09 permanece aberta para a revisão completa dos fluxos, acessibilidade, estados de erro e carregamento, persistência Docker e avaliação do usuário. As lacunas comerciais e as modalidades futuras permanecem nas etapas 03, 06, 07 e 08.
