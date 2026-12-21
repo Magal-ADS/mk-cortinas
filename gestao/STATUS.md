@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em: 2026-12-18
+Atualizado em: 2026-12-21
 
 ## Levantamento comercial atual
 
@@ -63,5 +63,7 @@ O usuário relatou depois que Tati disse **“agora tá certo”**. DEC-072 regi
 Em novo áudio, Tati informou que **leu o resumo completo com calma e estava tudo ok**. A aprovação vale para o que o PDF apresenta; a pergunta explícita sobre os 0,40 m da microfibra com inversão continua sem resposta numérica. Ela perguntou se poderá **cadastrar tecidos novos e atualizar preços por conta própria**, esclarecendo que não precisa de controle de estoque. O painel já oferece Tecidos, Forros e Preços de tecido e forro para a modalidade de varão simples; o cálculo dos trilhos ainda não existe e deverá receber manutenção equivalente na sua implementação. Outros tecidos de baixo estoque ficam para avaliação no ano seguinte. RN-022, P-034, CT-035 e DEC-073/DEC-074 registram esse novo requisito.
 
 ## Próxima etapa
+
+O usuário iniciou a configuração do Dokploy em 2026-12-21 com PostgreSQL gerenciado. Foi preparado um Compose de produção separado do ambiente Docker local, com PHP, Nginx e volume persistente para imagens; o Laravel passou a reconhecer o protocolo HTTPS encaminhado pelo proxy. O arquivo ainda precisa chegar ao repositório remoto para o Dokploy utilizá-lo. Faltam configurar o domínio definitivo em `APP_URL`, executar as migrações no banco remoto e validar a aplicação no servidor. Nenhuma etapa foi encerrada por essa preparação.
 
 **Responder à Tati como ela poderá cadastrar tecidos e alterar preços pelo painel**, distinguindo a modalidade de varão simples já disponível do cálculo de trilhos ainda por desenvolver. O resumo foi aprovado no conteúdo apresentado e ela pode iniciar o ensino das persianas quando quiser. P-031/P-032 ainda cobrem a margem da microfibra com inversão, outras larguras, seleção entre comprimentos e ferragens acima de 6,00 m; P-033 mantém apenas a identificação do linho dos exemplos. P-034 registra a autonomia de manutenção para os trilhos futuros, sem módulo de estoque. O contato com a loja em casos altos ou pesados no trilho simples de parede está orientado; definir o gatilho de aviso em P-030 na etapa de desenho do fluxo, sem bloquear o trilho por 4,00 m. Seguir pelos tópicos não explicados em P-024 a P-028 antes de desenvolver, sem repetir perguntas respondidas nem consultar instalação medida por medida. P-029 preserva a diferença observada no exemplo para ajuste pela equipe no orçamento real. Continuar 06 com os pontos comerciais confirmados e confirmação manual nas lacunas. A política de cidades fica para depois. Em seguida, definir o produto real e revisar a vitrine e o configurador nas etapas 07 e 08.
