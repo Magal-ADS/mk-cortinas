@@ -1,8 +1,8 @@
 # Casos comerciais para validação futura
 
-Atualizado em: 2026-12-16
+Atualizado em: 2026-12-18
 
-Origem: exemplos da Tati consolidados pelo usuário, tabela de instalação, respostas posteriores e fotografia da tabela de trilhos encaminhada em 2026-12-16. Os cálculos abaixo são **referências documentais**; os casos da modalidade com varão possuem regressões automatizadas específicas. Medidas em metros, consumo em metros lineares e valores em reais. Regras: [REGRAS_DE_NEGOCIO.md](REGRAS_DE_NEGOCIO.md).
+Origem: exemplos da Tati consolidados pelo usuário, tabela de instalação, respostas posteriores e fotografias das tabelas de trilhos encaminhadas em 2026-12-16 e 2026-12-18. Os cálculos abaixo são **referências documentais**; os casos da modalidade com varão possuem regressões automatizadas específicas. Medidas em metros, consumo em metros lineares e valores em reais. Regras: [REGRAS_DE_NEGOCIO.md](REGRAS_DE_NEGOCIO.md).
 
 Em 2026-12-15, o usuário informou que Tati aprovou integralmente o [resumo em PDF](resumo-para-tati-varao-simples.pdf). CT-016 delimita o que essa conferência reforça; não cria resultados para medidas ausentes do PDF.
 
@@ -284,6 +284,64 @@ Em resposta posterior, Tati confirmou que **o mesmo raciocínio vale para Wave s
 ## CT-025 — Escolha da barra para comprimento intermediário
 
 **Status: VALIDADO para seleção do tamanho comercial.** Origem: resposta da Tati encaminhada pelo usuário em 2026-12-16: “Isso mesmo sempre arredonda pra cima”, referindo-se a uma medida intermediária de **2,80 m** e à linha de **3,00 m** da tabela. Para o **trilho suíço simples de teto**, selecionar a barra comercial de **3,00 m por R$ 45,00**. O arredondamento escolhe a linha da ferragem; o tecido continua usando a largura solicitada de 2,80 m. Não usar este exemplo para arredondar altura, metragem de tecido ou instalação. Relacionado a RN-012/RN-014 e P-025.
+
+## CT-026 — Duas ferragens de parede com inversão, 2,00 × 2,60 m
+
+**Status: VALIDADO para as opções e os preços de ferragem; consumo específico descrito de forma aproximada na nova fala.** Origem: áudio da Tati transcrito pelo usuário em 2026-12-17. Para cortina Wave com **2,00 m de comprimento e altura até 2,60 m**, Tati disse que a inversão e os 0,40 m de margem seguem o mesmo raciocínio do trilho de teto. A pessoa pode escolher **trilho suíço simples de parede com suportes, R$ 80,00 em 2,00 m**, ou **varão suíço prata de parede, R$ 195,00 em 2,00 m**. As opções diferem em aparência e resistência; o preço da instalação é item separado. Na explicação, Tati chamou a menor largura de tecido de “4 metros, o dobro”, enquanto CT-021 usa explicitamente **2,10 × 2,00 = 4,20 m antes da margem**. Como ela disse que o método é o mesmo, este caso não substitui o fator 2,10 nem afirma um total novo. Relacionado a RN-011/RN-014/RN-015, P-024 e P-028.
+
+## CT-027 — Trilho simples de parede sem inversão, 2,00 × 4,00 m
+
+**Status: VALIDADO para consumo e preço da ferragem; total não afirmado nesta fala.** Tati repetiu que o mesmo exemplo sem inversão usa **9,20 m faturáveis de tecido** e acrescenta o preço do **trilho simples de parede de 2,00 m, R$ 80,00**, mais instalação conforme o caso. Para a combinação de linho + microfibra Wave a R$ 130,00/m do CT-023, a cortina permanece em **R$ 1.196,00**. Não reutilizar automaticamente os R$ 100,00 de instalação citados no exemplo anterior de trilho de teto nem tratar o R$ 80,00 da ferragem como mão de obra. Relacionado a RN-011/RN-014/RN-015 e P-029.
+
+## CT-028 — Disponibilidade do trilho de parede em cortina alta ou pesada
+
+**Status: PARCIALMENTE VALIDADO para sugerir contato com a loja; gatilho automático pendente.** Para cortina de parede alta, especialmente com **blackout** ou muito tecido franzido, Tati considera o **varão suíço** mais resistente. Ela inicialmente cogitou ocultar o **trilho simples de parede** acima de aproximadamente **4,00 a 4,50 m**, mas relatou depois uma instalação bem-sucedida a cerca de **4,30 m** com cortina leve, fina e sem forro, reforçada por Renato com mais suportes. Assim, uma cortina de 4,30 m **não deve ser rejeitada só pela altura**; a resposta apropriada é sugerir contato com a loja para avaliar tecido, fixação e suportes. Não calcular quantidade de suportes nem garantir viabilidade sem avaliação; o limiar exato do aviso continua em P-030. Relacionado a RN-015 e P-030.
+
+## CT-029 — Trilho duplo com inversão, 2,00 m de largura e até 2,60 m de altura
+
+**Status: VALIDADO para o fator preferido e o consumo com inversão; totais corrigidos DERIVADOS.** Tati montou **2,00 × 2,60 m**, com **blackout 70% reto e separado atrás** e **linho franzido na frente**. Blackout pronto com **2,20 m** para evitar frestas; consumo **2,20 + 0,40 = 2,60 m**, a **R$ 90,00/m**, totalizando **R$ 234,00**. Na primeira conta, usou **4,00 + 0,40 = 4,40 m de linho** a R$ 85,00/m (**R$ 374,00**), materiais de **R$ 608,00**. Depois corrigiu a referência preferida para **2,00 × 2,10 + 0,40 = 4,60 m de linho**, que a R$ 85,00/m dá **R$ 391,00** e materiais de **R$ 625,00**. Disse que os 4,00 m também funcionariam, mas que prefere 2,10 por metro de trilho. A descrição da cortina acabada com cerca de 2,10–2,20 m não cria margem adicional nesta conta. A escrita “0,40cm” na mensagem inicial é tratada como **0,40 m = 40 cm**. A alternativa de linho com microfibra continua sem composição completa. Relacionado a RN-016, P-031 e DEC-060 a DEC-064.
+
+| Ferragem dupla de 2,00 m | Total inicial com 4,40 m de linho, afirmado pela Tati | Total com 4,60 m de linho, derivado |
+|---|---:|---:|
+| Trilho suíço espaçado de teto, R$ 70,00 | R$ 758,00 | R$ 775,00 |
+| Trilho suíço espaçado de parede com suportes, R$ 95,00 | R$ 783,00 | R$ 800,00 |
+| Varão suíço duplo, R$ 290,00 | R$ 978,00 | R$ 995,00 |
+
+Os **R$ 80,00 de instalação** são o valor residual dos três totais iniciais, não preço de instalação declarado em separado nesta mensagem. A coluna corrigida mantém esse valor apenas para comparar os métodos; **Tati não afirmou os novos totais**. Não estender o preço de instalação a outras dimensões ou condições do local. A conta do duplo sem inversão ainda será explicada.
+
+## CT-030 — Tabela de ferragens duplas
+
+**Status: VALIDADO para as linhas recebidas em foto; aplicação intermediária pendente.** A [imagem da Tati](tabela-trilhos-duplos-tati-2026-12-18.png) lista três ferragens duplas em **2,00, 2,50, 3,00, 3,50, 4,00 e 6,00 m**, transcritas em RN-017. No comprimento de **2,00 m**, selecionar **R$ 70,00 no teto, R$ 95,00 na parede com suportes ou R$ 290,00 no varão suíço duplo**; esses valores reproduzem CT-029. Para **6,00 m de varão suíço duplo**, usar **R$ 750,00**, leitura confirmada diretamente pelo usuário. Não inferir preço de tamanho intermediário ou acima de 6,00 m antes de validar o critério em P-032. Relacionado a RN-017, P-032 e DEC-062.
+
+## CT-031 — Trilho duplo de teto sem inversão, 2,00 × 4,00 m
+
+**Status: VALIDADO no exemplo para consumo, preços de material e total; instalação DEDUZIDA.** Origem: mensagem da Tati encaminhada pelo usuário em 2026-12-18. A montagem usa **blackout reto atrás** e **linho franzido na frente**. A associação ao **blackout 70%** vem do exemplo anterior com o mesmo preço de R$ 90,00/m; a porcentagem não foi repetida nesta mensagem. O blackout precisa ficar pronto com **2,20 m de largura**, mas o tecido vem em **uma peça de 2,90 m de largura**: os 0,70 m restantes são descartados, e a cobrança considera o comprimento inteiro da peça. Consumo: **4,00 + 0,60 = 4,60 m lineares × R$ 90,00/m = R$ 414,00**. Não cobrar somente 2,20/2,90 do comprimento nem aplicar a perda a outros tecidos sem regra.
+
+O linho da frente usa **duas partes de 2,90 m**, com **5,80 m de largura disponível para franzir**. Cada parte consome **4,00 + 0,60 = 4,60 m** de comprimento; **4,60 × 2 = 9,20 m lineares × R$ 85,00/m = R$ 782,00**. Materiais somam **R$ 1.196,00**. O trilho suíço duplo espaçado de teto de 2,00 m custa **R$ 70,00** conforme RN-017. O **total de R$ 1.366,00 informado pela Tati** implica **R$ 100,00 de instalação por diferença**, sem tornar esse valor regra geral: R$ 414,00 + R$ 782,00 + R$ 70,00 + R$ 100,00 = **R$ 1.366,00**. A escrita “0,60cm” na mensagem representa **0,60 m = 60 cm**, pois ela calculou 4,60 m. Relacionado a RN-017/RN-018, P-031 e DEC-065.
+
+## CT-032 — Trilho duplo sem inversão, 3,00 × 5,00 m
+
+**Status: VALIDADO para partes e consumo no exemplo; preços e total não afirmados.** Origem: áudio da Tati transcrito pelo usuário em 2026-12-18. O **blackout reto atrás** precisa cobrir os 3,00 m com folga; uma peça de **2,90 m de largura** não basta. Orçar **duas peças inteiras**, mesmo com sobra grande ou eventual ajuste da confecção: **(5,00 + 0,60) × 2 = 11,20 m lineares faturáveis**. A largura pronta exata do blackout e o aproveitamento da sobra não foram informados. O **linho franzido da frente**, para este pé direito alto, usa **três peças de 2,90 m**, largura disponível de **8,70 m** e consumo **(5,00 + 0,60) × 3 = 16,80 m lineares**. Não transferir automaticamente a escolha de três peças para toda cortina de 3,00 m.
+
+Para montagem **na parede**, Tati sugeriu **varão suíço duplo**; a linha de **3,00 m custa R$ 410,00** na RN-017. A instalação é estimada conforme a tabela e o local, sem preço afirmado neste áudio. Se forem mantidos **R$ 90,00/m de blackout** e **R$ 85,00/m de linho** dos exemplos anteriores, os materiais seriam **R$ 1.008,00 + R$ 1.428,00 = R$ 2.436,00 por derivação**; com a ferragem de parede, **R$ 2.846,00 antes da instalação**. Não apresentar esse subtotal como orçamento final validado. Relacionado a RN-019, P-031/P-032 e DEC-066.
+
+## CT-033 — Trilho duplo com microfibra separada atrás
+
+**Status: VALIDADO para o franzido leve atrás, o dobro exato, o exemplo de partes sem inversão e o preço por metro; margem com inversão e total PENDENTES.** Tati descreveu a opção menos frequente de **voil liso ou linho na frente com microfibra separada atrás**. A microfibra de trás precisa de **franzido leve em pequenas pregas**, calculado pelo **dobro exato da largura (×2)**. Ela pode usar deslizante Wave, mas **não forma a onda Wave e não usa o fator 2,10** dessa prega. Não usar o método do blackout reto de CT-031/CT-032 para essa camada. A frente pode ser em dobro ou mais cheia e, no exemplo com linho, continua Wave. A tabela posterior RN-021 confirma **R$ 45,00/m para microfibra no sistema de trilho**.
+
+**Sem inversão:** as partes de microfibra têm **2,90 m de largura cada**. Uma, duas ou três partes oferecem **2,90/5,80/8,70 m** de largura disponível; cada parte consome **altura + 0,60 m**, portanto o consumo linear total é **`(altura + 0,60 m) × partes`**. A escolha das partes em outras larguras continua dependente da medida e do franzimento; não afirmar um orçamento completo sem a frente escolhida.
+
+**Exemplo 2,20 × 3,00 m sem inversão, confirmado nas partes:** o dobro exato da largura seria **4,40 m**. Tati escolheu **duas partes de 2,90 m = 5,80 m de largura de microfibra**, aproveitadas no franzido atrás, sem descartar a diferença como se fosse blackout reto. Pela margem já confirmada de 0,60 m por parte, o consumo linear **derivado** é **`(3,00 + 0,60) × 2 = 7,20 m`**; com R$ 45,00/m da RN-021, o subtotal **derivado** da microfibra é **R$ 324,00**. Ela não afirmou esse subtotal, e não há total sem a frente, a ferragem e a instalação.
+
+**Com inversão:** a microfibra de trás segue **×2, não ×2,10**, para o franzido leve, e o linho da frente usa **Wave**. Tati não explicitou se os **0,40 m de margem** entram na microfibra com inversão; não fechar seu consumo por analogia. Relacionado a RN-020/RN-021, P-031 e DEC-067/DEC-070.
+
+## CT-034 — Seleção do preço por metro conforme a montagem
+
+**Status: VALIDADO para os preços da foto e confirmação posterior da linha rasurada.** Origem: [tabela de tecidos enviada pela Tati em 2026-12-18](tabela-tecidos-tati-2026-12-18.png) e explicação de que a coluna esquerda vale para varão de ilhós e a direita para trilho/varão suíço. Para **linho com microfibra**, selecionar **R$ 125,00/m no ilhós** e **R$ 130,00/m no trilho**. Para **blackout 70%**, selecionar **R$ 85,00/m no ilhós** e **R$ 90,00/m no trilho**. Para **linho com blackout 100%**, selecionar **R$ 200,00/m no ilhós** e **R$ 210,00/m no trilho**; a diferença não é sempre R$ 5,00/m. O preço do tecido não inclui a ferragem nem a instalação. Tati confirmou verbalmente **R$ 115,00/m para blackout 100% isolado no ilhós** e **R$ 120,00/m no trilho**. Os exemplos anteriores de “linho” a R$ 85,00/m continuam com o nome genérico até Tati confirmar se é a linha Linho Flame. Relacionado a RN-005/RN-021, P-027/P-033 e DEC-069/DEC-071.
+
+## CT-035 — Cadastrar tecido novo e reajustar preço pela loja
+
+**Status: VALIDADO como necessidade de operação; comportamento existente verificado para varão simples, trilhos PENDENTES.** Origem: áudio da Tati transcrito pelo usuário em 2026-12-18 após a conferência do PDF. Uma administradora entra em **Configurações comerciais → Tecidos**, cadastra um tecido novo e o ativa; depois o associa a um perfil em **Preços de tecido e forro**, com preço por metro. Ao alterar esse preço no painel, os próximos cálculos da modalidade de **varão simples já implementada** usam a configuração atual, se as demais regras necessárias estiverem válidas. É possível desativar o tecido sem apagar seu cadastro. O painel não pede quantidade em estoque nem registra entradas ou saídas. O teste de cadastro e atualização existente em `tests/Feature/AdminCommercialSettingsTest.php` cobre o fluxo básico de tecidos e materiais; a extensão aos trilhos deve ser verificada quando sua modalidade for desenvolvida. Não adicionar automaticamente os tecidos de baixo estoque que Tati prefere avaliar no ano seguinte. Relacionado a RN-022, P-008/P-034 e DEC-074.
 
 ## Próximos casos a obter
 
