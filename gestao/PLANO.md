@@ -20,7 +20,7 @@ As regras comerciais levantadas após o escopo inicial estão em [`docs/REGRAS_D
   Tati quer cadastrar novidades e reajustar preços por conta própria, sem módulo de estoque. As telas de Tecidos, Forros e Preços de tecido e forro já permitem isso para o perfil de varão simples. Quando os trilhos forem implementados, sua manutenção de materiais e preços deve ficar disponível pelo painel também; essa extensão ainda não foi entregue. [Origem e pendência](../docs/PENDENCIAS.md).
 - [ ] **07. Vitrine pública** — Mostrar catálogo ativo e imagens em ambiente decorado com identidade visual responsiva.
 - [ ] **08. Personalização e orçamento** — Configuração curta no celular, recálculo automático no backend, discriminação dos valores, aviso de simulação e caminho de contato.
-- [ ] **09. Revisão do MVP** — Verificar fluxos completos, acessibilidade básica, estados de erro e carregamento, testes, persistência Docker e documentação de operação. Por iniciativa do usuário em 2026-12-21, preparar e conferir o deploy no Dokploy com PostgreSQL gerenciado; o Compose de produção é separado do ambiente Docker local e ainda depende de domínio, migrações e validação no servidor.
+- [ ] **09. Revisão do MVP** — Verificar fluxos completos, acessibilidade básica, estados de erro e carregamento, testes, persistência Docker e documentação de operação. Por iniciativa do usuário em 2026-12-21, preparar e conferir o deploy no Dokploy com PostgreSQL gerenciado. O usuário orientou seguir o padrão do Vaga.io: Application com Dockerfile final Apache + PHP, mantendo o Compose apenas no ambiente local. Faltam domínio na porta 80, migrações e validação no servidor.
 
 ## Evoluções futuras
 
