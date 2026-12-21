@@ -15,6 +15,7 @@
                 <p class="text-sm font-semibold uppercase tracking-[0.22em] text-brand">Sua casa, do seu jeito</p>
                 <h1 class="text-4xl font-semibold tracking-tight text-zinc-950 sm:text-6xl">Cortinas escolhidas com clareza e confiança.</h1>
                 <p class="max-w-xl text-lg leading-8 text-zinc-600">Explore os modelos disponíveis, informe as medidas e veja cada item do orçamento com clareza.</p>
+                <a href="{{ route('login') }}" class="inline-flex items-center rounded-lg border border-brand px-5 py-2.5 text-sm font-semibold text-brand transition hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">Área do admin</a>
             </div>
             <div class="h-1 w-20 rounded-full bg-brand" aria-hidden="true"></div>
             <section class="w-full pt-4 text-left" aria-labelledby="catalog-title">
